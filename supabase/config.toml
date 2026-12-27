@@ -1,0 +1,9 @@
+project_id = "mira"
+
+# These take calls from people who aren't signed in yet.
+# Every other function needs a signed-in user's token.
+[functions.register-student]
+verify_jwt = false
+
+[functions.resend-verification]
+verify_jwt = false
