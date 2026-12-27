@@ -2,6 +2,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { useAuth } from "../../../contexts/AuthContext";
 import { containsProfanity } from "../../Common/filter";
+import { isCrisis } from "../../../../supabase/functions/_shared/crisis";
 import ReactMarkdown from "react-markdown";
 // Components
 import styles from "./Chat.module.css";
@@ -33,7 +34,7 @@ const ChatScreen = () => {
     getChatSessions,
     getChatMessages,
     createChatSession,
-    saveMessage,
+    sendChatMessage,
     updateChatName,
     deleteChatSession,
     endChatSession,
@@ -107,7 +108,8 @@ const ChatScreen = () => {
 
   // Profanity check
   useEffect(() => {
-    setShowWarning(input && containsProfanity(input));
+    // Never block someone who may be asking for help because of their wording.
+    setShowWarning(input && containsProfanity(input) && !isCrisis(input));
   }, [input]);
 
   // Inactivity prompt
@@ -210,96 +212,40 @@ const ChatScreen = () => {
     setIsTyping(true);
     setShowResourcePrompt(false);
 
+    // Shows the reply so far, adding the bot's message on the first piece.
+    const showReply = (text, stillTyping) =>
+      setMessages((prev) => {
+        const last = prev[prev.length - 1];
+        const isDraft = last?.sender === "bot" && last.isTyping;
+        const message = {
+          message_content: text,
+          sender: "bot",
+          isTyping: stillTyping,
+          message_timestamp: isDraft
+            ? last.message_timestamp
+            : new Date().toISOString(),
+        };
+        return [...(isDraft ? prev.slice(0, -1) : prev), message];
+      });
+
     let fullResponse = "";
     try {
-      // Testing: http://127.0.0.1:5000/model  Production: https://api.mirahub.me/model
-      const response = await fetch("https://api.mirahub.me/model", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ input }),
+      await sendChatMessage(chatId, input, (chunk) => {
+        fullResponse += chunk;
+        showReply(fullResponse, true);
       });
-      if (!response.ok) throw new Error("Network response was not ok");
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let done = false;
-
-      // Add the user's message immediately
-      await saveMessage(chatId, input, "human");
-
-      while (!done) {
-        const { value, done: streamDone } = await reader.read();
-        if (streamDone) break;
-        const lines = decoder
-          .decode(value, { stream: true })
-          .split("\n")
-          .filter(Boolean);
-
-        for (const line of lines) {
-          try {
-            const data = JSON.parse(line);
-            if (data.chunk) {
-              if (fullResponse.length === 0) {
-                data.chunk = data.chunk.replace(/^\s+/, "");
-              }
-              fullResponse += data.chunk;
-              // Update the bot message in the UI as it streams
-              setMessages((prev) => {
-                const newMessages = [...prev];
-                // If last message is bot and isTyping, update it, else add new
-                const last = newMessages[newMessages.length - 1];
-                if (last && last.sender === "bot" && last.isTyping) {
-                  newMessages[newMessages.length - 1] = {
-                    ...last,
-                    message_content: fullResponse,
-                  };
-                } else {
-                  newMessages.push({
-                    message_content: fullResponse,
-                    sender: "bot",
-                    isTyping: true,
-                    message_timestamp: new Date().toISOString(),
-                  });
-                }
-                return newMessages;
-              });
-            }
-            if (data.done) {
-              done = true;
-              // Mark the last bot message as not typing
-              setMessages((prev) => {
-                const newMessages = [...prev];
-                const last = newMessages[newMessages.length - 1];
-                if (last && last.sender === "bot") {
-                  newMessages[newMessages.length - 1] = {
-                    ...last,
-                    isTyping: false,
-                  };
-                }
-                return newMessages;
-              });
-              setIsTyping(false);
-              setLastBotMessageTime(Date.now());
-              // Save the bot's full response to the database
-              await saveMessage(chatId, fullResponse, "bot");
-            }
-          } catch (err) {
-            console.error("Error parsing chunk:", err);
-          }
-        }
-      }
+      showReply(fullResponse, false);
+      setLastBotMessageTime(Date.now());
     } catch (error) {
+      console.error("Error getting a reply:", error);
+      showReply(
+        error.status === 429
+          ? "We've talked a lot today, and I've reached my limit until tomorrow. If you need someone now, please see the External Help page."
+          : "Sorry, I'm sleepy right now. Mira will take a nap and get back to you with full Energy.",
+        false
+      );
+    } finally {
       setIsTyping(false);
-      setMessages((prev) => [
-        ...prev,
-        {
-          message_content:
-            "Sorry, I'm sleepy right now. Mira will take a nap and get back to you with full Energy.",
-          sender: "bot",
-          isTyping: false,
-          message_timestamp: new Date().toISOString(),
-        },
-      ]);
     }
   };
 
@@ -522,7 +468,7 @@ const ChatScreen = () => {
               </div>
             ))
           )}
-          {isTyping && (
+          {isTyping && !messages[messages.length - 1]?.isTyping && (
             <div className={`${styles.botMessage} ${styles.bubble}`}>
               <span className={styles.typingIndicator}></span>
               <span className={styles.typingIndicator}></span>
@@ -564,6 +510,7 @@ const ChatScreen = () => {
               }
             }}
             placeholder="Share your thoughts here..."
+            maxLength={2000}
             disabled={isTyping}
           />
           <button

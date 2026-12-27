@@ -413,18 +413,31 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const saveMessage = async (chatId, message, sender) => {
-    try {
-      const { data, error } = await supabase.functions.invoke("save-message", {
-        body: { chatId, message, sender },
-      });
-
-      if (error) throw error;
-      return data;
-    } catch (error) {
-      console.error("Error saving message:", error);
-      throw error;
+  // Sends a message to Mira, calling onChunk as each piece of the reply arrives.
+  // The chat function saves both messages.
+  const sendChatMessage = async (chatId, message, onChunk) => {
+    const { data, error } = await supabase.functions.invoke("chat", {
+      body: { chatId, message },
+    });
+    if (error) {
+      throw Object.assign(error, { status: error.context?.status });
     }
+
+    const reader = data.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const lines = (buffer + value).split("\n");
+      buffer = lines.pop();
+      for (const line of lines.filter(Boolean)) {
+        const part = JSON.parse(line);
+        if (part.error) throw new Error("The reply failed");
+        if (part.chunk) onChunk(part.chunk);
+        if (part.done) return;
+      }
+    }
+    throw new Error("The reply was cut off");
   };
 
   const updateChatName = async (chatId, newName) => {
@@ -841,7 +854,7 @@ export function AuthProvider({ children }) {
     getChatSessions, // Chat-related functions
     getChatMessages, // Get Chat message
     createChatSession, // Get Chat session
-    saveMessage, // Save message
+    sendChatMessage, // Send a message and stream the reply
     updateChatName, // Updated the chat name
     deleteChatSession, // Delete the Chat
     endChatSession, // End the chat session to count interval
