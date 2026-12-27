@@ -128,6 +128,12 @@ export function AuthProvider({ children }) {
 
       // 2. Get profile via edge function
       const profile = await getUserProfile();
+      if (!profile) {
+        await supabase.auth.signOut();
+        throw new Error(
+          "We couldn't load your Mira profile. Please try again, or contact Mira's admin."
+        );
+      }
 
       return {
         data: authData,
