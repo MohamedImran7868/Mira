@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { FormScene } from "@/features/form-scene";
+import { FormScene } from "@/features/companion";
 import { checkConsent, ConsentFields } from "@/features/legal";
 import { checkNewPassword, NewPasswordField } from "@/features/new-password";
 import { callServer, findEmpty, LIMITS, looksLikeEmail, useForm } from "@/shared/api";

@@ -18,7 +18,6 @@ const useTexts = defineTexts("tree-tour", {
     part: "Part {{part}} of 3",
     title0: "Meet the tree",
     text0: "Every part of it means something. Tap the tree to look closer.",
-    note0: "",
     title1: "The brain",
     text1:
       "Thoughts and feelings are what Mira is for. The light running along the folds is a thought finding its way.",
@@ -32,7 +31,6 @@ const useTexts = defineTexts("tree-tour", {
     note3: "One honest message. One good night. One call to a friend.",
     title4: "Together, they make Mira",
     text4: "A place to say the hard things first, day or night.",
-    note4: "",
   },
   ms: {
     tour: "Maksud pokok ini",
@@ -45,7 +43,6 @@ const useTexts = defineTexts("tree-tour", {
     part: "Bahagian {{part}} daripada 3",
     title0: "Kenali pokok ini",
     text0: "Setiap bahagiannya membawa maksud. Tekan pokok untuk melihat lebih dekat.",
-    note0: "",
     title1: "Otak",
     text1:
       "Mira wujud untuk fikiran dan perasaan. Cahaya yang bergerak di sepanjang lipatan ialah fikiran yang mencari jalannya.",
@@ -59,7 +56,6 @@ const useTexts = defineTexts("tree-tour", {
     note3: "Satu mesej yang jujur. Satu malam yang lena. Satu panggilan kepada kawan.",
     title4: "Bersama-sama, itulah Mira",
     text4: "Tempat untuk meluahkan perkara sukar dahulu, siang atau malam.",
-    note4: "",
   },
 });
 
@@ -122,8 +118,8 @@ export const TreeTour = () => {
     title.current?.focus({ preventScroll: true });
   };
   const goOn = () => go(stop === 4 ? 0 : stop + 1);
-  const isPart = stop > 0 && stop < 4;
-  const note = t(`note${stop}`);
+  const isPart = stop === 1 || stop === 2 || stop === 3;
+  const note = isPart && t(`note${stop}`);
 
   return (
     <section className={styles.tour} aria-label={t("tour")}>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { FormScene } from "@/features/form-scene";
+import { FormScene } from "@/features/companion";
 import { callServer, findEmpty, looksLikeEmail, useForm } from "@/shared/api";
 import { signIn } from "@/shared/auth";
 import { PATHS } from "@/shared/config";

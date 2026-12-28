@@ -9,3 +9,17 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+.short {
+  display: none;
+}
+
+@media (width <= 480px) {
+  .whole {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}

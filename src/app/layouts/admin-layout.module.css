@@ -5,6 +5,8 @@
 }
 
 .page {
+  --page: 1240px;
+
   display: flex;
   flex: 1;
   flex-direction: column;

@@ -33,7 +33,7 @@ const openPages: RouteObject[] = [
   page(PATHS.legal, () => import("@/pages/legal"), "LegalPage"),
   page(PATHS.support, () => import("@/pages/support"), "SupportPage"),
   page(PATHS.newPassword, () => import("@/pages/new-password"), "NewPasswordPage"),
-  page(PATHS.adminJoin, () => import("@/pages/admin-join"), "AdminJoinPage"),
+  page(PATHS.adminJoin, () => import("@/pages/admin/join"), "AdminJoinPage"),
 ];
 
 const guestPages: RouteObject[] = [
@@ -54,30 +54,30 @@ const userPages: RouteObject[] = [
 ];
 
 const adminPages: RouteObject[] = [
-  page(PATHS.admin, () => import("@/pages/admin-dashboard"), "AdminDashboardPage"),
-  page(PATHS.adminAccount, () => import("@/pages/admin-account"), "AdminAccountPage"),
+  page(PATHS.admin, () => import("@/pages/admin/dashboard"), "AdminDashboardPage"),
+  page(PATHS.adminAccount, () => import("@/pages/admin/account"), "AdminAccountPage"),
   {
     element: <ForAdminsWith area="users" />,
-    children: [page(PATHS.adminUsers, () => import("@/pages/admin-users"), "AdminUsersPage")],
+    children: [page(PATHS.adminUsers, () => import("@/pages/admin/users"), "AdminUsersPage")],
   },
   {
     element: <ForAdminsWith area="feedback" />,
-    children: [page(PATHS.adminFeedback, () => import("@/pages/admin-feedback"), "AdminFeedbackPage")],
+    children: [page(PATHS.adminFeedback, () => import("@/pages/admin/feedback"), "AdminFeedbackPage")],
   },
   {
     element: <ForAdminsWith area="resources" />,
-    children: [page(PATHS.adminResources, () => import("@/pages/admin-resources"), "AdminResourcesPage")],
+    children: [page(PATHS.adminResources, () => import("@/pages/admin/resources"), "AdminResourcesPage")],
   },
   {
     element: <ForAdminsWith area="health" />,
-    children: [page(PATHS.adminHealth, () => import("@/pages/admin-health"), "AdminHealthPage")],
+    children: [page(PATHS.adminHealth, () => import("@/pages/admin/health"), "AdminHealthPage")],
   },
   {
     element: <ForAdminsWith area="super" />,
     children: [
-      page(PATHS.adminTeam, () => import("@/pages/admin-team"), "AdminTeamPage"),
-      page(PATHS.adminSecurity, () => import("@/pages/admin-security"), "AdminSecurityPage"),
-      page(PATHS.adminSettings, () => import("@/pages/admin-settings"), "AdminSettingsPage"),
+      page(PATHS.adminTeam, () => import("@/pages/admin/team"), "AdminTeamPage"),
+      page(PATHS.adminSecurity, () => import("@/pages/admin/security"), "AdminSecurityPage"),
+      page(PATHS.adminSettings, () => import("@/pages/admin/settings"), "AdminSettingsPage"),
     ],
   },
 ];
@@ -112,7 +112,7 @@ export const router = createBrowserRouter(
                 { element: <ForUsers />, children: userPages },
                 {
                   element: <ForAdminsWithoutCode />,
-                  children: [page(PATHS.adminCode, () => import("@/pages/admin-code"), "AdminCodePage")],
+                  children: [page(PATHS.adminCode, () => import("@/pages/admin/code"), "AdminCodePage")],
                 },
                 ...Object.entries(MOVED).map(([path, to]) => ({ path, element: <Navigate to={to} replace /> })),
                 { path: "*", element: <NotFoundPage /> },

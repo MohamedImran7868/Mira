@@ -86,3 +86,27 @@
 .footer :focus-visible {
   outline-color: var(--on-night-sky);
 }
+
+/* On a phone the words come first and the whole scene lies below them, so neither covers the other. */
+@media (width <= 820px) {
+  .hero {
+    background: var(--scene-sky-top);
+  }
+
+  .words {
+    flex: none;
+  }
+
+  .scene {
+    position: relative;
+    flex: 1 0 340px;
+    order: 1;
+    height: auto;
+    margin-top: -4px;
+  }
+
+  .footer {
+    order: 2;
+    background: var(--scene-hill-4);
+  }
+}

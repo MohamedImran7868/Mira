@@ -123,7 +123,7 @@ export const YoungTree = () => (
       className={styles.picket}
       d="M12 296v-34l7-8 7 8v34M46 296v-34l7-8 7 8v34M246 296v-34l7-8 7 8v34M280 296v-34l7-8 7 8v34M0 272h68M0 286h68M236 272h64M236 286h64"
     />
-    <g className={styles.tree}>
+    <g className={styles.young}>
       <path
         fill="var(--set-bark)"
         d="M140 298q6-40 3-88-1-22-16-40l7-5q13 14 17 30 6-30 22-44l7 5q-15 24-16 52-2 52 6 90z"

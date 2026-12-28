@@ -16,7 +16,7 @@
 
 .inside {
   position: relative;
-  max-width: 1240px;
+  max-width: var(--page);
   margin: 0 auto;
   padding: 18px var(--gutter) 44px;
 }

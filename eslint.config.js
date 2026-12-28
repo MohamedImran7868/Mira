@@ -11,7 +11,8 @@ const typedText = [
     message: "Put words in the page's texts, in English and Bahasa Melayu.",
   },
   {
-    selector: "JSXAttribute[name.name=/^(aria-label|title|placeholder|alt|label|hint)$/] > Literal[value=/\\p{L}{2,}/u]",
+    selector:
+      "JSXAttribute[name.name=/^(aria-label|title|placeholder|alt|label|hint)$/] > Literal[value=/\\p{L}{2,}/u]",
     message: "Put words in the page's texts, in English and Bahasa Melayu.",
   },
 ];
@@ -35,7 +36,10 @@ export default ts.config(
     // Outside a slice, only its index file may be imported.
     files: ["src/**"],
     rules: {
-      "no-restricted-imports": ["error", { patterns: ["@/features/*/*", "@/pages/*/*", "@/shared/*/*/*"] }],
+      "no-restricted-imports": [
+        "error",
+        { patterns: ["@/features/*/*", "@/pages/*/*", "!@/pages/admin/*", "@/pages/admin/*/*", "@/shared/*/*/*"] },
+      ],
     },
   },
   { files: ["tests/server/local-server.ts"], languageOptions: { globals: { Deno: "readonly" } } },

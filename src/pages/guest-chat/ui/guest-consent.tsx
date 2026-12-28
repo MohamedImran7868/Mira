@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { changeGuestChat } from "@/features/chat-messages";
-import { FormScene } from "@/features/form-scene";
+import { FormScene } from "@/features/companion";
 import { checkConsent, CONSENT_FIELDS, ConsentFields } from "@/features/legal";
 import { useForm } from "@/shared/api";
 import { PATHS } from "@/shared/config";

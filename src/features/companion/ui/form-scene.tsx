@@ -1,9 +1,10 @@
 import { type ComponentType, type ReactNode, type SyntheticEvent, useEffect, useRef, useState } from "react";
-import { Pip, type PipControls } from "@/features/companion";
 import { cn } from "@/shared/lib";
 import { Hills, Title } from "@/shared/ui";
 import { type Answer, type PipKind, usePipSays } from "../model/pip-says";
+import type { PipControls } from "../lib/pip";
 import styles from "./form-scene.module.css";
+import { Pip } from "./pip";
 import { Bench, Cottage, Letterbox, Sky, YoungTree } from "./scene-parts";
 
 const PICTURES = { cottage: Cottage, tree: YoungTree, letterbox: Letterbox, bench: Bench } satisfies Record<

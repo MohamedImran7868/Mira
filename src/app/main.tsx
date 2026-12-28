@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router/dom";
 import { goBackOut } from "./layouts/quick-exit";
-import { Providers } from "./providers/providers";
+import { Providers } from "./start";
 import { router } from "./routes/router";
 import "./styles/global.css";
 

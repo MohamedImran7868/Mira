@@ -38,6 +38,15 @@
     min-height: 0;
   }
 
+  .head {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .options {
+    justify-content: flex-start;
+  }
+
   .all {
     display: block;
   }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FormScene } from "@/features/form-scene";
+import { FormScene } from "@/features/companion";
 import { checkCode, CodeField, PhoneSetup } from "@/features/phone-code";
 import { callServer, findEmpty, useForm } from "@/shared/api";
 import { enterPhoneCode, signOut, useMe, useRefreshMe } from "@/shared/auth";

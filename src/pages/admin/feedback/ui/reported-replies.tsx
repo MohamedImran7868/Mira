@@ -42,7 +42,7 @@ export const ReportedReplies = () => {
                       {formatWhen(at, language)}
                     </Text>
                   </Line>
-                  <p>{body}</p>
+                  <p>{body.replaceAll("**", "")}</p>
                   <Button variant="plain" disabled={review.isPending} onClick={() => review.mutate({ id })}>
                     {t("reviewed")}
                   </Button>

@@ -73,7 +73,32 @@ textarea.box {
   width: 24px;
   height: 24px;
   margin: 1px 0 0;
-  accent-color: var(--button);
+  border: 1.5px solid var(--text-muted);
+  border-radius: 7px;
+  background: var(--field);
+  appearance: none;
+  cursor: pointer;
+}
+
+.check input::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 6px;
+  margin: 5px auto 0;
+  border: solid var(--on-button);
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.2s var(--ease-bounce);
+}
+
+.check input:checked {
+  border-color: var(--button);
+  background: var(--button);
+}
+
+.check input:checked::before {
+  transform: rotate(-45deg);
 }
 
 @media (width <= 820px) {

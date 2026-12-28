@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { FormScene } from "@/features/form-scene";
+import { FormScene } from "@/features/companion";
 import { checkNewPassword, NewPasswordField } from "@/features/new-password";
 import { callServer, useForm } from "@/shared/api";
 import { usePerson } from "@/shared/auth";

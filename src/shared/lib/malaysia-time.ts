@@ -20,7 +20,12 @@ export const formatDay = (
 ): string => new Date(day).toLocaleDateString(LOCALE[language], { ...style, timeZone: "UTC" });
 
 export const formatTime = (at: string, language: Language): string =>
-  new Date(at).toLocaleTimeString(LOCALE[language], { hour: "numeric", minute: "2-digit", timeZone: ZONE });
+  new Date(at).toLocaleTimeString(LOCALE[language], {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: ZONE,
+  });
 
 const TODAY: Record<Language, string> = { en: "Today", ms: "Hari ini" };
 const YESTERDAY: Record<Language, string> = { en: "Yesterday", ms: "Semalam" };

@@ -3,7 +3,7 @@
  * Anything else, such as sign-in and pictures, is passed on to the local Supabase.
  *   deno run --config supabase/functions/deno.json -A tests/server/local-server.ts
  */
-const SUPABASE = Deno.env.get("SUPABASE_URL")!;
+const SUPABASE = Deno.env.get("SUPABASE_URL") ?? "http://127.0.0.1:54321";
 const PORT = Number(Deno.env.get("PORT") ?? 54330);
 const AI_PORT = PORT + 1;
 Deno.env.set("AI_URL", `http://127.0.0.1:${AI_PORT}`);
@@ -23,7 +23,7 @@ for await (const { name, isDirectory } of Deno.readDir(functions)) {
 }
 Object.defineProperty(Deno, "serve", { value: realServe, configurable: true });
 
-realServe({ port: PORT, hostname: "127.0.0.1", onListen: () => console.log("ready") }, async (req) => {
+realServe({ port: PORT, hostname: "127.0.0.1", onListen: () => Deno.stdout.writeSync(new TextEncoder().encode("ready\n")) }, async (req) => {
   const { pathname, search } = new URL(req.url);
   const handler = handlers.get(pathname.replace("/functions/v1/", ""));
   if (handler) return handler(req);

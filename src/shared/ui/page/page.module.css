@@ -58,6 +58,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 20px;
+  min-height: 44px;
   margin-bottom: 12px;
 }
 

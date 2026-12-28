@@ -1,5 +1,5 @@
 import { useNavigate, useSearchParams } from "react-router";
-import { FormScene } from "@/features/form-scene";
+import { FormScene } from "@/features/companion";
 import { checkNewPassword, NewPasswordField } from "@/features/new-password";
 import { callServer, findEmpty, LIMITS, useForm, useServer } from "@/shared/api";
 import { startSession } from "@/shared/auth";

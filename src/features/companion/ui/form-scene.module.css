@@ -158,21 +158,21 @@
   stroke-linejoin: round;
 }
 
-.tree {
+.young {
   transform: scale(0.62);
   transform-origin: 152px 298px;
   transition: transform 1.3s cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 
-.side[data-answered="1"] .tree {
+.side[data-answered="1"] .young {
   transform: scale(0.76);
 }
 
-.side[data-answered="2"] .tree {
+.side[data-answered="2"] .young {
   transform: scale(0.88);
 }
 
-.side[data-answered="3"] .tree {
+.side[data-answered="3"] .young {
   transform: none;
 }
 
