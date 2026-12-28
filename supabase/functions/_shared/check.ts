@@ -37,8 +37,7 @@ export const email: Check<string> = (value, field) => {
   return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(address) ? address : refuse("not_valid", field);
 };
 
-export const bool: Check<boolean> = (value, field) =>
-  typeof value === "boolean" ? value : refuse("not_valid", field);
+export const bool: Check<boolean> = (value, field) => typeof value === "boolean" ? value : refuse("not_valid", field);
 
 export const whole = (min: number, max: number): Check<number> => (value, field) =>
   typeof value === "number" && Number.isInteger(value) && value >= min && value <= max

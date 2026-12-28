@@ -18,14 +18,19 @@ export const collectEverything = async (db: Database, caller: Caller): Promise<R
     mine("consents", "kind, version, language, agreed, created_at", "created_at"),
     caller.studentId
       ? rows(
-        db.from("chatsession").select("chat_name, created_at, message(sender, message_content, message_timestamp, helpful)")
+        db.from("chatsession").select(
+          "chat_name, created_at, message(sender, message_content, message_timestamp, helpful)",
+        )
           .eq("studentid", caller.studentId).order("created_at")
           .order("message_timestamp", { referencedTable: "message" }),
       )
       : [],
     caller.studentId
       ? rows(
-        db.from("feedback").select("feedback_rating, feedback_message, created_at, reply").eq("user_Id", caller.studentId)
+        db.from("feedback").select("feedback_rating, feedback_message, created_at, reply").eq(
+          "user_Id",
+          caller.studentId,
+        )
           .order("created_at"),
       )
       : [],

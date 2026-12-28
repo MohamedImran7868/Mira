@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
+import type { Page } from "./contract/api.ts";
 
 export type Database = SupabaseClient;
 
@@ -38,6 +39,23 @@ export const maybe = async <T>(query: PromiseLike<Result<T>>): Promise<T | null>
   const { data, error } = await query;
   if (error) throw error;
   return data ?? null;
+};
+
+export const PAGE_SIZE = 10;
+
+type Counted<Row> = PromiseLike<{ data: Row[] | null; count: number | null; error: unknown }>;
+
+/** One page of a longer list. The query has to ask for an exact count. */
+export const readPage = async <Row, Item>(
+  query: { range: (from: number, to: number) => Counted<Row> },
+  page: number,
+  toItem: (row: Row) => Item,
+): Promise<Page<Item>> => {
+  const from = (page - 1) * PAGE_SIZE;
+  const { data, count, error } = await query.range(from, from + PAGE_SIZE - 1);
+  // Asking for a page past the end is an empty page, not a failure.
+  if (error && (error as { code?: string }).code !== "PGRST103") throw error;
+  return { items: (data ?? []).map(toItem), total: count ?? 0, page, pageSize: PAGE_SIZE };
 };
 
 /** Search text can't carry the characters that mean something in a filter. */

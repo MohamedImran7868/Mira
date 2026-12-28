@@ -1,5 +1,6 @@
 /** Slurs can't be used as a name that others see. */
-const SLURS = /\b(n[i1]gg(er|a)s?|f[a4]gg?[o0]ts?|k[i1]kes?|ch[i1]nks?|sp[i1]cs?|tr[a4]nn(y|ies)|ret[a4]rds?|keling|pariah)\b/i;
+const SLURS =
+  /\b(n[i1]gg(er|a)s?|f[a4]gg?[o0]ts?|k[i1]kes?|ch[i1]nks?|sp[i1]cs?|tr[a4]nn(y|ies)|ret[a4]rds?|keling|pariah)\b/i;
 
 /** Strong words in feedback are sent as they are, but stay hidden from admins until they tap. */
 const STRONG =

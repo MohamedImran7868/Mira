@@ -26,15 +26,28 @@ export const checkPassword = async (password: string): Promise<void> => {
 };
 
 /** Cloudflare's free robot check. It only runs once TURNSTILE_SECRET_KEY is set. */
-export const checkHuman = async (context: Context<"anyone">, token: string | undefined, place: string): Promise<void> => {
+export const checkHuman = async (
+  context: Context<"anyone">,
+  token: string | undefined,
+  place: string,
+): Promise<void> => {
   const secret = Deno.env.get("TURNSTILE_SECRET_KEY");
   if (!secret) return;
   const form = new FormData();
   form.append("secret", secret);
   form.append("response", token ?? "");
   form.append("remoteip", context.address);
-  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    body: form,
+  });
   if ((await response.json()).success) return;
-  await logAttack(context.db, { kind: "robot", outcome: "stopped", address: context.address, place, caller: context.caller });
+  await logAttack(context.db, {
+    kind: "robot",
+    outcome: "stopped",
+    address: context.address,
+    place,
+    caller: context.caller,
+  });
   throw new MiraError("robot_check_failed");
 };

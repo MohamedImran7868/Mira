@@ -34,10 +34,57 @@ enabled = false
 enabled = false
 project_id = "mira"
 
-# These take calls from people who aren't signed in yet.
-# Every other function needs a signed-in user's token.
-[functions.register-student]
+# Each function checks the sign-in itself, so it can answer in Mira's own words.
+[functions.site]
 verify_jwt = false
 
-[functions.resend-verification]
+[functions.account]
+verify_jwt = false
+
+[functions.me]
+verify_jwt = false
+
+[functions.chats]
+verify_jwt = false
+
+[functions.talk]
+verify_jwt = false
+
+[functions.moods]
+verify_jwt = false
+
+[functions.journal]
+verify_jwt = false
+
+[functions.keepsakes]
+verify_jwt = false
+
+[functions.feedback]
+verify_jwt = false
+
+[functions.admin-dashboard]
+verify_jwt = false
+
+[functions.admin-users]
+verify_jwt = false
+
+[functions.admin-feedback]
+verify_jwt = false
+
+[functions.admin-resources]
+verify_jwt = false
+
+[functions.admin-team]
+verify_jwt = false
+
+[functions.admin-settings]
+verify_jwt = false
+
+[functions.admin-health]
+verify_jwt = false
+
+[functions.admin-security]
+verify_jwt = false
+
+[functions.jobs]
 verify_jwt = false

@@ -1,6 +1,17 @@
 import type { Me, Preferences } from "../_shared/contract/api.ts";
 import { LEGAL_VERSION, LIMITS } from "../_shared/contract/limits.ts";
-import { bool, language, list, MiraError, nullable, oneOf, optional, optionalText, text, whole } from "../_shared/check.ts";
+import {
+  bool,
+  language,
+  list,
+  MiraError,
+  nullable,
+  oneOf,
+  optional,
+  optionalText,
+  text,
+  whole,
+} from "../_shared/check.ts";
 import { logAttack } from "../_shared/attacks.ts";
 import { type Database, maybe, randomCode, rows, scramble } from "../_shared/database.ts";
 import { emailWorks } from "../_shared/emails.ts";
@@ -86,16 +97,20 @@ serveActions("me", "signed-in", (action) => {
     };
   });
 
-  action("save", { name: text(LIMITS.name), contact: optional(optionalText(LIMITS.contact)) }, async ({ db, caller, input }) => {
-    if (isRudeName(input.name)) throw new MiraError("rude_name", "name");
-    await rows(
-      db.from("user").update({ user_name: input.name, updated_at: new Date().toISOString() }).eq("userID", caller.id),
-    );
-    if (caller.role === "admin" && input.contact !== undefined) {
-      await rows(db.from("admin").update({ admin_contact: input.contact }).eq("userID", caller.id));
-    }
-    return done;
-  });
+  action(
+    "save",
+    { name: text(LIMITS.name), contact: optional(optionalText(LIMITS.contact)) },
+    async ({ db, caller, input }) => {
+      if (isRudeName(input.name)) throw new MiraError("rude_name", "name");
+      await rows(
+        db.from("user").update({ user_name: input.name, updated_at: new Date().toISOString() }).eq("userID", caller.id),
+      );
+      if (caller.role === "admin" && input.contact !== undefined) {
+        await rows(db.from("admin").update({ admin_contact: input.contact }).eq("userID", caller.id));
+      }
+      return done;
+    },
+  );
 
   action("savePreferences", {
     look: optional(oneOf(["day", "night", "device"])),
@@ -151,26 +166,30 @@ serveActions("me", "signed-in", (action) => {
     return done;
   });
 
-  action("savePicture", { webp: text(Math.ceil(LIMITS.pictureBytes * 1.4)) }, async ({ db, caller, input, address }) => {
-    let bytes: Uint8Array;
-    try {
-      bytes = Uint8Array.from(atob(input.webp), (character) => character.charCodeAt(0));
-    } catch {
-      throw new MiraError("image_type");
-    }
-    if (bytes.length > LIMITS.pictureBytes) throw new MiraError("image_too_big");
-    if (!isWebp(bytes)) {
-      await logAttack(db, { kind: "harmful_file", outcome: "refused", address, place: "me", caller });
-      throw new MiraError("image_type");
-    }
-    await dropOldPicture(db, caller);
-    // The name is made here, so nobody can replace someone else's picture.
-    const fileName = `${randomCode(16)}.webp`;
-    const { error } = await db.storage.from(PICTURES).upload(fileName, bytes, { contentType: "image/webp" });
-    if (error) throw error;
-    await rows(db.from("user").update({ user_image: fileName }).eq("userID", caller.id));
-    return { picture: pictureUrl(fileName) ?? "" };
-  });
+  action(
+    "savePicture",
+    { webp: text(Math.ceil(LIMITS.pictureBytes * 1.4)) },
+    async ({ db, caller, input, address }) => {
+      let bytes: Uint8Array;
+      try {
+        bytes = Uint8Array.from(atob(input.webp), (character) => character.charCodeAt(0));
+      } catch {
+        throw new MiraError("image_type");
+      }
+      if (bytes.length > LIMITS.pictureBytes) throw new MiraError("image_too_big");
+      if (!isWebp(bytes)) {
+        await logAttack(db, { kind: "harmful_file", outcome: "refused", address, place: "me", caller });
+        throw new MiraError("image_type");
+      }
+      await dropOldPicture(db, caller);
+      // The name is made here, so nobody can replace someone else's picture.
+      const fileName = `${randomCode(16)}.webp`;
+      const { error } = await db.storage.from(PICTURES).upload(fileName, bytes, { contentType: "image/webp" });
+      if (error) throw error;
+      await rows(db.from("user").update({ user_image: fileName }).eq("userID", caller.id));
+      return { picture: pictureUrl(fileName) ?? "" };
+    },
+  );
 
   action("removePicture", {}, async ({ db, caller }) => {
     await dropOldPicture(db, caller);

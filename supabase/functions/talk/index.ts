@@ -1,4 +1,5 @@
 import type { Chat, GuestLine, TalkEvent } from "../_shared/contract/api.ts";
+import { BUILT_IN_HELPLINES } from "../_shared/contract/helplines.ts";
 import { LIMITS } from "../_shared/contract/limits.ts";
 import { CHAT_COLUMNS, nameFrom, requireOwnChat, toChat } from "../_shared/chats.ts";
 import { bool, id, language, list, MiraError, object, oneOf, optional, text } from "../_shared/check.ts";
@@ -37,6 +38,17 @@ type Talk = {
   /** Keeps the finished reply and says what the site needs to know about it. */
   finish: (reply: string, emotion: keyof typeof MOOD_OF | null, isCrisisReply: boolean) => Promise<TalkEvent>;
   giveBack: () => Promise<void>;
+  /** Returns the message to the day's count, at most once. */
+  returnTurn: () => Promise<void>;
+};
+
+const once = (run: () => Promise<unknown>): () => Promise<void> => {
+  let isDone = false;
+  return async () => {
+    if (isDone) return;
+    isDone = true;
+    await run();
+  };
 };
 
 const call = async (db: Database, name: string, values: Record<string, unknown>) => {
@@ -84,7 +96,7 @@ const remembered = async (db: Database, chatId: string): Promise<Turn[]> => {
 };
 
 const talkAsUser = async (
-  { db, caller }: Context<"user">,
+  { db, caller }: { db: Database; caller: Pick<Context<"user">["caller"], "id" | "studentId"> },
   asked: Input,
   isDanger: boolean,
   send: Send,
@@ -103,9 +115,9 @@ const talkAsUser = async (
     const allowed = await call(db, "use_chat_turn", { p_user_id: caller.id, p_limit: settings.userDaily });
     if (!allowed) throw new MiraError("daily_limit");
   }
-  const giveBack = async () => {
+  const returnTurn = once(async () => {
     if (!isDanger) await call(db, "give_turn_back", { p_user: caller.id, p_connection: null });
-  };
+  });
 
   let chat: Chat;
   let isNew = false;
@@ -122,7 +134,7 @@ const talkAsUser = async (
       );
     }
   } catch (error) {
-    await giveBack();
+    await returnTurn();
     throw error;
   }
   send({ type: "chat", chat });
@@ -131,8 +143,9 @@ const talkAsUser = async (
   return {
     history: await remembered(db, chat.id),
     prompt: systemPrompt(preferences, asked.language),
+    returnTurn,
     giveBack: async () => {
-      await giveBack();
+      await returnTurn();
       // The words go back into the writing box, so nothing is left behind here.
       if (isNew) await rows(db.from("chatsession").delete().eq("chatid", chat.id));
       else await rows(db.from("message").delete().eq("chatid", chat.id).eq("client_id", asked.clientId));
@@ -190,15 +203,17 @@ const talkAsGuest = async (context: Context<"anyone">, asked: Input, isDanger: b
     });
     if (turn !== "ok") throw new MiraError(turn);
   }
+  const returnTurn = once(async () => {
+    if (!isDanger) await call(db, "give_turn_back", { p_user: null, p_connection: connection });
+  });
   return {
+    returnTurn,
     history: [...history, { from: "me", text: asked.message }].map((line) => ({
       role: line.from === "me" ? "user" : "assistant",
       content: line.text.slice(0, LIMITS.message),
     })),
     prompt: systemPrompt(START_PREFERENCES, asked.language),
-    giveBack: async () => {
-      if (!isDanger) await call(db, "give_turn_back", { p_user: null, p_connection: connection });
-    },
+    giveBack: returnTurn,
     // Nothing a guest writes is saved. Only the count goes up.
     finish: async (reply, _emotion, isCrisisReply) => {
       if (!history.length) await call(db, "count_total", { p_field: "guest_chats" });
@@ -244,7 +259,7 @@ const reply = async (context: Context<"anyone">, asked: Input, isDanger: boolean
   const { db, caller } = context;
   const started = Date.now();
   const talk = caller?.studentId
-    ? await talkAsUser(context as Context<"user">, asked, isDanger, send)
+    ? await talkAsUser({ db, caller: { id: caller.id, studentId: caller.studentId } }, asked, isDanger, send)
     : await talkAsGuest(context, asked, isDanger);
   if (talk === "answered") return;
 
@@ -263,16 +278,13 @@ const reply = async (context: Context<"anyone">, asked: Input, isDanger: boolean
     else {
       let isFirst = true;
       emotion = await answerFromAi(talk, (part) => {
-        if (isFirst) EdgeRuntime.waitUntil(noteReplyTime(db, Date.now() - started));
+        if (isFirst) void noteReplyTime(db, Date.now() - started);
         isFirst = false;
         say(part);
       });
       if (emotion === "crisis") {
         // A reply that shows the helplines never counts towards the day's messages.
-        await call(db, "give_turn_back", {
-          p_user: caller?.id ?? null,
-          p_connection: caller ? null : await scramble(`guest:${today()}:${context.address}`),
-        });
+        await talk.returnTurn();
         await sayHelplines();
       }
     }
@@ -288,25 +300,39 @@ const reply = async (context: Context<"anyone">, asked: Input, isDanger: boolean
   }
 };
 
+/** Supabase would stop the function when the person closes the page, before the reply is saved. */
+const keepRunning = (work: Promise<void>): void => {
+  const { EdgeRuntime } = globalThis as { EdgeRuntime?: { waitUntil: (work: Promise<void>) => void } };
+  EdgeRuntime?.waitUntil(work);
+};
+
 const noteReplyTime = async (db: Database, tookMs: number): Promise<void> => {
-  await rows(db.from("reply_times").insert({ took_ms: tookMs }));
+  const { error } = await db.from("reply_times").insert({ took_ms: tookMs });
+  if (error) console.error("The reply time wasn't saved:", error.code);
+};
+
+/** Help is never held back, not even when the database is down. */
+const answerDangerAnyway = (asked: Input, send: Send): void => {
+  const helplines = crisisReply(languageOf(asked.message, asked.language), BUILT_IN_HELPLINES);
+  send({ type: "text", text: helplines });
+  send({ type: "done", messageId: null, crisis: true, left: null });
 };
 
 serve(async (req) => {
   const asked = input(await readRequest(req), "request");
   const isDanger = isCrisis(asked.message);
-  // Checked before every limit and block, so help is never held back.
-  const context = isDanger
-    ? await identify(req, connect())
-    : await enter(req, "anyone", "talk");
-  if (context.caller && !context.caller.studentId) throw new MiraError("no_access");
-  if (!context.caller && !asked.guest) throw new MiraError("sign_in_needed");
+  // Checked before every limit and block.
+  const context = isDanger ? await identify(req, connect()).catch(() => null) : await enter(req, "anyone", "talk");
+  if (context?.caller && !context.caller.studentId) throw new MiraError("no_access");
+  if (context && !context.caller && !asked.guest) throw new MiraError("sign_in_needed");
 
   const encoder = new TextEncoder();
   const body = new ReadableStream({
-    async start(controller) {
+    start(controller) {
       let isOpen = true;
+      let hasText = false;
       const send: Send = (event) => {
+        if (event.type === "text") hasText = true;
         if (!isOpen) return;
         try {
           controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
@@ -314,12 +340,18 @@ serve(async (req) => {
           isOpen = false; // The person left. The reply is still finished and saved.
         }
       };
-      try {
-        await reply(context, asked, isDanger, send);
-      } catch (error) {
-        send({ type: "error", code: error instanceof MiraError ? error.code : "mira_busy" });
-      }
-      if (isOpen) controller.close();
+      const run = async () => {
+        try {
+          if (!context) throw new MiraError("mira_busy");
+          await reply(context, asked, isDanger, send);
+        } catch (error) {
+          if (isDanger && !hasText) answerDangerAnyway(asked, send);
+          else if (isDanger) send({ type: "done", messageId: null, crisis: true, left: null });
+          else send({ type: "error", code: error instanceof MiraError ? error.code : "mira_busy" });
+        }
+        if (isOpen) controller.close();
+      };
+      keepRunning(run());
     },
   });
   // This content type makes supabase-js hand the page the stream as it arrives.

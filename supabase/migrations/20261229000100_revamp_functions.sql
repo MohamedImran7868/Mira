@@ -332,7 +332,7 @@ language sql set search_path to '' as $$
   where u."userID" = r.user_id and p.user_id = r.user_id and r.is_on
     and extract(isodow from now() at time zone 'Asia/Kuala_Lumpur')::smallint = any (r.days)
     and r.last_sent_on is distinct from public.malaysia_day()
-    and (now() at time zone 'Asia/Kuala_Lumpur')::time between r.at and r.at + interval '45 minutes'
+    and (now() at time zone 'Asia/Kuala_Lumpur')::time - r.at between interval '0' and interval '45 minutes'
   returning r.user_id, u.user_email::text, r.purpose, p.language;
 $$;
 

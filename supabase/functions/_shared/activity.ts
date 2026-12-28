@@ -29,7 +29,12 @@ type Row = {
   created_at: string;
 };
 /** Lines from before the revamp use other words for the same things. */
-const OLD_KIND: Record<string, ActivityKind> = { Added: "added", Updated: "changed", Deleted: "deleted", Submitted: "added" };
+const OLD_KIND: Record<string, ActivityKind> = {
+  Added: "added",
+  Updated: "changed",
+  Deleted: "deleted",
+  Submitted: "added",
+};
 const OLD_THING: Record<string, ActivityThing> = { student: "user" };
 
 export const toActivity = (row: Row): Activity => ({

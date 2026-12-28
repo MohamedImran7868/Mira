@@ -268,7 +268,10 @@ export type Api = {
     opened: Action<{ id: string }, Done>;
   };
   account: {
-    signIn: Action<{ email: string; password: string; robotToken?: string }, { accessToken: string; refreshToken: string }>;
+    signIn: Action<
+      { email: string; password: string; robotToken?: string },
+      { accessToken: string; refreshToken: string }
+    >;
     register: Action<
       {
         name: string;
@@ -394,9 +397,7 @@ export type Api = {
 
 export type FunctionName = keyof Api;
 export type ActionName<F extends FunctionName> = keyof Api[F] & string;
-export type InputOf<F extends FunctionName, A extends ActionName<F>> = Api[F][A] extends Action<infer I, unknown>
-  ? I
+export type InputOf<F extends FunctionName, A extends ActionName<F>> = Api[F][A] extends Action<infer I, unknown> ? I
   : never;
-export type OutputOf<F extends FunctionName, A extends ActionName<F>> = Api[F][A] extends Action<infer _I, infer O>
-  ? O
+export type OutputOf<F extends FunctionName, A extends ActionName<F>> = Api[F][A] extends Action<infer _I, infer O> ? O
   : never;

@@ -28,7 +28,9 @@ export type OwnMessage = { id: string; body: string; sender: "human" | "bot"; he
 
 export const requireOwnMessage = async (db: Database, caller: Owner, messageId: string): Promise<OwnMessage> => {
   const row = await maybe(
-    db.from("message").select(`messageid, message_content, sender, helpful, chatsession!inner(${CHAT_COLUMNS}, studentid)`)
+    db.from("message").select(
+      `messageid, message_content, sender, helpful, chatsession!inner(${CHAT_COLUMNS}, studentid)`,
+    )
       .eq("messageid", messageId).eq("chatsession.studentid", caller.studentId).maybeSingle(),
   );
   if (!row) throw new MiraError("not_found");

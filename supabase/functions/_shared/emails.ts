@@ -71,8 +71,10 @@ export const reminderEmail = (purpose: keyof typeof REMINDERS): Email => ({
 export const unusedAccountEmail = (): Email => ({
   subject: { en: "Your Mira account will be deleted in 30 days", ms: "Akaun Mira anda akan dipadam dalam 30 hari" },
   lines: {
-    en: "You haven't used your Mira account for two years. We'll delete it, with everything in it, in 30 days. Sign in once if you want to keep it.",
-    ms: "Anda tidak menggunakan akaun Mira selama dua tahun. Kami akan memadamnya bersama semua isinya dalam 30 hari. Log masuk sekali jika anda mahu menyimpannya.",
+    en:
+      "You haven't used your Mira account for two years. We'll delete it, with everything in it, in 30 days. Sign in once if you want to keep it.",
+    ms:
+      "Anda tidak menggunakan akaun Mira selama dua tahun. Kami akan memadamnya bersama semua isinya dalam 30 hari. Log masuk sekali jika anda mahu menyimpannya.",
   },
   button: { text: { en: "Sign in", ms: "Log masuk" }, path: "/login" },
 });

@@ -53,7 +53,8 @@ const STATUS: Partial<Record<ErrorCode, number>> = {
 export const siteUrl = (): string => (Deno.env.get("SITE_URL") || "http://localhost:5173").replace(/\/+$/, "");
 
 /** Only Mira's own addresses may call. ALLOWED_ORIGINS adds more, such as a preview site. */
-const allowedOrigins = (): string[] => [siteUrl(), ...(Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((o) => o.trim())];
+const allowedOrigins =
+  (): string[] => [siteUrl(), ...(Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((o) => o.trim())];
 
 export const corsFor = (req: Request): Record<string, string> => {
   const origin = req.headers.get("Origin") ?? "";
@@ -123,7 +124,9 @@ const checkAccess = async (context: Context<"anyone">, access: Access, place: st
   if (access === "anyone") return;
   if (!caller) throw new MiraError("sign_in_needed");
   if (!mayEnter(caller, access)) {
-    if (caller.role === "user") await logAttack(db, { kind: "no_permission", outcome: "refused", address, place, caller });
+    if (caller.role === "user") {
+      await logAttack(db, { kind: "no_permission", outcome: "refused", address, place, caller });
+    }
     throw new MiraError("no_access");
   }
   if (isAdminOnly(access) && !caller.provedByCode) throw new MiraError("code_needed");
@@ -141,7 +144,9 @@ export const limit = async (
   const { data: allowed, error } = await db.rpc("allow_hit", { p_key: key, p_seconds: seconds, p_limit: times });
   if (error) throw error;
   if (allowed) return;
-  if (what === "requests") await logAttack(db, { kind: "too_many_requests", outcome: "slowed", address, place: what, caller });
+  if (what === "requests") {
+    await logAttack(db, { kind: "too_many_requests", outcome: "slowed", address, place: what, caller });
+  }
   throw new MiraError(code);
 };
 
@@ -228,7 +233,7 @@ export const serveActions = <F extends FunctionName, A extends Access>(
     const handler = typeof action === "string" ? actions.get(action) : undefined;
     if (!handler) throw new MiraError("not_found");
     const context = await enter(req, access, name);
-    if (handler.access !== access) await checkAccess(context, handler.access, `${name}/${action}`);
+    if (handler.access !== access) await checkAccess({ ...context }, handler.access, `${name}/${action}`);
     const trick = looksLikeAttack(name, rest);
     if (trick) await logAttack(context.db, { ...trick, address: context.address, place: name, caller: context.caller });
     return handler.run({ ...context, input: handler.input(rest, "request") });

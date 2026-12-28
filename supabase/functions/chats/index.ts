@@ -71,9 +71,7 @@ serveActions("chats", "user", (action) => {
     if (message.helpful === input.helpful) return done;
     await rows(db.from("message").update({ helpful: input.helpful }).eq("messageid", message.id));
     const count = (mark: number | null, by: number) =>
-      mark === null
-        ? null
-        : db.rpc("count_total", { p_field: mark === 1 ? "helpful" : "unhelpful", p_by: by });
+      mark === null ? null : db.rpc("count_total", { p_field: mark === 1 ? "helpful" : "unhelpful", p_by: by });
     await count(message.helpful, -1);
     await count(input.helpful, 1);
     return done;
@@ -86,7 +84,9 @@ serveActions("chats", "user", (action) => {
     const message = await requireOwnMessage(db, caller, input.messageId);
     if (message.sender !== "bot") throw new MiraError("not_valid");
     const fresh = await rows(
-      db.from("message").update({ reported: true }).eq("messageid", message.id).eq("reported", false).select("messageid"),
+      db.from("message").update({ reported: true }).eq("messageid", message.id).eq("reported", false).select(
+        "messageid",
+      ),
     );
     // The report holds a copy of this one reply and no name.
     if (fresh.length) await rows(db.from("reply_reports").insert({ reason: input.reason, body: message.body }));

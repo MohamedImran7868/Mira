@@ -124,7 +124,10 @@ serveActions("account", "anyone", (action) => {
 
   action("invitation", { token: text(100) }, async ({ db, input }) => {
     const invitation = await maybe(
-      db.from("invitations").select("invited_by_name").eq("token_hash", await scramble(input.token)).eq("status", "sent")
+      db.from("invitations").select("invited_by_name").eq("token_hash", await scramble(input.token)).eq(
+        "status",
+        "sent",
+      )
         .gt("expires_at", new Date().toISOString()).maybeSingle(),
     );
     if (!invitation) throw new MiraError("link_expired");
@@ -192,7 +195,10 @@ serveActions("account", "anyone", (action) => {
 async function isOverTries({ db, address }: Context<"anyone">, who: string): Promise<boolean> {
   const key = await scramble(`wrong-password:${address}:${who}`);
   const recent = await rows(
-    db.from("rate_hits").select("hits").eq("key", key).gt("window_start", new Date(Date.now() - 15 * 60_000).toISOString()),
+    db.from("rate_hits").select("hits").eq("key", key).gt(
+      "window_start",
+      new Date(Date.now() - 15 * 60_000).toISOString(),
+    ),
   );
   return recent.some((window) => window.hits >= WRONG_TRIES);
 }
