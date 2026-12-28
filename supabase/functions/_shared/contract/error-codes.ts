@@ -1,0 +1,42 @@
+/** Every failure the server can name. The site turns each one into a sentence in the person's language. */
+export const ERROR_CODES = [
+  "offline",
+  "timed_out",
+  "sign_in_needed",
+  "no_access",
+  "code_needed",
+  "wrong_login",
+  "wrong_code",
+  "email_not_confirmed",
+  "too_many_tries",
+  "email_taken",
+  "weak_password",
+  "leaked_password",
+  "link_expired",
+  "email_not_sent",
+  "daily_limit",
+  "guest_limit",
+  "guests_off",
+  "sign_ups_paused",
+  "robot_check_failed",
+  "mira_busy",
+  "reply_cut",
+  "paused",
+  "required",
+  "too_long",
+  "not_valid",
+  "rude_name",
+  "image_type",
+  "image_too_big",
+  "not_found",
+  "changed_meanwhile",
+  "already_admin",
+  "invite_pending",
+  "last_super_admin",
+  "list_full",
+  "unknown",
+] as const;
+
+export type ErrorCode = (typeof ERROR_CODES)[number];
+
+export const isErrorCode = (value: unknown): value is ErrorCode => ERROR_CODES.some((code) => code === value);

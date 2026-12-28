@@ -1,5 +1,39 @@
 project_id = "mira"
 
+[api]
+schemas = ["public"]
+extra_search_path = ["public"]
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = false
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**"]
+minimum_password_length = 8
+
+[auth.email]
+enable_confirmations = true
+# Links in emails stop working after 50 minutes.
+otp_expiry = 3000
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[studio]
+enabled = false
+
+[analytics]
+enabled = false
+
+[realtime]
+enabled = false
+project_id = "mira"
+
 # These take calls from people who aren't signed in yet.
 # Every other function needs a signed-in user's token.
 [functions.register-student]
