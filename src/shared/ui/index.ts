@@ -11,6 +11,7 @@ export * from "./loading";
 export * from "./logo";
 export * from "./mood";
 export * from "./page";
+export * from "./robot-check";
 export * from "./save-bar";
 export * from "./search";
 export * from "./stepper";

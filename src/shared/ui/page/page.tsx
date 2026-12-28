@@ -18,14 +18,23 @@ export const HillBand = ({ isWhole, children }: { isWhole?: boolean; children: R
   </div>
 );
 
+type TitleProps = {
+  children: ReactNode;
+  /** What the browser tab says, when it should differ from the title on the page. */
+  tab?: string;
+  className?: string;
+};
 /** The page's title. It takes the focus when the page opens, so screen readers start there. */
-export const Title = ({ children, className }: { children: ReactNode; className?: string }) => {
+export const Title = ({ children, tab, className }: TitleProps) => {
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
   return (
-    <h1 ref={title} tabIndex={-1} className={className}>
-      {children}
-    </h1>
+    <>
+      <title>{`${tab ?? (typeof children === "string" ? children : "")} | Mira`.replace(/^ \| /, "")}</title>
+      <h1 ref={title} tabIndex={-1} className={className}>
+        {children}
+      </h1>
+    </>
   );
 };
 

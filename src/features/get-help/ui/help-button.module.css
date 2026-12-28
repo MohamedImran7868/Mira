@@ -1,0 +1,11 @@
+.button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--help);
+  border-radius: var(--radius-round);
+  background: var(--page-fill);
+  color: var(--help);
+  font-size: var(--size-base);
+  font-weight: 600;
+  white-space: nowrap;
+}

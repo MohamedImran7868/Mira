@@ -29,7 +29,7 @@
   width: 100%;
   min-height: 52px;
   padding: 12px 15px;
-  border: 1.5px solid color-mix(in srgb, var(--text-muted) 70%, transparent);
+  border: 1.5px solid color-mix(in sRGB, var(--text-muted) 70%, transparent);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--text);

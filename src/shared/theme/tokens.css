@@ -19,6 +19,7 @@
   --radius-lg: 24px;
   --radius-xl: 36px;
   --radius-round: 99px;
+  --header-height: 74px;
   --gutter: clamp(16px, 5vw, 56px);
   --page: 1180px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -30,6 +31,10 @@
   --on-night-sky: #ffffff;
   --backdrop: #0b1030a6;
   --star: #e0a030;
+  --orb-sun: radial-gradient(#fff3c9, #ffd27a 70%);
+  --orb-sun-glow: #ffd98f80;
+  --orb-moon: radial-gradient(circle at 34% 34%, #0000 0 38px, #f3efdc 39px);
+  --orb-moon-glow: #d9d6f5;
   --paper: #fffdf6;
   --margin-line: #e58d86;
   --tip-bg: #0b0f28;
@@ -117,6 +122,8 @@
   --set-tin-dark: #4672a8;
   --set-fence: #fff9ee;
   --set-lane: #ead9b8;
+  --set-cloud: #ffffff;
+  --set-star: #fff3d6;
   --stage: radial-gradient(circle at 50% 42%, #eaf7ef, #cfe4f3);
 
   /* charts, used on the admin pages */

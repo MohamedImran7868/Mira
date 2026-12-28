@@ -145,3 +145,51 @@ mark {
     scroll-behavior: auto !important;
   }
 }
+
+/* Night spreads out from the button that was tapped. */
+@property --turned {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  mask-image: radial-gradient(
+    circle at var(--turn-x) var(--turn-y),
+    #000 calc(var(--turned) - 420px),
+    #0000 var(--turned)
+  );
+  animation: turn-look 1.7s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+@keyframes turn-look {
+  from {
+    --turned: 0px;
+  }
+
+  to {
+    --turned: var(--turn-reach);
+  }
+}
+
+::view-transition-group(orbs),
+::view-transition-image-pair(orbs),
+::view-transition-new(orbs),
+::view-transition-old(orbs) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(orbs) {
+  display: none;
+}

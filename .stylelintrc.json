@@ -3,6 +3,9 @@
   "rules": {
     "color-no-hex": true,
     "color-named": "never",
+    "color-hex-length": null,
+    "import-notation": "string",
+    "value-keyword-case": ["lower", { "ignoreKeywords": ["Figtree", "currentColor"], "camelCaseSvgKeywords": true }],
     "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
     "declaration-property-value-allowed-list": { "font-size": ["/^var\\(--size-/", "inherit", "0"] },
     "declaration-property-value-disallowed-list": { "font-family": ["/^(?!var|inherit)/"] },

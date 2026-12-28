@@ -14,6 +14,7 @@ export const useForm = <const Field extends string>(fields: readonly Field[], { 
   const [errors, setErrors] = useState<FieldErrors<Field>>({});
   const [failure, setFailure] = useState<AppError | null>(null);
   const [isSending, setIsSending] = useState(false);
+  const [attempts, setAttempts] = useState(0);
 
   const focusFirst = (form: HTMLFormElement, wrong: FieldErrors<Field>) => {
     const name = fields.find((field) => wrong[field]);
@@ -50,10 +51,11 @@ export const useForm = <const Field extends string>(fields: readonly Field[], { 
       } else setFailure(found);
     } finally {
       setIsSending(false);
+      setAttempts((count) => count + 1);
     }
   };
 
-  return { onSubmit, errors, failure, isSending };
+  return { onSubmit, errors, failure, isSending, attempts };
 };
 
 /** Names the empty ones among these fields. */

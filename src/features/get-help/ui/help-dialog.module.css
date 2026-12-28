@@ -1,0 +1,47 @@
+.danger {
+  font-weight: 700;
+}
+
+.danger a {
+  font-size: var(--size-xl);
+}
+
+.lines li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  border-top: 1px solid var(--border);
+}
+
+.lines small {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+}
+
+.lines a {
+  padding: 10px 0;
+  font-size: var(--size-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.card {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--mira);
+  color: var(--on-mira);
+}
+
+.card h3 {
+  font-size: var(--size-base);
+}
+
+.card a {
+  font-weight: 700;
+}

@@ -1,0 +1,15 @@
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+}
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.tabs {
+  display: contents;
+}

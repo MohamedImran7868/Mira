@@ -9,7 +9,7 @@
 .loading i {
   width: 14px;
   height: 14px;
-  border-radius: 0 60% 0 60%;
+  border-radius: 0 60%;
   background: var(--mood-2);
   animation: breathe 1.6s ease-in-out infinite;
 }

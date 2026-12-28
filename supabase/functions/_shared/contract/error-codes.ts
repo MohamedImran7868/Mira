@@ -25,6 +25,7 @@ export const ERROR_CODES = [
   "required",
   "too_long",
   "not_valid",
+  "not_the_same",
   "rude_name",
   "image_type",
   "image_too_big",
