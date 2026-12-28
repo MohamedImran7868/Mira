@@ -1,0 +1,40 @@
+.lead {
+  max-width: 440px;
+  margin-top: 14px;
+  font-size: var(--size-lg);
+}
+
+.quote {
+  margin-top: 46px;
+  padding: 22px 26px;
+  border-radius: var(--radius-lg);
+  background: var(--mira);
+  color: var(--on-mira);
+}
+
+.quote blockquote {
+  font-size: var(--size-xl);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.quote figcaption {
+  margin-top: 8px;
+}
+
+.both {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 64px;
+  margin-top: 38px;
+}
+
+.both > section {
+  margin-top: 0;
+}
+
+@media (width <= 820px) {
+  .both {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

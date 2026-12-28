@@ -1,0 +1,199 @@
+.tour {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 30px 60px;
+  align-items: center;
+}
+
+.stage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.055;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--stage);
+  overflow: hidden;
+}
+
+.stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tree {
+  transform-origin: 32px 63px;
+  animation: sway 6s ease-in-out infinite;
+}
+
+/* The light sits exactly on the folds, so the tree holds still during the tour. */
+.moved .tree {
+  animation: none;
+}
+
+.thought,
+.leaf {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.5s 0.2s;
+}
+
+.shown {
+  opacity: 1;
+}
+
+.thought path {
+  stroke: var(--set-lit);
+  stroke-width: 1.5;
+  stroke-dasharray: 0.16 0.84;
+  animation: run 2.6s linear infinite;
+}
+
+.thought path:nth-child(2n) {
+  animation-duration: 3.3s;
+  animation-delay: -1s;
+}
+
+.thought path:nth-child(3n) {
+  animation-duration: 2.9s;
+  animation-delay: -1.9s;
+}
+
+.sap path {
+  stroke-width: 0.6;
+}
+
+.leaf path {
+  stroke: var(--set-trim);
+  stroke-width: 0.38;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.shown.leaf path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.3s 0.7s ease-out;
+}
+
+.shown.leaf path + path {
+  transition-delay: 1.5s;
+}
+
+.dew {
+  fill: var(--set-trim);
+  opacity: 0;
+}
+
+.shown .dew {
+  animation: drip 3.4s 2.2s ease-in-out infinite;
+}
+
+.tell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  min-height: 270px;
+}
+
+.words h2 {
+  margin-bottom: 12px;
+  font-size: var(--size-3xl);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.words p {
+  max-width: 32ch;
+  margin-bottom: 10px;
+  font-size: var(--size-lg);
+}
+
+.words .note {
+  color: var(--text-muted);
+}
+
+.words.moved > * {
+  animation: arrive 0.5s 0.25s var(--ease-out) backwards;
+}
+
+.words.moved > :nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.words.moved > :nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: var(--border);
+}
+
+.dots .now {
+  width: 28px;
+  background: var(--button);
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+@keyframes run {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drip {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+
+  25%,
+  60% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(1.4px, 5px);
+  }
+}
+
+@media (width <= 820px) {
+  .tour {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tell {
+    justify-content: flex-start;
+    min-height: 300px;
+  }
+
+  .words h2 {
+    font-size: var(--size-2xl);
+  }
+}

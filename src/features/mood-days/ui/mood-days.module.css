@@ -1,0 +1,41 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px 6px;
+  font-size: var(--size-sm);
+  text-align: center;
+}
+
+.day {
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+}
+
+.day span {
+  display: block;
+  animation: pop 0.45s var(--ease-bounce) backwards;
+}
+
+.day svg {
+  display: block;
+  width: min(46px, 100%);
+  height: auto;
+  margin: 0 auto 5px;
+}
+
+.day:hover:enabled svg {
+  transform: translateY(-2px);
+}
+
+.later {
+  opacity: 0.4;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3) rotate(-20deg);
+  }
+}
