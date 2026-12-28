@@ -1,0 +1,9 @@
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+  margin-top: 22px;
+  color: var(--text-muted);
+}

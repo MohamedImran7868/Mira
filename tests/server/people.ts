@@ -46,7 +46,7 @@ export const call = async <F extends FunctionName, A extends ActionName<F>>(
   action: A,
   input: InputOf<F, A>,
 ): Promise<OutputOf<F, A>> => {
-  const response = await post(name, { action, ...input }, who);
+  const response = await post(name, { action, ...(input as object) }, who);
   const body = await response.json();
   if (!response.ok) throw body as Refusal;
   return body;

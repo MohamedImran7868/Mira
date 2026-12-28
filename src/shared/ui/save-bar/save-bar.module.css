@@ -1,0 +1,25 @@
+.bar {
+  position: sticky;
+  bottom: 18px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 12px 14px 12px 22px;
+  border-radius: 20px;
+  background: var(--night-sky);
+  color: var(--on-night-sky);
+  box-shadow: var(--shadow-high);
+  animation: arrive 0.3s;
+}
+
+.bar span {
+  flex: 1;
+}
+
+@media (width <= 820px) {
+  .bar {
+    bottom: 78px;
+  }
+}

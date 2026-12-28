@@ -1,33 +1,43 @@
-import js from '@eslint/js'
-import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
+import js from "@eslint/js";
+import prettier from "eslint-config-prettier";
+import reactHooks from "eslint-plugin-react-hooks";
+import globals from "globals";
+import ts from "typescript-eslint";
 
-export default [
-  { ignores: ['dist'] },
+/** Words a person reads belong in both languages, so they can't be typed into a page. */
+const typedText = [
   {
-    files: ['**/*.{js,jsx}'],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        ecmaFeatures: { jsx: true },
-        sourceType: 'module',
-      },
-    },
-    plugins: {
-      'react-hooks': reactHooks,
-      'react-refresh': reactRefresh,
-    },
+    selector: "JSXText[value=/\\p{L}{2,}/u]",
+    message: "Put words in the page's texts, in English and Bahasa Melayu.",
+  },
+  {
+    selector: "JSXAttribute[name.name=/^(aria-label|title|placeholder|alt|label|hint)$/] > Literal[value=/\\p{L}{2,}/u]",
+    message: "Put words in the page's texts, in English and Bahasa Melayu.",
+  },
+];
+
+export default ts.config(
+  { ignores: ["dist", "node_modules", "archive", "supabase", "test-results", "playwright-report"] },
+  js.configs.recommended,
+  ts.configs.strict,
+  reactHooks.configs.flat.recommended,
+  {
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
     rules: {
-      ...js.configs.recommended.rules,
-      ...reactHooks.configs.recommended.rules,
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
-      'react-refresh/only-export-components': [
-        'warn',
-        { allowConstantExport: true },
-      ],
+      "@typescript-eslint/consistent-type-definitions": ["error", "type"],
+      "@typescript-eslint/consistent-type-imports": "error",
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+      "no-restricted-syntax": ["error", ...typedText],
+      "no-console": ["error", { allow: ["error"] }],
     },
   },
-]
+  {
+    // Outside a slice, only its index file may be imported.
+    files: ["src/**"],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: ["@/features/*/*", "@/pages/*/*", "@/shared/*/*/*"] }],
+    },
+  },
+  { files: ["tests/server/local-server.ts"], languageOptions: { globals: { Deno: "readonly" } } },
+  prettier,
+);

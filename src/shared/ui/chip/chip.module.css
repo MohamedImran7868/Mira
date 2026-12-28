@@ -1,0 +1,22 @@
+.chip {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: var(--selected);
+  color: var(--on-selected);
+  font-size: var(--size-base);
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.off {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

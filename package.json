@@ -23,7 +23,7 @@
     "legal": "node scripts/legal-pdf.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.121.0",
+    "@supabase/auth-js": "^2.121.0",
     "@tanstack/react-query": "^5.109.0",
     "i18next": "^27.2.17",
     "qrcode-generator": "^2.0.4",
@@ -37,6 +37,7 @@
     "@eslint/js": "^10.0.1",
     "@feature-sliced/steiger-plugin": "^0.10.0",
     "@playwright/test": "^1.63.0",
+    "@supabase/supabase-js": "^2.121.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

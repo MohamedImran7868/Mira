@@ -1,0 +1,25 @@
+.search {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 380px;
+}
+
+.search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px 10px 44px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--field);
+  font-size: var(--size-base);
+}
