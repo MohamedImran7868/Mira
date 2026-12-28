@@ -13,5 +13,15 @@
     "keyframes-name-pattern": "^[a-z][a-zA-Z0-9-]*$",
     "no-descending-specificity": null
   },
-  "overrides": [{ "files": ["src/shared/theme/*.css", "src/app/styles/*.css"], "rules": { "color-no-hex": null, "font-family-no-missing-generic-family-keyword": null, "declaration-property-value-allowed-list": null, "declaration-property-value-disallowed-list": null } }]
+  "overrides": [
+    {
+      "files": ["src/shared/theme/*.css", "src/app/styles/*.css"],
+      "rules": {
+        "color-no-hex": null,
+        "font-family-no-missing-generic-family-keyword": null,
+        "declaration-property-value-allowed-list": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    }
+  ]
 }

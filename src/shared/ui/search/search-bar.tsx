@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "../icon";
 import styles from "./search-bar.module.css";
 
@@ -7,8 +7,14 @@ type Props = { label: string; onSearch: (words: string) => void };
 /** Searches a moment after the typing stops. */
 export const SearchBar = ({ label, onSearch }: Props) => {
   const [typed, setTyped] = useState("");
+  const searched = useRef("");
   useEffect(() => {
-    const timer = setTimeout(() => onSearch(typed.trim()), 300);
+    const words = typed.trim();
+    if (words === searched.current) return;
+    const timer = setTimeout(() => {
+      searched.current = words;
+      onSearch(words);
+    }, 300);
     return () => clearTimeout(timer);
   }, [typed, onSearch]);
   return (

@@ -9,14 +9,15 @@ beforeAll(async () => {
 
 describe("the team", () => {
   it("invites, joins, changes areas, makes and undoes a super admin, and removes", async () => {
-    const email = `siti-${randomUUID().slice(0, 8)}@example.com`;
+    const name = `Siti${randomUUID().slice(0, 8)}`;
+    const email = `${name}@example.com`;
     const { link, emailed } = await call(imran, "admin-team", "invite", { email, areas: ["feedback"] });
     expect(emailed).toBe(false);
     expect(await refusalOf(call(imran, "admin-team", "invite", { email, areas: [] }))).toBe("invite_pending");
 
     const token = new URL(link).searchParams.get("token") ?? "";
     expect(await call(undefined, "account", "invitation", { token })).toEqual({ invitedBy: "Imran" });
-    const join = { token, name: "Siti", password: PASSWORD, contact: "012" };
+    const join = { token, name, password: PASSWORD, contact: "012" };
     const { accessToken } = await call(undefined, "account", "acceptInvitation", join);
     expect(await refusalOf(call(undefined, "account", "acceptInvitation", join))).toBe("link_expired");
     const siti = await call({ token: accessToken }, "me", "get", {});
@@ -30,7 +31,7 @@ describe("the team", () => {
     await call(imran, "admin-team", "remove", { id: siti.id });
 
     // The log keeps what a removed admin did.
-    const { items } = await call(imran, "admin-team", "activity", { page: 1, search: "Siti" });
+    const { items } = await call(imran, "admin-team", "activity", { page: 1, search: name });
     expect(items.map(({ did }) => did)).toEqual([
       "removed",
       "undid_super",

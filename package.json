@@ -20,7 +20,10 @@
     "test:browser": "playwright test --config tests/browser/playwright.config.ts",
     "test:server": "vitest run --config tests/server/vitest.config.ts",
     "check": "npm run types && npm run lint && npm run lint:css && npm run lint:structure && npm run format:check && npm test",
-    "legal": "node scripts/legal-pdf.mjs"
+    "legal": "node scripts/legal-pdf.mjs",
+    "check:functions": "cd supabase/functions && deno fmt --check && deno lint && deno check */index.ts",
+    "supabase": "supabase start -x studio,realtime,logflare,vector,imgproxy,postgres-meta,edge-runtime",
+    "server": "bash tests/server/start.sh"
   },
   "dependencies": {
     "@supabase/auth-js": "^2.121.0",
@@ -63,6 +66,9 @@
   "overrides": {
     "@axe-core/playwright": {
       "playwright-core": "1.63.0"
+    },
+    "@steiger/toolkit": {
+      "vitest": "^5.1.2"
     }
   }
 }

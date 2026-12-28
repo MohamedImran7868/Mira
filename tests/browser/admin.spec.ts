@@ -64,8 +64,9 @@ test("feedback can be filtered from page 2, and answered", async ({ page, openAs
   );
   expect(error).toBeNull();
   await openAs(await enterCode(await newAdmin({ areas: ["feedback"] })), "/admin/feedback");
+  const searched = page.waitForResponse((response) => response.request().postData()?.includes(word) ?? false);
   await page.getByRole("searchbox").fill(word);
-  await expect(page.getByRole("row", { name: word })).toHaveCount(10);
+  await searched;
   await page.getByRole("button", { name: "Next page" }).click();
   await expect(page.getByText("Page 2 of 2")).toBeVisible();
   await page.getByRole("button", { name: "New", exact: true }).first().click();

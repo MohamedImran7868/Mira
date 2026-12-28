@@ -11,6 +11,18 @@ export default defineConfig({
   resolve: {
     alias: { "@contract": path("./supabase/functions/_shared/contract"), "@": path("./src") },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // The libraries change less often than Mira, so browsers keep them between releases.
+        codeSplitting: {
+          groups: [
+            { name: "libraries", test: /node_modules\/(react|react-dom|react-router|scheduler|@tanstack|i18next)\// },
+          ],
+        },
+      },
+    },
+  },
   server: { port: 5173, strictPort: true },
   test: {
     environment: "jsdom",
