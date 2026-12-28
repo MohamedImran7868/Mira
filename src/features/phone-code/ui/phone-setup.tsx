@@ -57,7 +57,8 @@ const Picture = ({ link, name }: { link: string; name: string }) => {
   );
 };
 
-const Codes = ({ codes, onDone }: { codes: string[]; onDone: () => void }) => {
+/** The codes and a way to keep them. They are shown only once. */
+export const BackupCodes = ({ codes, onDone }: { codes: string[]; onDone: () => void }) => {
   const t = useTexts();
   return (
     <Fields>
@@ -103,7 +104,7 @@ export const PhoneSetup = ({ onDone }: { onDone: () => void }) => {
       setCodes((await callServer("me", "makeBackupCodes", {})).codes);
     },
   });
-  if (codes) return <Codes codes={codes} onDone={onDone} />;
+  if (codes) return <BackupCodes codes={codes} onDone={onDone} />;
   if (problem) return <Failure error={problem} />;
   if (!setup) return <Loading />;
   return (
