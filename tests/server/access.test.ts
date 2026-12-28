@@ -52,14 +52,22 @@ const ROWS = [
 describe("who may use what", () => {
   it.each(ROWS)("$name $action", async ({ run, expected }) => {
     const got = await Promise.all(
-      ROLES.map((role) => run(people[role]).then(() => "ok", (refusal: { code: string }) => refusal.code)),
+      ROLES.map((role) =>
+        run(people[role]).then(
+          () => "ok",
+          (refusal: { code: string }) => refusal.code,
+        ),
+      ),
     );
     expect(got).toEqual(expected);
   });
 
   it("writes a line in the attack log when a user tries an admin page", async () => {
-    const { data } = await database.from("security_events").select("kind, outcome")
-      .eq("account_email", people.user?.email ?? "").eq("place", "admin-users");
+    const { data } = await database
+      .from("security_events")
+      .select("kind, outcome")
+      .eq("account_email", people.user?.email ?? "")
+      .eq("place", "admin-users");
     expect(data).toEqual([{ kind: "no_permission", outcome: "refused" }]);
   });
 
@@ -76,7 +84,12 @@ describe("who may use what", () => {
   it("slows down one connection that sends too much", async () => {
     const person = await newUser("busy");
     const answers = await Promise.all(
-      Array.from({ length: 70 }, () => call(person, "chats", "list", {}).then(() => "ok", (refusal) => refusal.code)),
+      Array.from({ length: 70 }, () =>
+        call(person, "chats", "list", {}).then(
+          () => "ok",
+          (refusal) => refusal.code,
+        ),
+      ),
     );
     expect(answers.filter((answer) => answer === "too_many_tries").length).toBeGreaterThanOrEqual(10);
   });

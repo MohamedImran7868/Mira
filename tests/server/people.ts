@@ -11,7 +11,10 @@ import type {
 } from "../../supabase/functions/_shared/contract/api";
 
 const SERVER = "http://127.0.0.1:54330";
-const status = execFileSync("npx", ["supabase", "status", "-o", "env"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+const status = execFileSync("npx", ["supabase", "status", "-o", "env"], {
+  encoding: "utf8",
+  stdio: ["ignore", "pipe", "ignore"],
+});
 const setting = (name: string): string => status.match(new RegExp(`^${name}="(.*)"$`, "m"))?.[1] ?? "";
 const PUBLIC_KEY = setting("PUBLISHABLE_KEY");
 const options = { auth: { persistSession: false, autoRefreshToken: false } };
@@ -64,7 +67,10 @@ export const refusalOf = async (request: Promise<unknown>): Promise<string> => {
 
 export const talk = async (who: Partial<Person>, input: Partial<TalkInput>) => {
   const response = await post("talk", { clientId: randomUUID(), language: "en", ...input }, who);
-  const lines = (await response.text()).trim().split("\n").map((line) => JSON.parse(line));
+  const lines = (await response.text())
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
   if (!response.ok) return { text: "", refused: lines[0].code as string, chat: undefined, done: undefined };
   const events = lines as TalkEvent[];
   const find = <T extends TalkEvent["type"]>(type: T) =>
@@ -128,9 +134,11 @@ export const enterCode = async (person: Person): Promise<Person> => {
   return { ...person, token: data.access_token };
 };
 
-export const newAdmin = async (
-  { name = "farid", areas = [], isSuper = false }: { name?: string; areas?: string[]; isSuper?: boolean } = {},
-): Promise<Person> => {
+export const newAdmin = async ({
+  name = "farid",
+  areas = [],
+  isSuper = false,
+}: { name?: string; areas?: string[]; isSuper?: boolean } = {}): Promise<Person> => {
   const email = newEmail(name);
   const { data, error } = await database.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
   if (error) throw error;

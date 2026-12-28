@@ -14,5 +14,5 @@
 
 .lights .on {
   background: var(--chart-ok);
-  box-shadow: 0 0 calc(var(--chart-glow) * 8px) color-mix(in srgb, var(--chart-ok) 60%, transparent);
+  box-shadow: 0 0 calc(var(--chart-glow) * 8px) color-mix(in sRGB, var(--chart-ok) 60%, transparent);
 }

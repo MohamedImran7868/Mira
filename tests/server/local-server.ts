@@ -15,7 +15,10 @@ const functions = new URL("../../supabase/functions/", import.meta.url);
 
 for await (const { name, isDirectory } of Deno.readDir(functions)) {
   if (!isDirectory || name.startsWith("_") || name === "node_modules") continue;
-  Object.defineProperty(Deno, "serve", { value: (handler: Handler) => handlers.set(name, handler), configurable: true });
+  Object.defineProperty(Deno, "serve", {
+    value: (handler: Handler) => handlers.set(name, handler),
+    configurable: true,
+  });
   await import(new URL(`${name}/index.ts`, functions).href);
 }
 Object.defineProperty(Deno, "serve", { value: realServe, configurable: true });

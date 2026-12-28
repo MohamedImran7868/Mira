@@ -19,7 +19,9 @@ describe("signing up", () => {
   it("makes an account that works once the email is confirmed", async () => {
     const email = newEmail();
     await call(undefined, "account", "register", { ...register, email });
-    expect(await refusalOf(call(undefined, "account", "signIn", { email, password: PASSWORD }))).toBe("email_not_confirmed");
+    expect(await refusalOf(call(undefined, "account", "signIn", { email, password: PASSWORD }))).toBe(
+      "email_not_confirmed",
+    );
     const { data } = await database.from("user").select("userID").eq("user_email", email).single();
     await database.auth.admin.updateUserById(data?.userID, { email_confirm: true });
     const { accessToken } = await call(undefined, "account", "signIn", { email, password: PASSWORD });
@@ -72,7 +74,11 @@ describe("one person's own things", () => {
 
     expect(await call(person, "keepsakes", "saved", {})).toHaveLength(1);
     const { file } = await call(person, "me", "download", {});
-    expect(file).toMatchObject({ journal: [{ body: "Slept well" }], supportCard: { who: "Mei" }, feedback: [{ rating: 4 }] });
+    expect(file).toMatchObject({
+      journal: [{ body: "Slept well" }],
+      supportCard: { who: "Mei" },
+      feedback: [{ rating: 4 }],
+    });
 
     const other = await newUser("other");
     const page = (await call(person, "journal", "list", { page: 1 })).items[0];
@@ -95,7 +101,12 @@ describe("one person's own things", () => {
     await talk(person, { message: "Hello" });
     await call(person, "journal", "save", { body: "Last page", mood: null });
     await call(person, "me", "deleteAccount", {});
-    for (const [table, column] of [["user", "userID"], ["students", "userID"], ["journal_pages", "user_id"], ["consents", "user_id"]]) {
+    for (const [table, column] of [
+      ["user", "userID"],
+      ["students", "userID"],
+      ["journal_pages", "user_id"],
+      ["consents", "user_id"],
+    ]) {
       const { count } = await database.from(table).select("*", { count: "exact", head: true }).eq(column, person.id);
       expect([table, count]).toEqual([table, 0]);
     }

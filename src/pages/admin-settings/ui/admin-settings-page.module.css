@@ -1,0 +1,62 @@
+.share {
+  margin-top: 26px;
+}
+
+.split {
+  display: flex;
+  gap: 3px;
+  height: 34px;
+  margin: 18px 0 6px;
+}
+
+.split i {
+  flex: 1 1 0;
+  border-radius: 8px;
+  background: var(--chart-user);
+  transition: flex-grow 0.25s var(--ease-out);
+}
+
+.split i:first-child {
+  background: var(--chart-guest);
+}
+
+.share input {
+  width: 100%;
+  min-height: 32px;
+  margin: 6px 0;
+  accent-color: var(--chart-dial);
+  cursor: grab;
+}
+
+.sides {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sides span:last-child {
+  text-align: right;
+}
+
+.sides b {
+  display: block;
+  font-size: var(--size-2xl);
+  line-height: 1.1;
+}
+
+.preview {
+  max-width: none;
+  margin-bottom: 14px;
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  background: var(--field);
+  color: var(--text-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.showing {
+  background: var(--button);
+  color: var(--on-button);
+  font-weight: 600;
+}

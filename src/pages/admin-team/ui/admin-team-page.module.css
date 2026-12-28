@@ -1,0 +1,97 @@
+.ring {
+  fill: none;
+  stroke: var(--chart-orbit);
+  stroke-width: 1.5;
+  stroke-opacity: 0.4;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+  animation: turn linear infinite;
+}
+
+.person {
+  animation: pop 0.5s var(--ease-bounce) backwards;
+}
+
+.member {
+  filter: drop-shadow(0 0 calc(var(--chart-glow) * 8px) currentColor);
+}
+
+.invited {
+  fill: var(--field);
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.person .letter,
+.person .invitedLetter {
+  font-size: var(--size-lg);
+  font-weight: 700;
+}
+
+.person .letter {
+  fill: var(--on-chart);
+}
+
+.person .invitedLetter,
+.person .name {
+  fill: var(--text);
+}
+
+.log {
+  max-height: 330px;
+  margin-top: 14px;
+  padding: 0 0 0 6px;
+  overflow: auto;
+}
+
+.log li {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  border-left: 2px solid var(--border);
+  overflow-wrap: anywhere;
+  animation: arrive 0.5s backwards;
+}
+
+.log li::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--chart-ok);
+  box-shadow: 0 0 calc(var(--chart-glow) * 8px) var(--chart-ok);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.link code {
+  flex: 1;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.danger {
+  margin-left: auto;
+}
+
+@keyframes turn {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+  }
+}

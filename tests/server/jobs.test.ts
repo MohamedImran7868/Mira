@@ -35,7 +35,8 @@ describe("the jobs", () => {
   });
 
   it("reads the festivals out of a calendar", () => {
-    const event = (day: string, name: string) => `BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:${day}\r\nSUMMARY:${name}\r\nEND:VEVENT\r\n`;
+    const event = (day: string, name: string) =>
+      `BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:${day}\r\nSUMMARY:${name}\r\nEND:VEVENT\r\n`;
     const calendar = [
       event("20260320", "Hari Raya Puasa"),
       event("20270206", "Chinese New Year's Day"),

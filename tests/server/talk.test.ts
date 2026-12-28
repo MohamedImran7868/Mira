@@ -8,7 +8,14 @@ const setSettings = async (values: Record<string, unknown>) => {
   await database.from("settings").update(values).eq("only_row", true);
 };
 afterEach(() =>
-  setSettings({ paused: false, guests_on: true, guest_daily: 10, user_daily: 40, guest_pool: 200, protected_until: null })
+  setSettings({
+    paused: false,
+    guests_on: true,
+    guest_daily: 10,
+    user_daily: 40,
+    guest_pool: 200,
+    protected_until: null,
+  }),
 );
 
 describe("a person with an account", () => {
@@ -36,16 +43,16 @@ describe("a person with an account", () => {
     expect(await call(aina, "chats", "read", { chatId: first.chat?.id ?? "" })).toHaveLength(2);
   });
 
-  it.each([["the AI is busy", "[ai down]", "mira_busy"], ["the reply is cut", "[ai cuts]", "reply_cut"]])(
-    "gives the message back when %s",
-    async (_name, asked, code) => {
-      const person = await newUser();
-      const failed = await talk(person, { message: `Hello ${asked}` });
-      expect(failed.refused).toBe(code);
-      expect(await call(person, "chats", "list", {})).toEqual([]);
-      expect((await talk(person, { message: "Hello again" })).done?.left).toBe(39);
-    },
-  );
+  it.each([
+    ["the AI is busy", "[ai down]", "mira_busy"],
+    ["the reply is cut", "[ai cuts]", "reply_cut"],
+  ])("gives the message back when %s", async (_name, asked, code) => {
+    const person = await newUser();
+    const failed = await talk(person, { message: `Hello ${asked}` });
+    expect(failed.refused).toBe(code);
+    expect(await call(person, "chats", "list", {})).toEqual([]);
+    expect((await talk(person, { message: "Hello again" })).done?.left).toBe(39);
+  });
 
   it("shows the helplines past every limit, in the person's language, and never names the chat after it", async () => {
     await setSettings({ user_daily: 1, paused: true });
@@ -111,7 +118,9 @@ describe("a guest", () => {
     const address = newAddress();
     const reply = await talk({ address }, { message: "Just visiting, zebra umbrella", guest });
     expect(reply.done).toMatchObject({ messageId: null, left: 9 });
-    const { count } = await database.from("message").select("*", { count: "exact", head: true })
+    const { count } = await database
+      .from("message")
+      .select("*", { count: "exact", head: true })
       .ilike("message_content", "%zebra umbrella%");
     expect(count).toBe(0);
 
