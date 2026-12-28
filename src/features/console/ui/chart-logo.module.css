@@ -1,0 +1,25 @@
+/* A second logo on top, of which only the folds show, as short dashes that travel. */
+.sparks {
+  --logo-crown: transparent;
+  --logo-sprout: transparent;
+  --logo-fold: var(--chart-spark);
+}
+
+.sparks path {
+  stroke-dasharray: 5 60;
+  animation: think 3.4s linear infinite;
+}
+
+.sparks path:nth-child(2) {
+  animation-delay: -0.9s;
+}
+
+.sparks path:nth-child(3) {
+  animation-delay: -1.8s;
+}
+
+@keyframes think {
+  to {
+    stroke-dashoffset: -65;
+  }
+}

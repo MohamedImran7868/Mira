@@ -1,0 +1,122 @@
+.console {
+  position: relative;
+  padding-top: var(--header-height);
+  background: var(--console-bg);
+  color: var(--text);
+}
+
+.console::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--console-dot) 1.2px, transparent 1.3px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+.inside {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px var(--gutter) 44px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.about {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.halves {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 34px 60px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.top {
+  align-items: start;
+}
+
+.partHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-bottom: 12px;
+}
+
+.note {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.chart text {
+  fill: var(--text-muted);
+  font: 500 14px var(--font);
+}
+
+.working {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.working i {
+  --beat: var(--chart-ok);
+
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--beat);
+  animation: beat 2.2s infinite;
+}
+
+.trouble i {
+  --beat: var(--help);
+
+  animation: none;
+}
+
+@keyframes beat {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in sRGB, var(--beat) 55%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 11px transparent;
+  }
+}
+
+@media (width <= 820px) {
+  .halves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -64,7 +64,7 @@ serveActions("admin-security", "super-admin", (action) => {
       db.from("blocked_addresses").upsert({
         address: input.address,
         blocked_by: caller.name,
-        blocked_until: new Date(Date.now() + DAY).toISOString(),
+        blocked_until: new Date(Date.now() + 7 * DAY).toISOString(),
       }),
     );
     await logActivity(db, caller, { did: "blocked", thing: "address", name: input.address });
