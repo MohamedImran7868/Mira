@@ -2,17 +2,7 @@ import type { Ref } from "react";
 import type { Helpline } from "@contract/api.ts";
 import { useSiteState } from "@/shared/api";
 import { defineTexts, useCommonTexts, useLanguage } from "@/shared/i18n";
-import {
-  closesAt,
-  cn,
-  isAlwaysOpen,
-  isOpenNow,
-  minuteOfDay,
-  opensAt,
-  telLink,
-  useClock,
-  whatsappLink,
-} from "@/shared/lib";
+import { cn, isAlwaysOpen, isOpenNow, minuteOfDay, sayTime, telLink, useClock, whatsappLink } from "@/shared/lib";
 import { ButtonAnchor, IconButton, Line, Text, toast } from "@/shared/ui";
 import styles from "./support-page.module.css";
 
@@ -51,8 +41,8 @@ const HelplineCard = ({ line, isOpen }: { line: Helpline; isOpen: boolean }) => 
   const common = useCommonTexts();
   const language = useLanguage();
   const hours = () => {
-    if (!isOpen) return t("opens", { time: opensAt(line, language) });
-    return isAlwaysOpen(line) ? t("always") : t("until", { time: closesAt(line, language) });
+    if (!isOpen) return t("opens", { time: sayTime(line.opensMinute, language) });
+    return isAlwaysOpen(line) ? t("always") : t("until", { time: sayTime(line.closesMinute, language) });
   };
   const copy = () =>
     navigator.clipboard.writeText(line.number).then(

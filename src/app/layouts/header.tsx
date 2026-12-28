@@ -116,7 +116,7 @@ export const Header = ({ isOverScene }: { isOverScene?: boolean }) => {
   const isAdmin = me?.role === "admin";
   return (
     <header className={cn(styles.header, isAdmin && styles.admin)} data-hang>
-      <Link to={homeOf(me)} className={styles.brand}>
+      <Link to={homeOf(me)} className={styles.brand} aria-label={SITE_NAME}>
         <Logo />
         <span translate="no">{SITE_NAME}</span>
       </Link>

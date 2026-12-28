@@ -30,6 +30,15 @@ describe("signing up", () => {
     expect(me.preferences).toMatchObject({ look: "night", language: "ms", pip: false, guessMood: true });
   });
 
+  it("keeps the person signed in here after a new password, and nowhere else", async () => {
+    const person = await newUser();
+    const other = await call(undefined, "account", "signIn", { email: person.email, password: PASSWORD });
+    expect(await refusalOf(call(person, "me", "changePassword", { password: "short" }))).toBe("weak_password");
+    await call(person, "me", "changePassword", { password: "a new quiet lake" });
+    expect((await call(person, "me", "get", {})).id).toBe(person.id);
+    expect(await refusalOf(call({ token: other.accessToken }, "me", "get", {}))).toBe("sign_in_needed");
+  });
+
   it("says why it can't", async () => {
     const taken = (await newUser()).email;
     const asked = (change: object) =>

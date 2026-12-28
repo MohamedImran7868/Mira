@@ -11,6 +11,8 @@ const useTexts = defineTexts("mood-days", {
   ms: { change: "{{day}}: {{mood}}. Ubah", ask: "Bagaimana perasaan anda pada {{day}}?" },
 });
 
+const WHOLE_DAY = { weekday: "short", day: "numeric", month: "long" } as const;
+
 type Props = {
   /** The days to show, oldest first. Days that haven't come yet can't be tapped. */
   days: string[];
@@ -53,7 +55,7 @@ export const MoodDays = ({ days, moods, labelOf }: Props) => {
             type="button"
             className={cn(styles.day, day > today && styles.later)}
             disabled={day > today}
-            aria-label={t("change", { day: formatDay(day, language), mood: nameOf(mood) })}
+            aria-label={t("change", { day: formatDay(day, language, WHOLE_DAY), mood: nameOf(mood) })}
             onClick={() => setAsking(day)}
           >
             {/* A new key makes the face pop when it changes. */}

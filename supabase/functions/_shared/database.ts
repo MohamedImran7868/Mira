@@ -19,10 +19,28 @@ export const secretKey = (): string => {
 /** Skips row level security, so check the caller before using it. */
 export const connect = (): Database => createClient(env("SUPABASE_URL"), secretKey(), options);
 
-/** Has the same rights as a visitor to the site. */
-export const connectAsVisitor = (): Database => {
+const publicKey = (): string => {
   const keys = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
-  return createClient(env("SUPABASE_URL"), keys ? JSON.parse(keys).default : env("SUPABASE_ANON_KEY"), options);
+  return keys ? JSON.parse(keys).default : env("SUPABASE_ANON_KEY");
+};
+
+/** Has the same rights as a visitor to the site. */
+export const connectAsVisitor = (): Database => createClient(env("SUPABASE_URL"), publicKey(), options);
+
+/**
+ * Changes a password as the person themselves. They stay signed in here and are signed out everywhere else.
+ * Changing it with the secret key would sign them out here too.
+ */
+export const changeOwnPassword = async (token: string, password: string): Promise<void> => {
+  const response = await fetch(`${env("SUPABASE_URL")}/auth/v1/user`, {
+    method: "PUT",
+    headers: { apikey: publicKey(), Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
+  if (response.ok) return;
+  const { error_code: code } = await response.json();
+  if (code === "same_password") return;
+  throw new Error(`The password couldn't be changed: ${code}`);
 };
 
 type Result<T> = { data: T; error: unknown };

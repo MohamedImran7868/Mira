@@ -20,6 +20,14 @@ enable_confirmations = true
 # Links in emails stop working after 50 minutes.
 otp_expiry = 3000
 
+[auth.email.template.confirmation]
+subject = "Confirm your email / Sahkan e-mel anda"
+content_path = "./supabase/emails/confirm.html"
+
+[auth.email.template.recovery]
+subject = "Choose a new password / Pilih kata laluan baharu"
+content_path = "./supabase/emails/reset.html"
+
 [auth.mfa.totp]
 enroll_enabled = true
 verify_enabled = true
@@ -32,7 +40,6 @@ enabled = false
 
 [realtime]
 enabled = false
-project_id = "mira"
 
 # Each function checks the sign-in itself, so it can answer in Mira's own words.
 [functions.site]

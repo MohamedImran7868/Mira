@@ -1,4 +1,5 @@
 import type { Helpline, Language } from "./contract/api.ts";
+import { formatHours } from "./contract/helpline-hours.ts";
 
 /**
  * Words that mean someone may be in danger. A list misses things, so the AI is asked to flag risk as well.
@@ -45,23 +46,10 @@ export const languageOf = (message: string, fallback: Language): Language => {
   return malay > english ? "ms" : "en";
 };
 
-const clock = (minute: number, language: Language): string => {
-  const hour = Math.floor(minute / 60) % 24;
-  const minutes = minute % 60 ? `:${String(minute % 60).padStart(2, "0")}` : "";
-  if (minute % 1440 === 0) return language === "en" ? "midnight" : "tengah malam";
-  if (language === "en") return `${hour % 12 || 12}${minutes}${hour < 12 ? "am" : "pm"}`;
-  const part = hour < 12 ? "pagi" : hour < 14 ? "tengah hari" : hour < 19 ? "petang" : "malam";
-  return `${hour % 12 || 12}${minutes} ${part}`;
-};
-
-export const hoursOf = ({ opensMinute, closesMinute }: Helpline, language: Language): string => {
-  if (closesMinute - opensMinute >= 1440) return language === "en" ? "24 hours" : "24 jam";
-  const between = language === "en" ? " to " : " hingga ";
-  return clock(opensMinute, language) + between + clock(closesMinute, language);
-};
-
 export const crisisReply = (language: Language, helplines: Helpline[]): string => {
-  const lines = helplines.map((line) => `- **${line.name}:** ${line.number} (${hoursOf(line, language)})`).join("\n");
+  const lines = helplines.map((line) => `- **${line.name}:** ${line.number} (${formatHours(line, language)})`).join(
+    "\n",
+  );
   if (language === "ms") {
     return `Terima kasih kerana memberitahu saya. Perasaan anda penting, dan anda berhak mendapat sokongan daripada seseorang sekarang. Saya ialah chatbot, jadi saya tidak dapat menjaga keselamatan anda sendirian.
 

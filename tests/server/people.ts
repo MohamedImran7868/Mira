@@ -10,13 +10,13 @@ import type {
   TalkInput,
 } from "../../supabase/functions/_shared/contract/api";
 
-const SERVER = "http://127.0.0.1:54330";
+export const SERVER = "http://127.0.0.1:54330";
 const status = execFileSync("npx", ["supabase", "status", "-o", "env"], {
   encoding: "utf8",
   stdio: ["ignore", "pipe", "ignore"],
 });
 const setting = (name: string): string => status.match(new RegExp(`^${name}="(.*)"$`, "m"))?.[1] ?? "";
-const PUBLIC_KEY = setting("PUBLISHABLE_KEY");
+export const PUBLIC_KEY = setting("PUBLISHABLE_KEY");
 const options = { auth: { persistSession: false, autoRefreshToken: false } };
 
 export const PASSWORD = "a quiet lake at dusk";

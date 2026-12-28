@@ -114,7 +114,8 @@ describe("resources, helplines and starters", () => {
 
   it("keeps at most six starters", async () => {
     const add = () => call(imran, "admin-resources", "addStarter", { text: { en: "Test", ms: "Ujian" } });
-    for (let made = 0; made < 3; made++) await add();
+    const { starters } = await call(undefined, "site", "state", {});
+    for (let made = starters.length; made < 6; made++) await add();
     expect(await refusalOf(add())).toBe("list_full");
     for (const { id, text } of (await call(undefined, "site", "state", {})).starters) {
       if (text.en === "Test") await call(imran, "admin-resources", "removeStarter", { id });
@@ -153,7 +154,7 @@ describe("settings and security", () => {
     await call(imran, "admin-settings", "save", { ...saved, guestDaily: 10 });
   });
 
-  it("notes typed code, blocks an address for a day, and protects the site for an hour", async () => {
+  it("notes typed code, blocks an address for a week, and protects the site for an hour", async () => {
     const attacker = { ...(await newUser("mallory")), address: newAddress() };
     await call(attacker, "feedback", "send", { rating: 1, text: "' or 1=1; drop table users", topics: [] });
     const [attack] = (await call(imran, "admin-security", "list", { page: 1, search: attacker.address })).items;

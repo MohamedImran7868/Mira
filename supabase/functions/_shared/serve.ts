@@ -15,6 +15,8 @@ export type Caller = {
   areas: Area[];
   /** True once the code from the phone was entered in this sign-in. */
   provedByCode: boolean;
+  /** Their own sign-in, for the few things Supabase only lets a person do themselves. */
+  token: string;
 };
 
 /** Who may call a function. An area is one part of the admin pages. */
@@ -106,6 +108,7 @@ const findCaller = async (req: Request, db: Database): Promise<Caller | null> =>
     isSuperAdmin: profile.role === "admin" && admin?.super_admin === "yes",
     areas: admin?.areas ?? [],
     provedByCode: provedByCode(token),
+    token,
   };
 };
 

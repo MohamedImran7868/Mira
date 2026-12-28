@@ -2,6 +2,7 @@
   display: inline-block;
   padding: 3px 12px;
   border: 0;
+  background: none;
   border-radius: var(--radius-round);
   font-size: var(--size-sm);
   font-weight: 600;

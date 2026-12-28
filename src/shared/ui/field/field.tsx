@@ -13,14 +13,10 @@ const Frame = ({ label, hint, error, box }: FrameProps & { box: (props: BoxProps
   const about = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   return (
     <div className={styles.field}>
-      <label htmlFor={id}>
-        {label}{" "}
-        {hint && (
-          <small id={`${id}-hint`} className={styles.hint}>
-            {hint}
-          </small>
-        )}
-      </label>
+      <div className={styles.name}>
+        <label htmlFor={id}>{label}</label>
+        {hint && <small id={`${id}-hint`}>{hint}</small>}
+      </div>
       {box({ id, className: styles.box, "aria-describedby": about, "aria-invalid": error ? true : undefined })}
       {error && (
         <p id={`${id}-error`} className={styles.error} role="alert">

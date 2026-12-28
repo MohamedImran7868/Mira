@@ -23,19 +23,22 @@ for await (const { name, isDirectory } of Deno.readDir(functions)) {
 }
 Object.defineProperty(Deno, "serve", { value: realServe, configurable: true });
 
-realServe({ port: PORT, hostname: "127.0.0.1", onListen: () => Deno.stdout.writeSync(new TextEncoder().encode("ready\n")) }, async (req) => {
-  const { pathname, search } = new URL(req.url);
-  const handler = handlers.get(pathname.replace("/functions/v1/", ""));
-  if (handler) return handler(req);
-  const headers = new Headers(req.headers);
-  headers.delete("host");
-  return await fetch(SUPABASE + pathname + search, {
-    method: req.method,
-    headers,
-    body: req.body,
-    redirect: "manual",
-  });
-});
+realServe(
+  { port: PORT, hostname: "127.0.0.1", onListen: () => Deno.stdout.writeSync(new TextEncoder().encode("ready\n")) },
+  async (req) => {
+    const { pathname, search } = new URL(req.url);
+    const handler = handlers.get(pathname.replace("/functions/v1/", ""));
+    if (handler) return handler(req);
+    const headers = new Headers(req.headers);
+    headers.delete("host");
+    return await fetch(SUPABASE + pathname + search, {
+      method: req.method,
+      headers,
+      body: req.body,
+      redirect: "manual",
+    });
+  },
+);
 
 /** Answers by what the last message asks for, so each test can pick a reply. */
 realServe({ port: AI_PORT, hostname: "127.0.0.1", onListen: () => {} }, async (req) => {
@@ -47,6 +50,7 @@ realServe({ port: AI_PORT, hostname: "127.0.0.1", onListen: () => {} }, async (r
     ? "emotion: crisis\n"
     : `emotion: ${asked.match(/\[feel (\w+)\]/)?.[1] ?? "sadness"}\nThat sounds **heavy**. I'm glad you told me. What has today been like?`;
   const encoder = new TextEncoder();
+  const pause = asked.includes("[ai slow]") ? 400 : 15;
   const isCut = asked.includes("[ai cuts]");
   const pieces = reply.match(/.{1,12}/gs) ?? [];
   const body = new ReadableStream({
@@ -54,7 +58,7 @@ realServe({ port: AI_PORT, hostname: "127.0.0.1", onListen: () => {} }, async (r
       for (const [index, content] of pieces.entries()) {
         if (isCut && index === 4) return controller.error(new Error("cut"));
         controller.enqueue(encoder.encode(`data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\n`));
-        await new Promise((resolve) => setTimeout(resolve, 15));
+        await new Promise((resolve) => setTimeout(resolve, pause));
       }
       controller.enqueue(encoder.encode("data: [DONE]\n\n"));
       controller.close();

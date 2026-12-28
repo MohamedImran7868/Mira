@@ -45,6 +45,7 @@ const useTexts = defineTexts("feedback-list", {
     reply: "Reply",
     replied: "Replied",
     replyTo: "Reply to {{from}}",
+    repliedTo: "Replied to {{from}}",
     deleteFrom: "Delete the feedback of {{from}}",
     deleteTitle: "Delete this feedback?",
     deleteText: "Its rating leaves the charts too. This can't be undone.",
@@ -70,6 +71,7 @@ const useTexts = defineTexts("feedback-list", {
     reply: "Balas",
     replied: "Dibalas",
     replyTo: "Balas kepada {{from}}",
+    repliedTo: "Dibalas kepada {{from}}",
     deleteFrom: "Padam maklum balas {{from}}",
     deleteTitle: "Padam maklum balas ini?",
     deleteText: "Penilaiannya turut hilang daripada carta. Ini tidak boleh dibuat asal.",
@@ -175,7 +177,7 @@ export const FeedbackList = () => {
                     <Line>
                       <Button
                         variant="plain"
-                        aria-label={t("replyTo", { from: entry.from })}
+                        aria-label={t(entry.reply ? "repliedTo" : "replyTo", { from: entry.from })}
                         onClick={() => setAnswering(entry)}
                       >
                         {t(entry.reply ? "replied" : "reply")}

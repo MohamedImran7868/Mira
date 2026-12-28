@@ -13,7 +13,7 @@ import {
   whole,
 } from "../_shared/check.ts";
 import { logAttack } from "../_shared/attacks.ts";
-import { type Database, maybe, randomCode, rows, scramble } from "../_shared/database.ts";
+import { changeOwnPassword, type Database, maybe, randomCode, rows, scramble } from "../_shared/database.ts";
 import { emailWorks } from "../_shared/emails.ts";
 import { type Caller, done, limit, serveActions } from "../_shared/serve.ts";
 import { checkPassword } from "../_shared/sign-up-checks.ts";
@@ -197,11 +197,10 @@ serveActions("me", "signed-in", (action) => {
     return done;
   });
 
-  action("changePassword", { password: text(200, { keepSpaces: true }) }, async ({ db, caller, input }) => {
+  action("changePassword", { password: text(200, { keepSpaces: true }) }, async ({ caller, input }) => {
     checkCode(caller);
     await checkPassword(input.password);
-    const { error } = await db.auth.admin.updateUserById(caller.id, { password: input.password });
-    if (error) throw error;
+    await changeOwnPassword(caller.token, input.password);
     return done;
   });
 

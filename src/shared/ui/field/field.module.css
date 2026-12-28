@@ -19,7 +19,14 @@
   font-weight: 600;
 }
 
-.hint {
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+}
+
+.name small {
   color: var(--text-muted);
   font-size: var(--size-sm);
   font-weight: 400;

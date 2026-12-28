@@ -11,12 +11,15 @@ export const Page = ({ width = "full", children }: { width?: Width; children: Re
 );
 
 /** A band of hills behind the top of a page. It fills the page when isWhole is set. */
-export const HillBand = ({ isWhole, children }: { isWhole?: boolean; children: ReactNode }) => (
-  <div className={cn(styles.band, isWhole && styles.whole)}>
-    <Hills />
-    <div className={cn(styles.page, styles.full, styles.onHills)}>{children}</div>
-  </div>
-);
+export const HillBand = ({ isWhole, children }: { isWhole?: boolean; children: ReactNode }) => {
+  const Tag = isWhole ? "main" : "div";
+  return (
+    <Tag className={cn(styles.band, isWhole && styles.whole)}>
+      <Hills />
+      <div className={cn(styles.page, styles.full, styles.onHills)}>{children}</div>
+    </Tag>
+  );
+};
 
 type TitleProps = {
   children: ReactNode;
