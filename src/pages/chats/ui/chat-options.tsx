@@ -41,8 +41,16 @@ const Rename = ({ chat, name, onClose }: { chat: Chat; name: string; onClose: ()
     },
   });
   return (
-    <Dialog title={t("renameTitle")} onClose={onClose}>
-      <form onSubmit={form.onSubmit} noValidate>
+    <Dialog
+      title={t("renameTitle")}
+      onClose={onClose}
+      actions={
+        <Button type="submit" form="rename-chat" disabled={form.isSending}>
+          {common("save")}
+        </Button>
+      }
+    >
+      <form id="rename-chat" onSubmit={form.onSubmit} noValidate>
         <Fields>
           <TextField
             label={t("name")}
@@ -52,11 +60,6 @@ const Rename = ({ chat, name, onClose }: { chat: Chat; name: string; onClose: ()
             error={form.errors.name}
           />
           <Failure error={form.failure} />
-          <div>
-            <Button type="submit" disabled={form.isSending}>
-              {common("save")}
-            </Button>
-          </div>
         </Fields>
       </form>
     </Dialog>

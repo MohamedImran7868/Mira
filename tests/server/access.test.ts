@@ -84,7 +84,7 @@ describe("who may use what", () => {
   it("slows down one connection that sends too much", async () => {
     const person = await newUser("busy");
     const answers = await Promise.all(
-      Array.from({ length: 70 }, () =>
+      Array.from({ length: 190 }, () =>
         call(person, "chats", "list", {}).then(
           () => "ok",
           (refusal) => refusal.code,

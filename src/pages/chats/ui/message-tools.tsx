@@ -118,7 +118,7 @@ export const MessageTools = ({ chatId, message }: { chatId: string; message: Mes
       />
       {isReporting && (
         <Dialog title={t("reportTitle")} onClose={() => setIsReporting(false)}>
-          <blockquote className={styles.reply}>{message.text}</blockquote>
+          <blockquote className={styles.reply}>{message.text.replaceAll("**", "")}</blockquote>
           <ChipGroup label={t("reportTitle")}>
             {REASONS.map((reason) => (
               <Chip

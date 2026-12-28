@@ -135,7 +135,8 @@ const checkAccess = async (context: Context<"anyone">, access: Access, place: st
   if (isAdminOnly(access) && !caller.provedByCode) throw new MiraError("code_needed");
 };
 
-const REQUESTS_PER_MINUTE = 60;
+/** Room for someone clicking quickly through heavy pages, and for guests who share one Wi-Fi. */
+const REQUESTS_PER_MINUTE = 180;
 
 /** Throws once the same person or connection does something too often. */
 export const limit = async (

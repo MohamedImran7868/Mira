@@ -29,16 +29,19 @@ const ChangePassword = ({ onClose }: { onClose: () => void }) => {
     },
   });
   return (
-    <Dialog title={t("title")} onClose={onClose}>
-      <form onSubmit={form.onSubmit} noValidate>
+    <Dialog
+      title={t("title")}
+      onClose={onClose}
+      actions={
+        <Button type="submit" form="change-password" disabled={form.isSending}>
+          {common("save")}
+        </Button>
+      }
+    >
+      <form id="change-password" onSubmit={form.onSubmit} noValidate>
         <Fields>
           <NewPasswordField isReplacing error={form.errors.password} />
           <Failure error={form.failure} />
-          <div>
-            <Button type="submit" disabled={form.isSending}>
-              {common("save")}
-            </Button>
-          </div>
         </Fields>
       </form>
     </Dialog>
