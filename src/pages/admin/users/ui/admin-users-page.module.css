@@ -1,0 +1,18 @@
+.lights {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 7px;
+  max-width: calc(400px * var(--grow));
+}
+
+.lights i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--chart-off);
+  animation: appear 0.5s backwards;
+}
+
+.lights .on {
+  background: var(--chart-ok);
+  box-shadow: 0 0 calc(var(--chart-glow) * 8px) color-mix(in sRGB, var(--chart-ok) 60%, transparent);
+}

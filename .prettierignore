@@ -1,0 +1,7 @@
+dist
+archive
+supabase
+package-lock.json
+test-results
+playwright-report
+src/features/legal/content

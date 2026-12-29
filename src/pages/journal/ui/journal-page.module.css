@@ -1,0 +1,129 @@
+.top {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 84px;
+}
+
+/* A page from a ring notebook. */
+.paper {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  max-width: calc(880px * var(--grow));
+  padding: 26px 34px 24px 64px;
+  border-radius: 10px 28px 28px 10px;
+  background: var(--field);
+  box-shadow: var(--shadow-high);
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 40px;
+  width: 2px;
+  background: var(--margin-line);
+  opacity: 0.55;
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 34px auto 34px 14px;
+  width: 12px;
+  background: radial-gradient(circle, var(--scene-hill-2) 5.5px, transparent 6px) 0 0 / 12px 25%;
+}
+
+.pip {
+  position: absolute;
+  inset: auto 24px 100% 34%;
+  margin-bottom: -5px;
+}
+
+.paper textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 0;
+  border: 0;
+  background: repeating-linear-gradient(transparent 0 34.5px, var(--border) 34.5px 36px) local;
+  font-size: var(--size-lg);
+  line-height: 36px;
+  resize: vertical;
+}
+
+.finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.leaves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.leaf {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+  justify-items: start;
+  padding: 20px 22px;
+  border: 0;
+  border-radius: 8px 24px 24px 8px;
+  background: var(--surface);
+  font-size: var(--size-base);
+  text-align: left;
+  transition: transform 0.25s;
+}
+
+.leaf:hover {
+  transform: translateY(-3px);
+}
+
+.leaf span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--text-muted);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.felt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.body {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (width <= 820px) {
+  .top {
+    margin-bottom: 78px;
+  }
+
+  .paper {
+    padding: 22px 18px 18px 42px;
+    border-radius: 8px 22px 22px 8px;
+  }
+
+  .paper::before {
+    left: 28px;
+  }
+
+  .paper::after {
+    left: 8px;
+  }
+
+  .leaves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,21 @@
+.lost {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 18px;
+  padding-top: 60px;
+  min-height: 480px;
+}
+
+.lost > :first-child {
+  width: 100%;
+}
+
+.crashed {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  max-width: calc(640px * var(--grow));
+  margin: 0 auto;
+  padding: 80px var(--gutter);
+}

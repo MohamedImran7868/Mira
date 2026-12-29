@@ -1,53 +1,79 @@
-# MIRA - Mood Indentifier and Response Assistance Chatbot (Ongoing FYP Project)  
-[![Project Status: Active](https://img.shields.io/badge/status-active-brightgreen)](https://github.com/MohamedImran7868/Mira)  
+# Mira
 
-## 🌟 Overview  
-MIRA is an AI-powered web chatbot designed to provide students with a **safe, stigma-free space** to express emotions and mental health concerns. The platform features:  
+Mira is a chatbot for anyone who wants to talk something through without being judged. It listens, points to real people who can help, and keeps a private mood calendar and journal. It speaks English and Bahasa Melayu.
 
-**For Students:**  
-- 🤖 AI chatbot for emotional expression and support  
-- 📊 Mood tracking and personalized feedback  
-- 🔗 Connections to professional help resources  
-- 📝 Anonymous feedback system  
+Mira is not a counsellor and can't replace one. In an emergency in Malaysia, call 999.
 
-**For Administrators:**  
-- 👥 User management dashboard  
-- 📩 Feedback monitoring system  
-- ⚙️ Chatbot configuration tools  
+Mira began as a final-year project by Imran, who built the site and the server, and Zahin Adri, who built the first AI models. Those models are kept in [archive/ai-model](archive/ai-model).
 
-## 🛠 Tech Stack  
+## What it does
 
-| Component       | Technology |
-|-----------------|------------|
-| Frontend        | ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB) |
-| Backend         | ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white) |
-| Database        | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?logo=postgresql&logoColor=white) |
-| Authentication  | ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=black) |
-| Version Control | ![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white) |
-| Design          | ![Canva](https://img.shields.io/badge/Canva-00C4CC?logo=canva&logoColor=white) |
-| IDE             | ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?logo=visual-studio-code&logoColor=white) |
+- **Guests** can chat without an account, up to a daily limit. Nothing they write is saved.
+- **Users** get saved chats, a mood calendar, a journal, saved replies, a support card and reminders.
+- **Admins** look after feedback, resources and helplines, and see counts without names. They can't open chats, moods or journals. Each admin needs a password and a code from their phone.
+- **Super admins** also invite admins, change the settings and see the security page.
 
-## ⚙️ Installation  
-*This section will be updated once the project reaches deployment phase. Currently under active development.*
+When a message suggests someone may be in danger, Mira answers with 999 and helplines at once, without asking the AI.
 
-## 📌 Project Roadmap  
+## How it is built
 
-### ✅ Phase 1: Foundation (Completed)  
-- [X] Comprehensive research & problem identification  
-- [X] UI/UX design prototypes  
-- [X] Database schema design  
-- [X] Technology stack selection  
+| Part   | Made with                                               |
+| ------ | ------------------------------------------------------- |
+| Site   | React, TypeScript and Vite, hosted on Vercel            |
+| Server | Supabase: Postgres, sign-in, storage and Edge Functions |
+| AI     | Gemma 4 on Cloudflare Workers AI                        |
 
-### 🔧 Phase 2: Development (In Progress)  
-- [X] Frontend implementation (React)  
-- [X] User authentication (Supabase)  
-- [X] AI model integration (Flask)  
-- [ ] Database setup & optimization (PostgreSQL) 
-- [ ] Initial deployment  
-- [ ] User testing & feedback collection  
+```
+src/                     The site, in Feature-Sliced Design
+  app/                   Start, routes, layouts and access
+  pages/                 One folder for each page. Most code lives here
+  features/              Parts that several pages use, such as chat messages and Pip
+  shared/                Buttons, forms, theme, languages and the connection to the server
+supabase/
+  migrations/            Every change to the database, in order
+  functions/             The server. Each folder is one function
+  functions/_shared/contract/   Types, limits and error codes that the site and the server share
+tests/                   unit, server and browser
+docs/                    Putting it live, and what to do if data leaks
+```
 
-### 🚀 Future Enhancements  
-- Mobile application development  
-- Advanced analytics dashboard  
-- Multilingual support  
-- Integration with campus health services  
+Read [DESIGN.md](DESIGN.md) before changing how something looks.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22 or newer and [Docker](https://www.docker.com/products/docker-desktop/).
+
+```bash
+npm install
+npm run supabase        # starts a local database, sign-in and mailbox
+cp .env.example .env.local
+```
+
+Put the publishable key that the last command printed into `.env.local`, and set `VITE_SUPABASE_URL=http://127.0.0.1:54330`. Then use two terminals:
+
+```bash
+npm run server          # the server functions, with a stand-in for the AI
+npm run dev             # the site, at http://localhost:5173
+```
+
+Emails, such as the one that confirms a new account, arrive in the local mailbox at http://localhost:54324.
+
+## Check a change
+
+```bash
+npm run check           # types, code style, structure and unit tests
+npm run check:functions # the same for the server
+npm run test:server     # the server against the local database
+npm run test:browser    # every flow and every page in a real browser
+```
+
+GitHub runs all of these on every pull request, and looks for unsafe packages every Monday.
+
+## Common changes
+
+- **A word on a page:** edit the `en` and `ms` texts at the top of that page's file. A text missing in one language stops the build.
+- **A colour or a size:** edit `src/shared/theme/tokens.css`, by day and by night.
+- **The privacy notice or the terms:** edit the files in `src/features/legal/content`, run `npm run legal` for the PDFs, and change `LEGAL_VERSION` so that people are asked to agree again.
+- **The database:** add a file with `npx supabase migration new <name>`. Never edit an old one.
+
+To put a new version online, follow [docs/going-live.md](docs/going-live.md).

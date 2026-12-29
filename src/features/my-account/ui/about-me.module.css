@@ -1,0 +1,20 @@
+.typed {
+  width: min(270px, 52%);
+  border: 1.5px solid transparent;
+}
+
+.typed[aria-invalid] {
+  border-color: var(--help);
+}
+
+.save {
+  position: sticky;
+  bottom: 18px;
+  z-index: 3;
+}
+
+@media (width <= 820px) {
+  .save {
+    bottom: 78px;
+  }
+}

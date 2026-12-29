@@ -1,0 +1,49 @@
+.columns {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 170px;
+  border-bottom: 1px solid var(--border);
+}
+
+.columns i {
+  position: relative;
+  flex: 1;
+  height: calc(var(--part) * 140px);
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in oklab, var(--chart-user) 62%, var(--chart-off));
+  transform-origin: bottom;
+  animation: rise 0.7s var(--ease-out) backwards;
+}
+
+.columns .now,
+.columns i:hover,
+.columns i:focus-visible {
+  background: var(--chart-user);
+}
+
+.columns .now {
+  box-shadow: 0 0 calc(var(--chart-glow) * 16px) color-mix(in sRGB, var(--chart-user) 50%, transparent);
+}
+
+.columns b {
+  position: absolute;
+  inset: auto -10px 100%;
+  padding-bottom: 3px;
+  font-style: normal;
+  text-align: center;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: var(--size-xs);
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}

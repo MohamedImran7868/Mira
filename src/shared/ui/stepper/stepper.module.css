@@ -1,0 +1,33 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--field);
+}
+
+.stepper input {
+  width: 58px;
+  min-height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  font-weight: 700;
+  appearance: textfield;
+}
+
+.stepper input::-webkit-inner-spin-button {
+  display: none;
+}
+
+.stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--size-xl);
+  font-weight: 600;
+  line-height: 1;
+}

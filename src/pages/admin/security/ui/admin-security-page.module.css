@@ -1,0 +1,52 @@
+.key {
+  margin-bottom: 16px;
+}
+
+.shield {
+  fill: none;
+  stroke: var(--chart-orbit);
+  stroke-width: 2.5;
+  stroke-opacity: 0.8;
+  filter: drop-shadow(0 0 calc(var(--chart-glow) * 8px) var(--chart-orbit));
+}
+
+.edge {
+  fill: none;
+  stroke: var(--chart-orbit);
+  stroke-width: 1.5;
+  stroke-opacity: 0.35;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+}
+
+.sweep {
+  stroke: var(--chart-orbit);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  animation: turn 24s linear infinite;
+}
+
+.attempt {
+  animation: appear 0.8s backwards;
+}
+
+.attempt path {
+  stroke: currentColor;
+  stroke-opacity: 0.45;
+  stroke-width: 2;
+}
+
+.light {
+  fill: currentColor;
+  filter: drop-shadow(0 0 calc(var(--chart-glow) * 8px) currentColor);
+}
+
+.reach {
+  fill: transparent;
+}
+
+@keyframes turn {
+  100% {
+    transform: rotate(360deg);
+  }
+}

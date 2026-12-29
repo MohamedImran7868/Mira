@@ -1,9 +1,97 @@
 project_id = "mira"
 
-# These take calls from people who aren't signed in yet.
-# Every other function needs a signed-in user's token.
-[functions.register-student]
+[api]
+schemas = ["public"]
+extra_search_path = ["public"]
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = false
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**"]
+minimum_password_length = 8
+
+[auth.email]
+enable_confirmations = true
+# Links in emails stop working after 50 minutes.
+otp_expiry = 3000
+
+[auth.email.template.confirmation]
+subject = "Confirm your email / Sahkan e-mel anda"
+content_path = "./supabase/emails/confirm.html"
+
+[auth.email.template.recovery]
+subject = "Choose a new password / Pilih kata laluan baharu"
+content_path = "./supabase/emails/reset.html"
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[studio]
+enabled = false
+
+[analytics]
+enabled = false
+
+[realtime]
+enabled = false
+
+# Each function checks the sign-in itself, so it can answer in Mira's own words.
+[functions.site]
 verify_jwt = false
 
-[functions.resend-verification]
+[functions.account]
+verify_jwt = false
+
+[functions.me]
+verify_jwt = false
+
+[functions.chats]
+verify_jwt = false
+
+[functions.talk]
+verify_jwt = false
+
+[functions.moods]
+verify_jwt = false
+
+[functions.journal]
+verify_jwt = false
+
+[functions.keepsakes]
+verify_jwt = false
+
+[functions.feedback]
+verify_jwt = false
+
+[functions.admin-dashboard]
+verify_jwt = false
+
+[functions.admin-users]
+verify_jwt = false
+
+[functions.admin-feedback]
+verify_jwt = false
+
+[functions.admin-resources]
+verify_jwt = false
+
+[functions.admin-team]
+verify_jwt = false
+
+[functions.admin-settings]
+verify_jwt = false
+
+[functions.admin-health]
+verify_jwt = false
+
+[functions.admin-security]
+verify_jwt = false
+
+[functions.jobs]
 verify_jwt = false

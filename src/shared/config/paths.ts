@@ -1,0 +1,32 @@
+/** Every address on the site. */
+export const PATHS = {
+  home: "/",
+  about: "/about",
+  legal: "/privacy-and-terms",
+  support: "/support",
+  login: "/login",
+  register: "/register",
+  resetPassword: "/reset-password",
+  newPassword: "/new-password",
+  guestChat: "/chat",
+  today: "/today",
+  chats: "/chats",
+  journal: "/journal",
+  mood: "/mood",
+  saved: "/saved",
+  feedback: "/feedback",
+  profile: "/profile",
+  admin: "/admin",
+  adminUsers: "/admin/users",
+  adminFeedback: "/admin/feedback",
+  adminResources: "/admin/resources",
+  adminHealth: "/admin/health",
+  adminTeam: "/admin/team",
+  adminSecurity: "/admin/security",
+  adminSettings: "/admin/settings",
+  adminAccount: "/admin/account",
+  adminJoin: "/admin/join",
+  adminCode: "/admin/code",
+} as const;
+
+export const chatPath = (chatId: string): string => `${PATHS.chats}/${chatId}`;

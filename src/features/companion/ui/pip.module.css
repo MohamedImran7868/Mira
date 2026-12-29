@@ -1,0 +1,137 @@
+.perch {
+  --pip: calc(46px * var(--grow));
+
+  position: relative;
+  height: calc(var(--pip) * 0.97);
+}
+
+.scene {
+  --pip: calc(68px * var(--grow));
+}
+
+.breathing {
+  --pip: calc(76px * var(--grow));
+}
+
+.pip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--pip);
+  height: calc(var(--pip) * 72 / 68);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-touch-callout: none;
+  will-change: transform;
+}
+
+.pip:active {
+  cursor: grabbing;
+}
+
+/* Small to look at, still easy to tap. */
+.pip::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.snore text {
+  fill: var(--text);
+  font: 700 14px var(--font);
+}
+
+.bubble {
+  --tail: 50%;
+
+  position: absolute;
+  bottom: calc(var(--pip) * 0.3);
+  left: 0;
+  z-index: 3;
+  box-sizing: content-box;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: var(--field);
+  color: var(--text);
+  font-size: var(--size-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0;
+  filter: drop-shadow(0 0 1px var(--text-muted))
+    drop-shadow(0 6px 12px color-mix(in sRGB, var(--night-sky) 22%, transparent));
+  pointer-events: none;
+  transition:
+    width 0.28s var(--ease-out),
+    height 0.28s var(--ease-out);
+}
+
+.scene .bubble,
+.breathing .bubble {
+  bottom: calc(var(--pip) * 1.06 + 12px);
+}
+
+/* The words keep their own width, so they don't move about while the bubble around them grows. */
+.bubble > span {
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  width: max-content;
+  max-width: min(calc(230px * var(--grow)), 56vw);
+  text-wrap: balance;
+}
+
+.bubble > span span {
+  display: inline-block;
+  animation: word-lands 0.26s var(--ease-out) backwards;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: inherit;
+  rotate: 45deg;
+}
+
+.bubble[data-tail="below"]::after {
+  bottom: -5px;
+  left: calc(var(--tail) - 6.5px);
+  border-radius: 0 0 4px;
+}
+
+.bubble[data-tail="right"]::after {
+  right: -5px;
+  top: calc(50% - 6.5px);
+  border-radius: 0 4px 0 0;
+}
+
+.bubble[data-tail="left"]::after {
+  top: calc(50% - 6.5px);
+  left: -5px;
+  border-radius: 0 0 0 4px;
+}
+
+@keyframes word-lands {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@media (width <= 820px) {
+  .scene {
+    --pip: 52px;
+  }
+}

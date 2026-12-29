@@ -1,0 +1,16 @@
+.person {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.person p {
+  margin-top: 4px;
+  font-size: var(--size-lg);
+}
+
+@media (width <= 820px) {
+  .person {
+    gap: 16px;
+  }
+}

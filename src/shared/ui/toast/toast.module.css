@@ -1,0 +1,17 @@
+.place {
+  position: fixed;
+  inset: auto 16px 90px;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 13px 20px;
+  border-radius: var(--radius-md);
+  background: var(--night-sky);
+  color: var(--on-night-sky);
+  box-shadow: var(--shadow-raised);
+  animation: arrive 0.3s;
+}

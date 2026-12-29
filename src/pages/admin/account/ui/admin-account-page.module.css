@@ -1,0 +1,4 @@
+/* The hills run up behind the header here, so its space goes inside the band. */
+.page > :first-child {
+  padding-top: var(--header-height);
+}

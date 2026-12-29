@@ -1,0 +1,11 @@
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: color-mix(in sRGB, var(--help) 12%, var(--field));
+  color: var(--text);
+  animation: arrive 0.25s backwards;
+}

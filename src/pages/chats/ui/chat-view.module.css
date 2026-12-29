@@ -1,0 +1,53 @@
+.talk {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: calc(900px * var(--grow));
+  min-height: calc(100vh - var(--header-height));
+  margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 56px) 20px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  padding-top: 6px;
+  font-size: var(--size-2xl);
+  overflow-wrap: anywhere;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 16px;
+}
+
+.all {
+  display: none;
+}
+
+@media (width <= 820px) {
+  .talk {
+    min-height: 0;
+  }
+
+  .head {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .options {
+    justify-content: flex-start;
+  }
+
+  .all {
+    display: block;
+  }
+}

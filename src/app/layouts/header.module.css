@@ -1,0 +1,267 @@
+.header {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: var(--header-height);
+  padding: 14px clamp(16px, 4vw, 40px);
+}
+
+.header a {
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--size-xl);
+}
+
+.header .brand {
+  font-weight: 700;
+}
+
+.menu {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+}
+
+.menu a,
+.menu button,
+.tabs a,
+.tabs button {
+  flex: none;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: var(--size-base);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu a[aria-current],
+.tabs a[aria-current] {
+  background: var(--selected);
+  color: var(--on-selected);
+  font-weight: 700;
+  view-transition-name: here;
+}
+
+/* Night falls over the whole page at once, the menu too. */
+:global([data-turning]) .menu a[aria-current],
+:global([data-turning]) .tabs a[aria-current] {
+  view-transition-name: none;
+}
+
+.wide,
+.header > a:not([class]) {
+  padding: 10px 8px;
+}
+
+.tabs {
+  display: none;
+}
+
+.exit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: var(--size-base);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.exit:hover {
+  background: var(--surface);
+}
+
+.account {
+  position: relative;
+}
+
+.picture {
+  position: relative;
+  display: block;
+  flex: none;
+  padding: 1px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.dot {
+  position: absolute;
+  inset: -1px -1px auto auto;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--field);
+  border-radius: 50%;
+  background: var(--star);
+}
+
+.dropdown {
+  position: absolute;
+  inset: 52px 0 auto auto;
+  min-width: 230px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--field);
+  color: var(--text);
+  box-shadow: var(--shadow-high);
+  animation: arrive 0.2s;
+}
+
+.dropdown a,
+.dropdown button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: var(--size-base);
+  font-weight: 500;
+}
+
+.dropdown a:hover,
+.dropdown button:hover {
+  background: var(--surface);
+}
+
+.dropdown em {
+  padding: 3px 10px;
+  border-radius: var(--radius-round);
+  background: var(--selected);
+  color: var(--on-selected);
+  font-size: var(--size-xs);
+  font-style: normal;
+  font-weight: 600;
+}
+
+@media (width <= 1080px) {
+  .exit span {
+    display: none;
+  }
+
+  .admin .menu {
+    overflow-x: auto;
+  }
+}
+
+/* The footer has this one too. */
+@media (width <= 940px) {
+  .wide {
+    display: none;
+  }
+}
+
+@media (width <= 820px) {
+  .wide,
+  .menu > * {
+    display: none;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .header {
+    gap: 8px;
+  }
+
+  .tabs {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    gap: 2px;
+    margin-top: auto;
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--page-fill);
+    overflow-x: auto;
+  }
+
+  .tabs a,
+  .tabs button {
+    margin-inline: auto;
+    padding: 10px 9px;
+    font-size: var(--size-sm);
+  }
+}
+
+/* Room for every button on a small phone, without rings between them. */
+@media (width <= 560px) {
+  .header {
+    gap: 2px;
+    padding-inline: 12px;
+  }
+
+  .header > * {
+    flex-shrink: 0;
+  }
+
+  .header > a:not([class]) {
+    padding-inline: 2px;
+    font-size: var(--size-sm);
+  }
+
+  .header .icon {
+    border-color: transparent;
+  }
+
+  .header .picture {
+    margin-left: 6px;
+  }
+}
+
+/* The profile has this switch too. */
+@media (width <= 350px) {
+  .effects {
+    display: none;
+  }
+}
+
+/* A phone held sideways, or a page zoomed in a lot. The menu moves up under the logo and scrolls away with the page. */
+@media (width <= 820px) and (height <= 480px) {
+  .header {
+    flex-wrap: wrap;
+    padding-block: 8px 4px;
+  }
+
+  .header .brand {
+    margin-right: auto;
+  }
+
+  nav.menu {
+    flex: 1 0 100%;
+    order: 1;
+    overflow-x: auto;
+  }
+
+  .menu > * {
+    display: block;
+  }
+
+  .tabs {
+    display: none;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "extends": ["stylelint-config-standard", "stylelint-config-css-modules"],
+  "rules": {
+    "color-no-hex": true,
+    "color-named": "never",
+    "color-hex-length": null,
+    "import-notation": "string",
+    "value-keyword-case": ["lower", { "ignoreKeywords": ["Figtree", "currentColor"], "camelCaseSvgKeywords": true }],
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
+    "declaration-property-value-allowed-list": { "font-size": ["/^var\\(--size-/", "inherit", "0"] },
+    "declaration-property-value-disallowed-list": { "font-family": ["/^(?!var|inherit)/"] },
+    "selector-class-pattern": "^[a-z][a-zA-Z0-9]*$",
+    "keyframes-name-pattern": "^[a-z][a-zA-Z0-9-]*$",
+    "no-descending-specificity": null
+  },
+  "overrides": [
+    {
+      "files": ["src/shared/theme/*.css", "src/app/styles/*.css"],
+      "rules": {
+        "color-no-hex": null,
+        "font-family-no-missing-generic-family-keyword": null,
+        "declaration-property-value-allowed-list": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    }
+  ]
+}

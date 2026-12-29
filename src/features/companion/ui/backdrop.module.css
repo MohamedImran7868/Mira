@@ -1,0 +1,195 @@
+/* On a computer it lies behind the whole page. On a phone it sits behind the picture, and grass goes on below it. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(var(--scene-sky-top), var(--scene-sky-low) calc(100% - 250px));
+  animation: appear 0.6s backwards;
+}
+
+/* The page has one sun or one moon. When the look changes, the one that is there sinks and the other takes its place.
+   The box is larger than they are, because the browser only draws what is inside it while the page turns. */
+.light {
+  position: absolute;
+  top: calc(13% - 100px);
+  left: calc(45% - 124px);
+  width: 340px;
+  height: 540px;
+  pointer-events: none;
+}
+
+.light i {
+  position: absolute;
+  top: 100px;
+  left: 124px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+}
+
+.sun {
+  background: var(--orb-sun);
+  box-shadow: 0 0 90px 34px var(--orb-sun-glow);
+}
+
+.moon {
+  background: var(--orb-moon);
+  filter: drop-shadow(0 0 26px var(--orb-moon-glow));
+}
+
+:global([data-theme="light"]:not([data-turning])) .moon,
+:global([data-theme="dark"]:not([data-turning])) .sun {
+  display: none;
+}
+
+:global([data-turning]) .light {
+  view-transition-name: orbs;
+}
+
+:global([data-turning="dark"]) .sun,
+:global([data-turning="light"]) .moon {
+  animation: light-sinks 0.8s cubic-bezier(0.5, 0, 0.8, 0.6) both;
+}
+
+:global([data-turning="dark"]) .moon,
+:global([data-turning="light"]) .sun {
+  animation: light-rises 0.88s 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.night {
+  display: none;
+}
+
+:global([data-theme="dark"]) .day {
+  display: none;
+}
+
+:global([data-theme="dark"]) .night {
+  display: block;
+}
+
+.cloud {
+  position: absolute;
+  fill: var(--set-cloud);
+  opacity: 0.8;
+  animation: drift ease-in-out infinite alternate;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--set-star);
+  animation: twinkle 4.2s ease-in-out infinite;
+}
+
+.land {
+  position: absolute;
+  inset: auto 0 0;
+  height: 420px;
+}
+
+.land > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tree {
+  position: absolute;
+  width: 60px;
+  height: 80px;
+  transform-origin: 50% 100%;
+}
+
+.fireflies i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--set-lit);
+  box-shadow: 0 0 10px 3px var(--set-lit);
+  opacity: 0;
+  animation: glow 8s ease-in-out infinite;
+}
+
+@keyframes light-sinks {
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-34px, 250px);
+  }
+}
+
+@keyframes light-rises {
+  0% {
+    opacity: 0;
+    transform: translate(34px, 250px);
+  }
+
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-34px);
+  }
+
+  to {
+    transform: translateX(46px);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes glow {
+  30% {
+    opacity: 0.8;
+    transform: translate(18px, -14px);
+  }
+
+  60% {
+    opacity: 0.25;
+    transform: translate(30px, 4px);
+  }
+}
+
+@media (width <= 1100px) {
+  .light i {
+    scale: 0.7;
+  }
+}
+
+@media (width <= 820px) {
+  .backdrop {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    margin: calc(-1 * var(--header-height)) calc(-1 * var(--edge)) 0;
+    background: linear-gradient(var(--scene-sky-top), var(--scene-sky-low) calc(100% - 90px));
+  }
+
+  .land {
+    height: 150px;
+  }
+
+  /* There is no clear piece of sky left for it. */
+  .light {
+    display: none;
+  }
+
+  .tree,
+  .cloud:first-child {
+    display: none;
+  }
+}

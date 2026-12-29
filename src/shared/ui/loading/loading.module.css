@@ -1,0 +1,109 @@
+/* Everything here waits a moment before it shows, so quick pages don't flash. */
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+  color: var(--mood-2);
+  font-size: var(--size-lg);
+  animation: appear 0.4s 0.35s backwards;
+}
+
+.rows {
+  display: grid;
+  gap: 12px;
+  padding: 6px 0;
+  animation: appear 0.5s 0.25s backwards;
+}
+
+.rows i {
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in sRGB, var(--field) 75%, transparent) 50%,
+      transparent 70%
+    )
+    100% 0 / 300% 100% var(--surface);
+  animation: shine 1.9s ease-in-out infinite;
+}
+
+.rows i:nth-child(2) {
+  width: 88%;
+  animation-delay: 0.12s;
+}
+
+.rows i:nth-child(3) {
+  width: 72%;
+  animation-delay: 0.24s;
+}
+
+.opening {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  min-height: 60vh;
+  color: var(--text);
+  font-weight: 600;
+  text-align: center;
+  animation: appear 0.45s 0.3s backwards;
+}
+
+.hills {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.logo {
+  display: grid;
+  border-radius: 50%;
+  animation: breath 2.8s ease-in-out infinite;
+}
+
+.opening > span:last-child {
+  color: var(--button);
+}
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  animation: appear 0.3s 0.2s backwards;
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--button), transparent);
+  animation: pass 1.3s ease-in-out infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes breath {
+  50% {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes pass {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}

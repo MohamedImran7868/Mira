@@ -1,0 +1,29 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 22px;
+  padding: 14px clamp(16px, 4vw, 40px) 18px;
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+}
+
+.footer a,
+.footer button {
+  font-weight: 600;
+}
+
+.footer a {
+  padding: 10px 4px;
+  text-decoration: none;
+}
+
+.footer button {
+  font-size: var(--size-sm);
+}
+
+/* On a page whose hills reach the bottom, the grey words would sink into the grass. */
+:global(#root:has([data-hills])) .footer {
+  color: var(--text);
+}

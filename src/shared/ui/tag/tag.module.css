@@ -1,0 +1,30 @@
+.tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border: 0;
+  background: none;
+  border-radius: var(--radius-round);
+  font-size: var(--size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.main {
+  background: var(--selected);
+  color: var(--on-selected);
+}
+
+.soft {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.plain {
+  padding-inline: 0;
+  color: var(--text-muted);
+}
+
+.warning {
+  background: var(--help);
+  color: var(--on-help);
+}

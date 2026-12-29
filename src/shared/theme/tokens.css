@@ -1,0 +1,280 @@
+/* Every colour, text size, corner and shadow in Mira. Pages use these names and never their own values. */
+:root {
+  --font: Figtree, system-ui, sans-serif;
+
+  /* On a very large window, or one zoomed far out, words, buttons and pages grow with it. */
+  --grow: 1;
+  --size-xs: calc(14px * var(--grow));
+  --size-sm: calc(15px * var(--grow));
+  --size-base: calc(16px * var(--grow));
+  --size-md: calc(17px * var(--grow));
+  --size-lg: calc(20px * var(--grow));
+  --size-xl: calc(23px * var(--grow));
+  --size-2xl: calc(28px * var(--grow));
+  --size-3xl: calc(38px * var(--grow));
+  --size-4xl: calc(44px * var(--grow));
+  --size-5xl: calc(56px * var(--grow));
+  --size-title: clamp(34px, 5vw, calc(46px * var(--grow)));
+  --size-scene: clamp(34px, 4.4vw, calc(60px * var(--grow)));
+  --size-hero: clamp(44px, 6.4vw, calc(74px * var(--grow)));
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-round: 99px;
+  --header-height: calc(74px * var(--grow));
+  --gutter: clamp(16px, 5vw, calc(56px * var(--grow)));
+  --page: calc(1180px * var(--grow));
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.3, 1.4, 0.6, 1);
+  --shadow-soft: 0 10px 24px #0b203a26;
+  --shadow-raised: 0 14px 34px #0b203a30;
+  --shadow-high: 0 18px 44px #0b203a40;
+  --night-sky: #0f1430;
+  --on-night-sky: #ffffff;
+  --backdrop: #0b1030a6;
+  --star: #e0a030;
+  --orb-sun: radial-gradient(#fff3c9, #ffd27a 70%);
+  --orb-sun-glow: #ffd98f80;
+  --orb-moon: radial-gradient(circle at 34% 34%, #0000 0 38px, #f3efdc 39px);
+  --orb-moon-glow: #d9d6f5;
+  --paper: #fffdf6;
+  --margin-line: #e58d86;
+  --tip-bg: #0b0f28;
+  --tip-border: #4a5490;
+  --tip-text: #ffffff;
+  --tip-muted: #c9cdec;
+  --plain-bg: #ffffff;
+  --plain-text: #222222;
+}
+
+:root,
+[data-palette="light"] {
+  --page-bg: #ffffff;
+  --page-fill: #ffffff;
+  --surface: #f1f6fa;
+  --text: #17263b;
+  --text-muted: #4e5f75;
+  --border: #d3dfea;
+  --button: #2f5486;
+  --on-button: #ffffff;
+  --selected: #ddf3e4;
+  --on-selected: #17332a;
+  --mira: #ddf3e4;
+  --on-mira: #17332a;
+  --user: #2f5486;
+  --on-user: #ffffff;
+  --field: #ffffff;
+  --help: #9a3621;
+  --on-help: #ffffff;
+  --online: #2a9a6e;
+  --mood-1: #bfe6cd;
+  --mood-2: #8cc3ae;
+  --mood-3: #8fb3dc;
+  --mood-4: #4672a8;
+  --mood-5: #7a5c99;
+  --mood-ink: #17263b;
+  --mood-ink-light: #ffffff;
+  --glow: #ffffff;
+  --glow-1: 0.2;
+  --glow-2: 0.3;
+  --glow-3: 0.5;
+
+  /* the hills, the tree and the person */
+  --scene-sky-top: #bfdcf2;
+  --scene-sky-low: #eaf5f6;
+  --scene-hill-1: #b5d9d2;
+  --scene-hill-2: #8cc3ae;
+  --scene-hill-3: #5e9f88;
+  --scene-hill-4: #39766a;
+  --scene-crown: #2f5486;
+  --scene-fold: #ddf3e4;
+  --scene-sprout: #5e9f88;
+  --scene-glass: #e6edf0;
+  --scene-trunk: #22406a;
+  --scene-wood: #8a5a3c;
+  --scene-wood-dark: #6b432b;
+  --scene-leaf: #4672a8;
+  --scene-leaf-light: #ddf3e4;
+  --scene-top: #ffffff;
+  --scene-top-far: #c3d4e0;
+  --scene-sleeve: #e3edf4;
+  --scene-cover: #2f5486;
+  --scene-cover-light: #ddf3e4;
+  --scene-leg: #1d3352;
+  --scene-leg-far: #152640;
+  --scene-skin: #b9795a;
+  --scene-skin-far: #a2664a;
+  --scene-hair: #2a1d1b;
+  --scene-scarf: #f0b95a;
+
+  /* the small scenes beside the forms */
+  --set-roof: #4672a8;
+  --set-roof-dark: #2f5486;
+  --set-wall: #fff6e6;
+  --set-trim: #ffffff;
+  --set-pane: #a9c8e6;
+  --set-lit: #ffd98a;
+  --set-dark: #3a3a52;
+  --set-bark: #8a6b52;
+  --set-leaf-1: #a9dcb8;
+  --set-leaf-2: #5fae8b;
+  --set-leaf-3: #7cc4a0;
+  --set-soil: #7a5e4a;
+  --set-tin: #8fb3dc;
+  --set-tin-dark: #4672a8;
+  --set-fence: #fff9ee;
+  --set-lane: #ead9b8;
+  --set-cloud: #ffffff;
+  --set-star: #fff3d6;
+  --stage: radial-gradient(circle at 50% 42%, #eaf7ef, #cfe4f3);
+
+  /* charts, used on the admin pages */
+  --chart-user: #2f6fd6;
+  --chart-guest: #b8710f;
+  --chart-off: #c9d7e8;
+}
+
+[data-theme="dark"],
+[data-palette="dark"] {
+  --page-bg: linear-gradient(180deg, #1c2344, #292b4e 60%, #40385c);
+  --page-fill: #1c2344;
+  --surface: #262c52;
+  --text: #f3f0f9;
+  --text-muted: #bdbcd7;
+  --border: #4a5080;
+  --button: #f4cb95;
+  --on-button: #2b2238;
+  --selected: #3d4577;
+  --on-selected: #f9e0ba;
+  --mira: #343b67;
+  --on-mira: #f1effb;
+  --user: #4c68a4;
+  --field: #2b3159;
+  --help: #ffbca6;
+  --on-help: #2b2238;
+  --online: #6fd6a6;
+  --mood-2: #86bfab;
+  --mood-3: #9db9e6;
+  --mood-4: #5f7fbc;
+  --mood-5: #9a7bb8;
+  --glow: #f9d9a8;
+  --glow-1: 0.1;
+  --glow-2: 0.13;
+  --glow-3: 0.18;
+  --scene-sky-top: #151b39;
+  --scene-sky-low: #51497f;
+  --scene-hill-1: #3b5079;
+  --scene-hill-2: #304468;
+  --scene-hill-3: #263757;
+  --scene-hill-4: #1c2344;
+  --scene-crown: #5a7dbe;
+  --scene-fold: #d3e8e4;
+  --scene-sprout: #8cc3ae;
+  --scene-glass: #ffe2a0;
+  --scene-trunk: #232c55;
+  --scene-wood: #6e4a36;
+  --scene-wood-dark: #4c3225;
+  --scene-leaf: #8faae0;
+  --scene-leaf-light: #c3b5e3;
+  --scene-top: #d3e2ec;
+  --scene-top-far: #93a9ba;
+  --scene-sleeve: #bfd1de;
+  --scene-cover: #4c78b0;
+  --scene-leg: #0e1e33;
+  --scene-leg-far: #0a1626;
+  --scene-skin: #a66c50;
+  --scene-skin-far: #8a573f;
+  --scene-hair: #17100f;
+  --scene-scarf: #e0a748;
+  --set-roof: #5b6ca6;
+  --set-roof-dark: #3f4c85;
+  --set-wall: #c9bfd6;
+  --set-trim: #ede6f5;
+  --set-pane: #4a5590;
+  --set-bark: #7a6070;
+  --set-leaf-1: #7fb8a6;
+  --set-leaf-2: #4e8f86;
+  --set-leaf-3: #66a597;
+  --set-soil: #4f4058;
+  --set-tin: #7e93c9;
+  --set-tin-dark: #55679f;
+  --set-fence: #b9b2d2;
+  --set-lane: #8d83a6;
+  --stage: radial-gradient(circle at 50% 42%, #4a4478, #232a55);
+  --chart-user: #5f97f5;
+  --chart-guest: #d18a2a;
+  --chart-off: #323b70;
+}
+
+@media (width >= 2000px) and (height >= 960px) {
+  :root {
+    --grow: 1.2;
+  }
+}
+
+@media (width >= 2500px) and (height >= 1200px) {
+  :root {
+    --grow: 1.45;
+  }
+}
+
+@media (width >= 3400px) and (height >= 1600px) {
+  :root {
+    --grow: 1.9;
+  }
+}
+
+/* The admin console: pale by day, glowing by night. */
+[data-console] {
+  --surface: #dce7f3;
+  --text-muted: #475a74;
+  --border: #c2d1e3;
+  --selected: #2f5486;
+  --on-selected: #ffffff;
+  --mood-1: #3dae80;
+  --mood-2: #007a5e;
+  --mood-3: #5b93e6;
+  --mood-4: #2f55b0;
+  --mood-5: #a05ac4;
+  --chart-orbit: #5b76b8;
+  --chart-spark: #f9d48f;
+  --chart-dial: #b8710f;
+  --chart-hot: #1f4f9e;
+  --chart-cold: #d6e3f2;
+  --chart-ok: #2a9a6e;
+  --chart-mark: #9a5b06;
+  --on-chart: #ffffff;
+  --chart-glow: 0;
+  --console-dot: #2f548622;
+  --console-bg:
+    radial-gradient(60% 90% at 82% 30%, #dcd8f6 0, transparent 70%),
+    radial-gradient(50% 70% at 10% 100%, #cfebdd 0, transparent 70%), #edf3fa;
+}
+
+[data-theme="dark"] [data-console] {
+  --surface: #262c52;
+  --text-muted: #b4bae0;
+  --border: #3a4378;
+  --selected: #f4cb95;
+  --on-selected: #2b2238;
+  --field: #232a55;
+  --mood-1: #52c493;
+  --mood-2: #1f8470;
+  --mood-3: #6fa3f5;
+  --mood-4: #4163cc;
+  --mood-5: #c077e0;
+  --chart-orbit: #8e9be6;
+  --chart-spark: #f9e0ba;
+  --chart-dial: #f4cb95;
+  --chart-hot: #a9c6ff;
+  --chart-cold: #26305f;
+  --chart-ok: #52c493;
+  --chart-mark: #f4cb95;
+  --on-chart: #10162f;
+  --chart-glow: 1;
+  --console-dot: #8e9be61f;
+  --console-bg:
+    radial-gradient(60% 90% at 82% 30%, #3a3470 0, transparent 70%),
+    radial-gradient(50% 70% at 10% 100%, #1d3e66 0, transparent 70%), #171d3e;
+}

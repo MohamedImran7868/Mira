@@ -1,0 +1,30 @@
+.button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--help);
+  border-radius: var(--radius-round);
+  background: var(--page-fill);
+  color: var(--help);
+  font-size: var(--size-base);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.short {
+  display: none;
+}
+
+@media (width <= 480px) {
+  .button {
+    padding: 0 11px;
+    font-size: var(--size-sm);
+  }
+
+  .whole {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}

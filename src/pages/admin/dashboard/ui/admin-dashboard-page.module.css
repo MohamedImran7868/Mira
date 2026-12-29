@@ -1,0 +1,211 @@
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 24px 0 28px;
+  border-block: 1px solid var(--border);
+}
+
+.numbers div {
+  padding: 16px 20px;
+}
+
+.numbers div + div {
+  border-left: 1px solid var(--border);
+}
+
+.numbers strong {
+  display: block;
+  font-size: var(--size-4xl);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.numbers span,
+.numbers small {
+  display: block;
+}
+
+.numbers small {
+  color: var(--text-muted);
+  font-size: var(--size-sm);
+}
+
+.numbers strong span {
+  display: inline;
+}
+
+.first {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 30px 48px;
+}
+
+.second {
+  display: grid;
+  grid-template-columns: 1.25fr 0.8fr 0.9fr;
+  gap: 34px 48px;
+  margin-top: 34px;
+}
+
+.ring {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+}
+
+.ring ul {
+  display: grid;
+  gap: 8px;
+}
+
+.ring li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ring b {
+  margin-left: auto;
+  padding-left: 14px;
+}
+
+.slice {
+  fill: none;
+  stroke-width: 15;
+  animation: appear 0.8s backwards;
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--chart-orbit);
+  stroke-opacity: 0.35;
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+}
+
+.glowing {
+  filter: drop-shadow(0 0 calc(var(--chart-glow) * 8px) currentColor);
+}
+
+.heat {
+  display: grid;
+  grid-template-columns: 42px repeat(8, 1fr);
+  gap: 3px;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: var(--size-xs);
+}
+
+.heat i {
+  height: 27px;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--chart-hot) var(--part), var(--chart-cold));
+  animation: appear 0.5s backwards;
+}
+
+.heat i:hover {
+  outline: 2px solid var(--text);
+}
+
+.gauge {
+  max-width: calc(250px * var(--grow));
+}
+
+.gauge path {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.gaugeBack {
+  stroke: var(--border);
+}
+
+.gaugeUsed {
+  stroke: var(--chart-dial);
+  filter: drop-shadow(0 0 calc(var(--chart-glow) * 8px) var(--chart-dial));
+  transition: stroke-dasharray 0.6s var(--ease-out);
+}
+
+.gauge .gaugeNumber {
+  fill: var(--text);
+  font-size: var(--size-3xl);
+  font-weight: 700;
+}
+
+.news {
+  display: grid;
+  gap: 2px;
+}
+
+.news li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.news li > :last-child {
+  flex: none;
+}
+
+.crisis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 38px;
+  padding: 24px 30px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.crisis strong {
+  font-size: var(--size-5xl);
+  line-height: 1;
+}
+
+.crisis .few {
+  font-size: var(--size-lg);
+}
+
+@media (width <= 1000px) {
+  .second {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width <= 820px) {
+  .first,
+  .second {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .numbers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .numbers div {
+    padding: 12px 14px;
+  }
+
+  .numbers div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .numbers div:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .numbers strong {
+    font-size: var(--size-3xl);
+  }
+
+  .crisis {
+    padding: 20px;
+  }
+}

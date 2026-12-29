@@ -1,0 +1,17 @@
+.calendar {
+  margin: 22px 0 18px;
+}
+
+.weekday {
+  color: var(--text-muted);
+}
+
+.insight {
+  display: grid;
+  gap: 8px;
+  margin-top: 30px;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--mira);
+  color: var(--on-mira);
+}

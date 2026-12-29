@@ -1,0 +1,40 @@
+.button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text-muted);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.button[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--on-selected);
+}
+
+.button[aria-pressed="true"] svg {
+  fill: currentColor;
+  fill-opacity: 0.25;
+}
+
+.round {
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+}
+
+.round[aria-pressed="true"] {
+  border-color: var(--selected);
+}

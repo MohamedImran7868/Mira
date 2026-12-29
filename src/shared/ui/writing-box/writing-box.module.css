@@ -1,0 +1,37 @@
+.box {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  max-width: calc(760px * var(--grow));
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--field);
+  box-shadow: var(--shadow-raised);
+}
+
+.top {
+  position: absolute;
+  inset: auto 16px 100% 48%;
+  margin-bottom: -5px;
+}
+
+.area {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  font-size: var(--size-lg);
+  resize: none;
+}
+
+@media (width <= 820px) {
+  .withTop {
+    margin-top: 78px;
+  }
+
+  .top {
+    left: 16px;
+  }
+}

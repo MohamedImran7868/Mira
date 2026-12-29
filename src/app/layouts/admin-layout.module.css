@@ -1,0 +1,17 @@
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+}
+
+.page {
+  --page: calc(1240px * var(--grow));
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.tabs {
+  display: contents;
+}

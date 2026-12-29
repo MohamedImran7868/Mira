@@ -1,0 +1,80 @@
+.chart {
+  position: relative;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.chart text {
+  fill: var(--text-muted);
+  font: 500 14px var(--font);
+}
+
+.grid {
+  stroke: var(--border);
+}
+
+.shadeTop {
+  stop-color: var(--line);
+  stop-opacity: 0.34;
+}
+
+.shadeEnd {
+  stop-color: var(--line);
+  stop-opacity: 0;
+}
+
+.shade {
+  animation: appear 1s 0.7s backwards;
+}
+
+.line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 calc(var(--chart-glow) * 6px) var(--line));
+  animation: draw 1.5s ease-out backwards;
+}
+
+.dot {
+  fill: var(--line);
+  stroke: var(--field);
+  stroke-width: 2;
+}
+
+.end {
+  animation: appear 0.6s 1.2s backwards;
+}
+
+.cross {
+  stroke: var(--text);
+  stroke-opacity: 0.5;
+}
+
+.table summary {
+  padding: 10px 0;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.table > div {
+  max-height: 320px;
+  overflow: auto;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

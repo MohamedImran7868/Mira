@@ -1,0 +1,62 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+  font-size: var(--size-base);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.picker {
+  display: flex;
+  gap: 4px;
+}
+
+.picker button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 58px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  font-size: var(--size-xs);
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.picker svg {
+  transition: transform 0.3s var(--ease-bounce);
+}
+
+.picker button:hover svg {
+  transform: translateY(-3px);
+}
+
+.picker button[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--on-selected);
+  font-weight: 700;
+}
+
+.picker button[aria-pressed="true"] svg {
+  transform: scale(1.12);
+}
+
+@media (width <= 820px) {
+  .picker {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .picker button {
+    min-width: 0;
+    padding: 6px 4px;
+  }
+}

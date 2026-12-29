@@ -1,0 +1,34 @@
+.list {
+  display: grid;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.list a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.list a:hover {
+  background: color-mix(in sRGB, var(--selected) 50%, transparent);
+}
+
+.list a[aria-current] {
+  background: var(--selected);
+  color: var(--on-selected);
+}
+
+.name {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.list small {
+  display: block;
+  font-size: var(--size-sm);
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}

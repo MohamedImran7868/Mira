@@ -1,0 +1,34 @@
+.talk {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: calc(900px * var(--grow));
+  margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 56px) 20px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  font-size: var(--size-2xl);
+}
+
+.tools {
+  margin: 2px 0 0 10px;
+}
+
+.below {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  min-height: 28px;
+}

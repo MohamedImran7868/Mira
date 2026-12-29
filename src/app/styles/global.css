@@ -1,0 +1,246 @@
+@import "../../shared/theme/tokens.css";
+
+@font-face {
+  font-family: Figtree;
+  src: url("./figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--page-bg) no-repeat;
+  background-color: var(--page-fill);
+  color: var(--text);
+  font: 400 var(--size-md) / 1.5 var(--font);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  font-size: var(--size-title);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--size-xl);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--size-lg);
+  line-height: 1.3;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+p {
+  max-width: 62ch;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+mark {
+  background: var(--selected);
+  color: var(--on-selected);
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Things arrive, they don't pop in. */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* While Mira itself is still being fetched. */
+.splash {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.splash img {
+  width: 92px;
+  height: 92px;
+  margin-top: -62px;
+  animation: breath-in 2.8s 0.2s ease-in-out infinite;
+}
+
+@keyframes breath-in {
+  50% {
+    transform: scale(1.09);
+  }
+}
+
+/* Night spreads out from the button that was tapped. */
+@property --turned {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+/* Between pages: what stays the same stands still, the rest melts into the next page,
+   and the mark in the menu glides to its new place. */
+::view-transition-group(*) {
+  animation-duration: 0.36s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.3s;
+}
+
+::view-transition-old(here),
+::view-transition-new(here) {
+  height: 100%;
+}
+
+[data-turning]::view-transition-old(root),
+[data-turning]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+[data-turning]::view-transition-new(root) {
+  mask-image: radial-gradient(
+    circle at var(--turn-x) var(--turn-y),
+    #000 calc(var(--turned) - 420px),
+    #0000 var(--turned)
+  );
+  animation: turn-look 1.7s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+@keyframes turn-look {
+  from {
+    --turned: 0px;
+  }
+
+  to {
+    --turned: var(--turn-reach);
+  }
+}
+
+::view-transition-group(orbs),
+::view-transition-image-pair(orbs),
+::view-transition-new(orbs),
+::view-transition-old(orbs) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(orbs) {
+  display: none;
+}
+
+@media (width <= 820px) and (height <= 480px) {
+  :root {
+    --header-height: 112px;
+  }
+}
