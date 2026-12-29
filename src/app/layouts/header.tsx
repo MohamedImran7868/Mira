@@ -15,12 +15,13 @@ import { Menu } from "./menu";
 import { useNavigationTexts } from "./navigation";
 import { QuickExit } from "./quick-exit";
 
-export const LookButton = () => {
+const LookButton = () => {
   const t = useNavigationTexts();
   const isNight = useTheme() === "dark";
   return (
     <IconButton
       isRound
+      className={styles.icon}
       icon={isNight ? "day" : "night"}
       name={t(isNight ? "day" : "night")}
       onClick={() => void savePreferences({ look: isNight ? "day" : "night" })}
@@ -35,6 +36,7 @@ const EffectsButton = () => {
   return (
     <IconButton
       isRound
+      className={cn(styles.icon, styles.effects)}
       icon={festival === "christmas" ? "snow" : "sparkle"}
       name={t("effects")}
       aria-pressed={isOn}
@@ -45,7 +47,7 @@ const EffectsButton = () => {
 
 const pictureOf = (me: Me): string | null => me.picture && `${ENV.supabaseUrl}${me.picture}`;
 
-/** Profile, saved replies and feedback sit under the person's picture. */
+/** Two choices only. Saved replies and feedback are on the profile page. */
 const AccountMenu = ({ me }: { me: Me }) => {
   const t = useNavigationTexts();
   const common = useCommonTexts();
@@ -88,14 +90,8 @@ const AccountMenu = ({ me }: { me: Me }) => {
       </button>
       {isOpen && (
         <div id={id} className={styles.dropdown} onClick={() => setIsOpen(false)}>
-          <Link viewTransition to={PATHS.profile}>
+          <Link viewTransition to={me.role === "admin" ? PATHS.adminAccount : PATHS.profile}>
             {t("profile")}
-          </Link>
-          <Link viewTransition to={PATHS.saved}>
-            {t("saved")}
-          </Link>
-          <Link viewTransition to={PATHS.feedback}>
-            {t("feedback")}
             {me.newAnswers > 0 && <em>{t("answers", { count: me.newAnswers })}</em>}
           </Link>
           <button type="button" onClick={() => void signOut()}>
@@ -138,15 +134,12 @@ export const Header = ({ isOverScene }: { isOverScene?: boolean }) => {
       {isAdmin ? (
         <>
           <LookButton />
-          {me.code === "done" && (
-            <Link viewTransition to={PATHS.adminAccount} className={styles.picture} aria-label={t("account")}>
-              <Avatar name={me.name} picture={pictureOf(me)} />
-            </Link>
-          )}
+          {me.code === "done" && <AccountMenu me={me} />}
         </>
       ) : (
         <>
           <EffectsButton />
+          <LookButton />
           <QuickExit />
           <HelpButton />
           {me && <AccountMenu me={me} />}

@@ -26,6 +26,12 @@ Working example of every rule: https://claude.ai/artifact/PMYoUcEijNCQLM2eyHxMjX
 - The logo reads as a brain first and a tree second.
 - Admin pages: a console with live charts, never bare numbers. Pale by day, glowing by night.
 
+## Header
+
+- The day and night button is at the top of every page, beside the festive button. Do not repeat it in a footer.
+- The person's picture opens two choices, Profile and Sign out. Everything else about the person is on the profile page, which keeps its own Sign out button.
+- Check the header at 320, 360 and 500 px in Bahasa Melayu. Every button stays whole.
+
 ## Motion
 
 - Going from page to page melts one into the next, and the mark in the menu glides along. Give every `Link` that opens a page `viewTransition`. Links between chats go without it.

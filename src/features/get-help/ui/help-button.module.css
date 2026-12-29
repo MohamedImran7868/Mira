@@ -15,6 +15,11 @@
 }
 
 @media (width <= 480px) {
+  .button {
+    padding: 0 11px;
+    font-size: var(--size-sm);
+  }
+
   .whole {
     display: none;
   }

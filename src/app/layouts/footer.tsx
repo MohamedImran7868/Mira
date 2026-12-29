@@ -5,24 +5,20 @@ import { useCommonTexts, useLanguage } from "@/shared/i18n";
 import { savePreferences } from "@/shared/preferences";
 import { Button } from "@/shared/ui";
 import styles from "./footer.module.css";
-import { LookButton } from "./header";
 import { useNavigationTexts } from "./navigation";
 
-/** Guests have no Profile, so they choose the look and the language here. */
-const GuestChoices = () => {
+/** Guests have no Profile, so they choose the language here. */
+const LanguageButton = () => {
   const t = useCommonTexts();
   const isEnglish = useLanguage() === "en";
   return (
-    <>
-      <Button
-        variant="plain"
-        lang={isEnglish ? "ms" : "en"}
-        onClick={() => void savePreferences({ language: isEnglish ? "ms" : "en" })}
-      >
-        {t(isEnglish ? "malay" : "english")}
-      </Button>
-      <LookButton />
-    </>
+    <Button
+      variant="plain"
+      lang={isEnglish ? "ms" : "en"}
+      onClick={() => void savePreferences({ language: isEnglish ? "ms" : "en" })}
+    >
+      {t(isEnglish ? "malay" : "english")}
+    </Button>
   );
 };
 
@@ -39,7 +35,7 @@ export const Footer = () => {
         {t("legal")}
       </Link>
       <span>{common("notACounsellor")}</span>
-      {state === "guest" && <GuestChoices />}
+      {state === "guest" && <LanguageButton />}
     </footer>
   );
 };

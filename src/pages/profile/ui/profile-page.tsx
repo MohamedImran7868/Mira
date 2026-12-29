@@ -1,17 +1,26 @@
+import { Link } from "react-router";
 import type { Preferences } from "@contract/api.ts";
 import { AboutMe, LookAndLanguage, PersonBand, useChoice } from "@/features/my-account";
 import { PasswordRow } from "@/features/new-password";
 import { signOut, useMe } from "@/shared/auth";
+import { PATHS } from "@/shared/config";
 import { defineTexts, useCommonTexts, useLanguage } from "@/shared/i18n";
 import { dayOf, formatDay, usePrefersStill } from "@/shared/lib";
 import { usePreferences } from "@/shared/preferences";
-import { Button, Group, Groups, Page, Row, rowControl, Select, Switch } from "@/shared/ui";
+import { Button, Group, Groups, Page, PlainRow, Row, rowControl, Select, Switch } from "@/shared/ui";
 import { ReminderGroup } from "./reminder-group";
 import { YourData } from "./your-data";
 
 const useTexts = defineTexts("profile", {
   en: {
     since: "Chatting with Mira since {{day}}",
+    kept: "Kept and sent",
+    keptHelp: "Replies you saved, and what you told us.",
+    saved: "Saved replies",
+    feedback: "Feedback",
+    answers_one: "{{count}} new answer",
+    answers_other: "{{count}} new answers",
+    open: "Open",
     chats: "Your chats",
     chatsHelp: "How Mira talks to you, and what it notices.",
     style: "How Mira replies",
@@ -41,6 +50,12 @@ const useTexts = defineTexts("profile", {
   },
   ms: {
     since: "Bersembang dengan Mira sejak {{day}}",
+    kept: "Disimpan dan dihantar",
+    keptHelp: "Jawapan yang anda simpan, dan maklum balas anda.",
+    saved: "Jawapan disimpan",
+    feedback: "Maklum balas",
+    answers_other: "{{count}} jawapan baharu",
+    open: "Buka",
     chats: "Sembang anda",
     chatsHelp: "Cara Mira bercakap dengan anda, dan apa yang diperhatikan.",
     style: "Cara Mira menjawab",
@@ -74,7 +89,7 @@ export const ProfilePage = () => {
   const t = useTexts();
   const common = useCommonTexts();
   const language = useLanguage();
-  const { joinedAt } = useMe();
+  const { joinedAt, newAnswers } = useMe();
   const mine = usePreferences();
   const prefersStill = usePrefersStill();
   const choose = useChoice();
@@ -93,6 +108,18 @@ export const ProfilePage = () => {
           {(about) => (
             <Groups>
               {about}
+              <Group isStacked title={t("kept")} help={t("keptHelp")}>
+                <PlainRow title={t("saved")}>
+                  <Link viewTransition to={PATHS.saved} aria-label={`${t("open")}: ${t("saved")}`}>
+                    {t("open")}
+                  </Link>
+                </PlainRow>
+                <PlainRow title={t("feedback")} note={newAnswers > 0 && t("answers", { count: newAnswers })}>
+                  <Link viewTransition to={PATHS.feedback} aria-label={`${t("open")}: ${t("feedback")}`}>
+                    {t("open")}
+                  </Link>
+                </PlainRow>
+              </Group>
               <LookAndLanguage />
               <Group isStacked title={t("chats")} help={t("chatsHelp")}>
                 <Row title={t("style")}>

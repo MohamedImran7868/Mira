@@ -20,8 +20,6 @@ const useTexts = defineTexts("home", {
     pause: "Pause motion",
     play: "Play motion",
     again: "Replay",
-    night: "Night",
-    day: "Day",
     legal: "Privacy and terms",
     tab: "Someone to talk to",
   },
@@ -34,8 +32,6 @@ const useTexts = defineTexts("home", {
     pause: "Hentikan gerakan",
     play: "Mainkan gerakan",
     again: "Ulang",
-    night: "Malam",
-    day: "Siang",
     legal: "Privasi dan terma",
     tab: "Tempat untuk bercerita",
   },
@@ -120,9 +116,6 @@ export const HomePage = ({ header }: { header: ReactNode }) => {
             disabled={prefersStill}
           >
             {t("again")}
-          </button>
-          <button type="button" onClick={() => void savePreferences({ look: isNight ? "day" : "night" })}>
-            {t(isNight ? "day" : "night")}
           </button>
           <button
             type="button"

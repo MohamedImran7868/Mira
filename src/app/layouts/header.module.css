@@ -117,6 +117,7 @@
   inset: 52px 0 auto auto;
   min-width: 230px;
   padding: 8px;
+  border: 1px solid var(--border);
   border-radius: 20px;
   background: var(--field);
   color: var(--text);
@@ -204,6 +205,38 @@
     margin-inline: auto;
     padding: 10px 9px;
     font-size: var(--size-sm);
+  }
+}
+
+/* Room for every button on a small phone, without rings between them. */
+@media (width <= 560px) {
+  .header {
+    gap: 2px;
+    padding-inline: 12px;
+  }
+
+  .header > * {
+    flex-shrink: 0;
+  }
+
+  .header > a:not([class]) {
+    padding-inline: 2px;
+    font-size: var(--size-sm);
+  }
+
+  .header .icon {
+    border-color: transparent;
+  }
+
+  .header .picture {
+    margin-left: 6px;
+  }
+}
+
+/* The profile has this switch too. */
+@media (width <= 350px) {
+  .effects {
+    display: none;
   }
 }
 

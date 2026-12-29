@@ -138,3 +138,22 @@ test("a page shows one sun or one moon, and only where one belongs", async ({ pa
   await expect(isTurning).toHaveCount(1);
   await expect(lights).toHaveCount(0);
 });
+
+test("the picture opens Profile and Sign out, and the profile leads to the rest", async ({ page, openAs }) => {
+  await openAs(await newUser(), "/today");
+  const picture = page.getByRole("button", { name: "Your account" });
+  await picture.click();
+  await expect(page.locator("header").getByRole("link", { name: "Profile" })).toBeVisible();
+  await expect(page.locator("header").getByRole("button", { name: "Sign out" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("header").getByRole("link", { name: "Profile" })).toHaveCount(0);
+  await picture.click();
+  await page.locator("header").getByRole("link", { name: "Profile" }).click();
+  await expect(page).toHaveURL(/\/profile/);
+  await expect(page.locator("main").getByRole("button", { name: "Sign out" })).toBeVisible();
+  await page.getByRole("link", { name: "Open: Saved replies" }).click();
+  await expect(page).toHaveURL(/\/saved/);
+  await picture.click();
+  await page.locator("header").getByRole("button", { name: "Sign out" }).click();
+  await expect(picture).toHaveCount(0);
+});
