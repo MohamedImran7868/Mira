@@ -4,7 +4,7 @@
 
 The old site keeps working until step 4, and each step before that can be undone.
 
-1. **Add the tables.** Apply the three migrations that start with `20261229`. They add to what is there, so the old site doesn't notice. To undo them, run `supabase/rollback/revamp.sql`.
+1. **Add the tables.** Done on 29 December 2026. Apply the three migrations that start with `20261229`. They add to what is there, so the old site doesn't notice. To undo them, run `supabase/rollback/revamp.sql`.
 2. **Set the secrets** in Supabase, under Edge Functions, Secrets:
 
    | Name                                            | What it is                                                                           | Needed        |
@@ -18,7 +18,7 @@ The old site keeps working until step 4, and each step before that can be undone
 
    Then add the same `JOBS_SECRET` to the database vault as `jobs_secret`, and the address of the `jobs` function as `jobs_url`. Until then, reminders and clean-up don't run.
 
-3. **Deploy the functions** with `npx supabase functions deploy --project-ref <ref>`. Their names differ from the old ones, so both sets work side by side. In Supabase, under Authentication:
+3. **Deploy the functions.** Done on 29 December 2026. Each live function loads its code from this repository at one fixed commit, so a change needs a new deploy. To deploy, use `npx supabase functions deploy --project-ref <ref>`. Their names differ from the old ones, so both sets work side by side. In Supabase, under Authentication:
    - add the site's address and `/**` to the redirect addresses
    - copy the two emails from `supabase/emails`
    - set email links to stop working after 3,000 seconds
@@ -37,6 +37,8 @@ Every admin then connects a code app at their next sign-in. Super admins should 
 2. Try it on the preview site that Vercel links to.
 3. If it has a new migration, apply it before merging. Write migrations so that the site of today keeps working with them.
 4. Deploy the functions that changed, then merge.
+
+`npx supabase db push` doesn't know that the live project already has the first migration. Before its first use, run `npx supabase migration repair --status applied 20250401000000`.
 
 If something breaks, choose the last good version in Vercel under Deployments and press Promote.
 
