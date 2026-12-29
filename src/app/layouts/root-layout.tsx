@@ -43,10 +43,6 @@ export const RootLayout = () => {
       <SignUpDialog />
       <Toaster />
       <FestiveEffects />
-      <div className={styles.orbs} aria-hidden="true">
-        <i className={styles.sun} />
-        <i className={styles.moon} />
-      </div>
       <ScrollRestoration />
     </>
   );

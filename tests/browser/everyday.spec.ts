@@ -111,3 +111,19 @@ test("the button says it is working while someone signs in, and then the site op
   await expect(page.getByText("Opening Mira")).toBeVisible();
   await expect(page).toHaveURL(/\/today/);
 });
+
+test("a page shows one sun or one moon, and only where one belongs", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
+  const lights = page.locator("[class*=_sun_]:visible, [class*=_moon_]:visible");
+  const isTurning = page.locator("html[data-turning]");
+  await page.goto("/login");
+  await expect(lights).toHaveCount(1);
+  await page.getByRole("button", { name: "Switch to night" }).click();
+  await expect(isTurning).toHaveCount(1);
+  await expect(isTurning).toHaveCount(0);
+  await expect(lights).toHaveCount(1);
+  await page.goto("/support");
+  await page.getByRole("button", { name: "Switch to day" }).click();
+  await expect(isTurning).toHaveCount(1);
+  await expect(lights).toHaveCount(0);
+});

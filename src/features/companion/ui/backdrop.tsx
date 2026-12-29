@@ -3,7 +3,6 @@ import styles from "./backdrop.module.css";
 
 const CLOUDS = [
   { left: 30, top: 24, width: 150, seconds: 58 },
-  { left: 43, top: 11, width: 84, seconds: 74 },
   { left: 71, top: 7, width: 190, seconds: 66 },
   { left: 90, top: 30, width: 120, seconds: 80 },
   { left: 7, top: 38, width: 74, seconds: 62 },
@@ -41,7 +40,10 @@ const Tree = () => (
 /** The sky and the hills behind a sign-in page, from edge to edge. Clouds by day, stars and fireflies by night. */
 export const Backdrop = () => (
   <div className={styles.backdrop} aria-hidden="true">
-    <i className={styles.light} />
+    <div className={styles.light}>
+      <i className={styles.sun} />
+      <i className={styles.moon} />
+    </div>
     <div className={styles.day}>
       {CLOUDS.map(({ left, top, width, seconds }) => (
         <svg

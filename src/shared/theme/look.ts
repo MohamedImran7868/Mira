@@ -28,7 +28,7 @@ const put = (next: Theme): void => {
 let origin: { x: number; y: number } | null = null;
 addEventListener("pointerdown", ({ clientX, clientY }) => (origin = { x: clientX, y: clientY }), { passive: true });
 
-/** Night spreads out slowly from where the person tapped, while the sun sets and the moon rises. */
+/** Night spreads out slowly from where the person tapped. Pages with a sun of their own let it set meanwhile. */
 const turnSlowly = (next: Theme): void => {
   const { x, y } = origin ?? { x: innerWidth / 2, y: 0 };
   root.style.setProperty("--turn-x", `${x}px`);

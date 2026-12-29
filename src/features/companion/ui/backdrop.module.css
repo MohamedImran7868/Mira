@@ -8,16 +8,53 @@
   animation: appear 0.6s backwards;
 }
 
+/* The page has one sun or one moon. When the look changes, the one that is there sinks and the other takes its place.
+   The box is larger than they are, because the browser only draws what is inside it while the page turns. */
 .light {
   position: absolute;
-  top: 13%;
-  left: 45%;
+  top: calc(13% - 100px);
+  left: calc(45% - 124px);
+  width: 340px;
+  height: 540px;
+  pointer-events: none;
+}
+
+.light i {
+  position: absolute;
+  top: 100px;
+  left: 124px;
   width: 92px;
   height: 92px;
   border-radius: 50%;
+}
+
+.sun {
   background: var(--orb-sun);
   box-shadow: 0 0 90px 34px var(--orb-sun-glow);
-  opacity: 0.9;
+}
+
+.moon {
+  background: var(--orb-moon);
+  filter: drop-shadow(0 0 26px var(--orb-moon-glow));
+}
+
+:global([data-theme="light"]:not([data-turning])) .moon,
+:global([data-theme="dark"]:not([data-turning])) .sun {
+  display: none;
+}
+
+:global([data-turning]) .light {
+  view-transition-name: orbs;
+}
+
+:global([data-turning="dark"]) .sun,
+:global([data-turning="light"]) .moon {
+  animation: light-sinks 0.8s cubic-bezier(0.5, 0, 0.8, 0.6) both;
+}
+
+:global([data-turning="dark"]) .moon,
+:global([data-turning="light"]) .sun {
+  animation: light-rises 0.88s 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
 .night {
@@ -30,12 +67,6 @@
 
 :global([data-theme="dark"]) .night {
   display: block;
-}
-
-:global([data-theme="dark"]) .light {
-  background: var(--orb-moon);
-  box-shadow: none;
-  filter: drop-shadow(0 0 26px var(--orb-moon-glow));
 }
 
 .cloud {
@@ -83,6 +114,28 @@
   animation: glow 8s ease-in-out infinite;
 }
 
+@keyframes light-sinks {
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-34px, 250px);
+  }
+}
+
+@keyframes light-rises {
+  0% {
+    opacity: 0;
+    transform: translate(34px, 250px);
+  }
+
+  55% {
+    opacity: 1;
+  }
+}
+
 @keyframes drift {
   from {
     transform: translateX(-34px);
@@ -111,6 +164,12 @@
   }
 }
 
+@media (width <= 1100px) {
+  .light i {
+    scale: 0.7;
+  }
+}
+
 @media (width <= 820px) {
   .backdrop {
     position: relative;
@@ -124,15 +183,13 @@
     height: 150px;
   }
 
+  /* There is no clear piece of sky left for it. */
   .light {
-    top: 162px;
-    right: auto;
-    left: 50%;
-    scale: 0.4;
+    display: none;
   }
 
   .tree,
-  .cloud:nth-child(-n + 2) {
+  .cloud:first-child {
     display: none;
   }
 }
