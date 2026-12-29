@@ -1,4 +1,5 @@
-import { NavLink } from "react-router";
+import { useEffect, useRef } from "react";
+import { NavLink, useLocation } from "react-router";
 import { askToSignUp } from "@/features/ask-to-sign-up";
 import { usePerson } from "@/shared/auth";
 import { PATHS } from "@/shared/config";
@@ -10,9 +11,24 @@ import { placesFor, useNavigationTexts } from "./navigation";
 export const Menu = ({ isBottom }: { isBottom?: boolean }) => {
   const t = useNavigationTexts();
   const { me, state } = usePerson();
+  const { pathname } = useLocation();
+  const menu = useRef<HTMLElement>(null);
+  const isReady = me !== null || state === "guest";
+  // On a narrow screen the menu slides sideways. The page someone is on should never be out of sight.
+  useEffect(() => {
+    const bar = menu.current;
+    const here = bar?.querySelector<HTMLElement>("[aria-current]");
+    if (!bar || !here) return;
+    // Also after zooming or turning the phone.
+    const watch = new ResizeObserver(() => {
+      bar.scrollLeft = here.offsetLeft - bar.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2;
+    });
+    watch.observe(bar);
+    return () => watch.disconnect();
+  }, [pathname, isReady]);
   if (state === "checking" || state === "failed") return <nav className={styles.menu} />;
   return (
-    <nav className={cn(isBottom ? styles.tabs : styles.menu)} aria-label={t("main")}>
+    <nav ref={menu} className={cn(isBottom ? styles.tabs : styles.menu)} aria-label={t("main")}>
       {placesFor(me).map(({ key, path, asks }) =>
         asks ? (
           <button key={key} type="button" onClick={() => askToSignUp(asks)}>

@@ -43,6 +43,8 @@ export const useTalk = ({ extras, onChat, onDone }: Options) => {
           }
           if (event.type === "done") {
             lastTry.current = null;
+            // Together with onDone, or the reply shows twice until the connection closes.
+            setNow(null);
             onDone({ ...event, message, reply });
           }
         });

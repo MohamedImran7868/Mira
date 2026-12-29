@@ -128,7 +128,7 @@
 .covers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(12px, 1.6vw, 20px);
   margin-bottom: 16px;
 }
 
@@ -175,6 +175,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
   margin: auto 0 16px;
   font-size: var(--size-2xl);
   font-variant-numeric: tabular-nums;

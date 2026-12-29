@@ -1,4 +1,6 @@
+/* A short chat sits just above the box, so a tall window has no gap between the two. */
 .messages {
+  margin-top: auto;
   display: flex;
   flex-direction: column;
   gap: 14px;

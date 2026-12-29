@@ -192,3 +192,29 @@
     font-size: var(--size-sm);
   }
 }
+
+/* A phone held sideways, or a page zoomed in a lot. The menu moves up under the logo and scrolls away with the page. */
+@media (width <= 820px) and (height <= 480px) {
+  .header {
+    flex-wrap: wrap;
+    padding-block: 8px 4px;
+  }
+
+  .header .brand {
+    margin-right: auto;
+  }
+
+  nav.menu {
+    flex: 1 0 100%;
+    order: 1;
+    overflow-x: auto;
+  }
+
+  .menu > * {
+    display: block;
+  }
+
+  .tabs {
+    display: none;
+  }
+}

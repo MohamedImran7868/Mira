@@ -15,6 +15,7 @@ Working example of every rule: https://claude.ai/artifact/PMYoUcEijNCQLM2eyHxMjX
 - Use sliding switches, plus and minus buttons, and tappable choices before typing.
 - A save bar appears only when something has changed.
 - Use the width on a computer. On a phone, everything becomes one column with a menu at the bottom.
+- Every page must work from 50% to 400% browser zoom. In a window with little height, the menu moves up under the logo and Pip leaves the chat, so the words keep their room.
 
 ## Look
 

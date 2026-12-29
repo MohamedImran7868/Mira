@@ -193,3 +193,9 @@ mark {
 ::view-transition-old(orbs) {
   display: none;
 }
+
+@media (width <= 820px) and (height <= 480px) {
+  :root {
+    --header-height: 112px;
+  }
+}

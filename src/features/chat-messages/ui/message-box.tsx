@@ -47,7 +47,7 @@ export const MessageBox = ({ value, onChange, onSend, isBusy, failure, help, onT
 
   return (
     <div className={styles.place}>
-      {onTop}
+      <div className={styles.top}>{onTop}</div>
       {failure && (
         <div className={styles.failure}>
           <Failure error={failure} />

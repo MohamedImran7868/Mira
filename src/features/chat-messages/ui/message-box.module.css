@@ -2,7 +2,6 @@
   position: sticky;
   bottom: 14px;
   z-index: 4;
-  margin-top: auto;
   padding-top: 14px;
 }
 
@@ -43,5 +42,17 @@
 @media (width <= 820px) {
   .place {
     bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Little height, so the words come before Pip. */
+@media (height <= 520px) {
+  .place {
+    bottom: 8px;
+    padding-top: 0;
+  }
+
+  .top {
+    display: none;
   }
 }
