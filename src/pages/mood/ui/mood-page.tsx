@@ -64,7 +64,9 @@ const StandsOut = ({ insight }: { insight: Insight }) => {
       </p>
       {!isLight && (
         <p>
-          <Link to={PATHS.support}>{t("support")}</Link>
+          <Link viewTransition to={PATHS.support}>
+            {t("support")}
+          </Link>
         </p>
       )}
     </>
@@ -123,7 +125,11 @@ export const MoodPage = () => {
         </Loaded>
       </div>
       <Text look="muted">
-        {t("private")} {t(guessMood ? "guesses" : "noGuesses")} <Link to={PATHS.profile}>{t("profile")}</Link>.
+        {t("private")} {t(guessMood ? "guesses" : "noGuesses")}{" "}
+        <Link viewTransition to={PATHS.profile}>
+          {t("profile")}
+        </Link>
+        .
       </Text>
     </Page>
   );

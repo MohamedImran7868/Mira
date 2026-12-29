@@ -86,15 +86,21 @@ export const LoginPage = () => {
             </Button>
           )}
           <Line isSpread>
-            <Button type="submit" disabled={form.isSending}>
+            <Button type="submit" isBusy={form.isSending}>
               {common("signIn")}
             </Button>
-            <Link to={PATHS.resetPassword}>{t("forgot")}</Link>
+            <Link viewTransition to={PATHS.resetPassword}>
+              {t("forgot")}
+            </Link>
           </Line>
           <Line>
             <Text as="span">{t("newHere")}</Text>
-            <Link to={PATHS.register}>{common("createAccount")}</Link>
-            <Link to={PATHS.guestChat}>{t("guest")}</Link>
+            <Link viewTransition to={PATHS.register}>
+              {common("createAccount")}
+            </Link>
+            <Link viewTransition to={PATHS.guestChat}>
+              {t("guest")}
+            </Link>
           </Line>
         </Fields>
       </form>

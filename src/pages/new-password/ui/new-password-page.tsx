@@ -5,7 +5,7 @@ import { callServer, useForm } from "@/shared/api";
 import { usePerson } from "@/shared/auth";
 import { PATHS } from "@/shared/config";
 import { defineTexts } from "@/shared/i18n";
-import { Button, ButtonLink, Failure, Fields, Loading, Text, TextField, toast } from "@/shared/ui";
+import { Button, ButtonLink, Failure, Fields, Opening, Text, TextField, toast } from "@/shared/ui";
 
 const useTexts = defineTexts("new-password", {
   en: {
@@ -50,7 +50,7 @@ export const NewPasswordPage = () => {
       await navigate(PATHS.today, { replace: true });
     },
   });
-  if (state === "checking") return <Loading />;
+  if (state === "checking") return <Opening />;
   const needsCode = me?.role === "admin" && me.code !== "done";
   return (
     <FormScene picture="letterbox" kind="newPassword" title={t("title")} text={t("text")}>
@@ -58,7 +58,7 @@ export const NewPasswordPage = () => {
         <Fields>
           <Text look="lead">{t(needsCode ? "code" : "expired")}</Text>
           <div>
-            <ButtonLink to={needsCode ? PATHS.adminAccount : PATHS.resetPassword}>
+            <ButtonLink viewTransition to={needsCode ? PATHS.adminAccount : PATHS.resetPassword}>
               {t(needsCode ? "toAccount" : "newLink")}
             </ButtonLink>
           </div>
@@ -77,7 +77,7 @@ export const NewPasswordPage = () => {
             />
             <Failure error={form.failure} />
             <div>
-              <Button type="submit" disabled={form.isSending}>
+              <Button type="submit" isBusy={form.isSending}>
                 {t("save")}
               </Button>
             </div>

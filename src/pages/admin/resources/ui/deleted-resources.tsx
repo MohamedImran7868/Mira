@@ -65,7 +65,7 @@ export const DeletedResources = () => {
                   <Button
                     variant="plain"
                     aria-label={t("backThis", { title })}
-                    disabled={restore.isPending}
+                    isBusy={restore.isPending && restore.variables.id === id}
                     onClick={() => restore.mutate({ id }, { onSuccess: () => toast(t("isBack", { title })) })}
                   >
                     {t("back")}

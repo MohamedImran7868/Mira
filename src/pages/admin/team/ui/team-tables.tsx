@@ -92,7 +92,7 @@ const Invitations = ({ invitations }: { invitations: Invitation[] }) => {
         <Button
           variant="plain"
           aria-label={t("newLinkFor", { email })}
-          disabled={renew.isPending}
+          isBusy={renew.isPending && renew.variables.id === id}
           onClick={() => renew.mutate({ id })}
         >
           {t("newLink")}
@@ -101,7 +101,7 @@ const Invitations = ({ invitations }: { invitations: Invitation[] }) => {
           <Button
             variant="plain"
             aria-label={t("cancelFor", { email })}
-            disabled={cancel.isPending}
+            isBusy={cancel.isPending && cancel.variables.id === id}
             onClick={() => cancel.mutate({ id })}
           >
             {t("cancel")}

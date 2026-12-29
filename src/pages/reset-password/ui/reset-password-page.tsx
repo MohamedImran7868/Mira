@@ -61,10 +61,12 @@ export const ResetPasswordPage = () => {
           <Failure error={form.failure} />
           <div role="status">{sentCount > 0 && <Text>{t("sent")}</Text>}</div>
           <Line isSpread>
-            <Button type="submit" disabled={form.isSending}>
+            <Button type="submit" isBusy={form.isSending}>
               {t(sentCount ? "again" : "send")}
             </Button>
-            <Link to={PATHS.login}>{t("back")}</Link>
+            <Link viewTransition to={PATHS.login}>
+              {t("back")}
+            </Link>
           </Line>
         </Fields>
       </form>

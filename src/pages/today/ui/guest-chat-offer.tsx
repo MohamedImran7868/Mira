@@ -28,7 +28,7 @@ export const GuestChatOffer = () => {
     <section className={styles.offer}>
       <b>{t("ask")}</b>
       <Line>
-        <Button onClick={() => bring.mutate({ lines })} disabled={bring.isPending}>
+        <Button onClick={() => bring.mutate({ lines })} isBusy={bring.isPending}>
           {t("bring")}
         </Button>
         <Button variant="plain" onClick={forgetGuestChat}>

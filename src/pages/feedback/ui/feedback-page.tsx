@@ -180,7 +180,7 @@ export const FeedbackPage = () => {
               </Chip>
             ))}
           </ChipGroup>
-          <Button type="submit" disabled={send.isPending}>
+          <Button type="submit" isBusy={send.isPending}>
             {common("send")}
           </Button>
         </Line>

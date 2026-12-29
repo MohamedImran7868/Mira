@@ -48,7 +48,7 @@ export const InviteDialog = ({ onClose }: { onClose: () => void }) => {
       title={t("title")}
       onClose={onClose}
       actions={
-        <Button type="submit" form="invite" disabled={form.isSending}>
+        <Button type="submit" form="invite" isBusy={form.isSending}>
           {t("send")}
         </Button>
       }

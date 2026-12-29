@@ -26,7 +26,12 @@ export const Menu = ({ isBottom }: { isBottom?: boolean }) => {
     watch.observe(bar);
     return () => watch.disconnect();
   }, [pathname, isReady]);
-  if (state === "checking" || state === "failed") return <nav className={styles.menu} />;
+  // An admin without a code can't open any of these yet.
+  const isLocked = me?.role === "admin" && me.code !== "done";
+  if (state === "checking" || state === "failed" || isLocked) {
+    // Keeps its room in the header, so nothing jumps once it is known who is here.
+    return isBottom ? null : <span className={styles.menu} />;
+  }
   return (
     <nav ref={menu} className={cn(isBottom ? styles.tabs : styles.menu)} aria-label={t("main")}>
       {placesFor(me).map(({ key, path, asks }) =>
@@ -35,7 +40,7 @@ export const Menu = ({ isBottom }: { isBottom?: boolean }) => {
             {t(key)}
           </button>
         ) : (
-          <NavLink key={key} to={path} end={path === PATHS.admin}>
+          <NavLink viewTransition key={key} to={path} end={path === PATHS.admin}>
             {t(key)}
           </NavLink>
         ),

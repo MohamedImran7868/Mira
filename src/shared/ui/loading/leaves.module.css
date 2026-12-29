@@ -1,0 +1,27 @@
+.leaves {
+  display: inline-flex;
+  gap: 0.55em;
+}
+
+.leaves i {
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 0 60%;
+  background: currentColor;
+  animation: breathe 1.5s ease-in-out infinite;
+}
+
+.leaves i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.leaves i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes breathe {
+  50% {
+    transform: translateY(-0.32em) rotate(18deg);
+    opacity: 0.45;
+  }
+}

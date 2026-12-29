@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { call, enterCode, newAdmin, newUser } from "../server/people";
+import { call, enterCode, newAdmin, newUser, PASSWORD } from "../server/people";
 import { expect, test } from "./mira";
 
 test("a resource an admin wrote can be read by everyone, in both languages", async ({ page }) => {
@@ -87,4 +87,27 @@ test("an address that doesn't exist, and old addresses, lead somewhere useful", 
   await expect(page.getByRole("heading", { name: "This page isn't here" })).toBeVisible();
   await page.goto("/view-resources");
   await expect(page).toHaveURL("/support");
+});
+
+test("the button says it is working while someone signs in, and then the site opens", async ({ page }) => {
+  const { email } = await newUser("Aina");
+  let letGo = () => {};
+  const held = new Promise<void>((resolve) => (letGo = resolve));
+  await page.route("**/functions/v1/account", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.route("**/functions/v1/me", async (route) => {
+    await page.waitForTimeout(1_000);
+    await route.continue();
+  });
+  await page.goto("/login");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  const button = page.getByRole("button", { name: "Sign in" });
+  await button.click();
+  await expect(button).toHaveAttribute("aria-busy", "true");
+  letGo();
+  await expect(page.getByText("Opening Mira")).toBeVisible();
+  await expect(page).toHaveURL(/\/today/);
 });

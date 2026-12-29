@@ -102,7 +102,7 @@ export const AdminDashboardPage = () => {
                 <Button variant="quiet" onClick={() => setIsDownloading(true)}>
                   {t("download")}
                 </Button>
-                <ButtonLink to={PATHS.adminTeam} state={{ invite: true }}>
+                <ButtonLink viewTransition to={PATHS.adminTeam} state={{ invite: true }}>
                   {t("invite")}
                 </ButtonLink>
               </>

@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 import { NotFoundPage, PageCrashed } from "@/pages/error";
 import { ENV, PATHS } from "@/shared/config";
-import { Loading } from "@/shared/ui";
+import { Opening } from "@/shared/ui";
 import { AdminLayout } from "../layouts/admin-layout";
 import { Header } from "../layouts/header";
 import { RootLayout } from "../layouts/root-layout";
@@ -10,12 +10,29 @@ import { type PageHandle, SiteLayout } from "../layouts/site-layout";
 import { ForAdmins, ForAdminsWith, ForAdminsWithoutCode, ForGuests, ForUsers } from "./access";
 
 /** Each page is its own download, so people only fetch what they open. */
+const downloads = new Map<string, () => Promise<unknown>>();
 const page = <Name extends string>(
   path: string,
   load: () => Promise<Record<Name, ComponentType>>,
   name: Name,
   handle?: PageHandle,
-): RouteObject => ({ path, handle, lazy: async () => ({ Component: (await load())[name] }) });
+): RouteObject => {
+  downloads.set(path, load);
+  return { path, handle, lazy: async () => ({ Component: (await load())[name] }) };
+};
+
+/** Fetches the pages of a menu once the browser has nothing better to do, so switching between them is instant. */
+const getReady = (paths: string[]) => () => {
+  const wait = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 1500));
+  wait(() =>
+    paths.forEach(
+      (path) =>
+        void downloads
+          .get(path)?.()
+          .catch(() => undefined),
+    ),
+  );
+};
 
 /** Addresses from before the redesign. People may have saved them. */
 const MOVED: Record<string, string> = {
@@ -82,15 +99,28 @@ const adminPages: RouteObject[] = [
   },
 ];
 
+const readyForGuests = getReady([PATHS.login, PATHS.register, PATHS.guestChat, PATHS.support, PATHS.about]);
+const readyForUsers = getReady([PATHS.today, `${PATHS.chats}/:chatId?`, PATHS.journal, PATHS.mood, PATHS.support]);
+const readyForAdmins = getReady([
+  PATHS.admin,
+  PATHS.adminUsers,
+  PATHS.adminFeedback,
+  PATHS.adminResources,
+  PATHS.adminHealth,
+  PATHS.adminTeam,
+  PATHS.adminSecurity,
+  PATHS.adminSettings,
+]);
+
 export const router = createBrowserRouter(
   [
     {
       element: <RootLayout />,
       errorElement: <PageCrashed />,
-      hydrateFallbackElement: <Loading />,
+      hydrateFallbackElement: <Opening />,
       children: [
         {
-          element: <ForGuests />,
+          element: <ForGuests getReady={readyForGuests} />,
           children: [
             {
               path: PATHS.home,
@@ -108,8 +138,8 @@ export const router = createBrowserRouter(
               errorElement: <PageCrashed />,
               children: [
                 ...openPages,
-                { element: <ForGuests />, children: guestPages },
-                { element: <ForUsers />, children: userPages },
+                { element: <ForGuests getReady={readyForGuests} />, children: guestPages },
+                { element: <ForUsers getReady={readyForUsers} />, children: userPages },
                 {
                   element: <ForAdminsWithoutCode />,
                   children: [page(PATHS.adminCode, () => import("@/pages/admin/code"), "AdminCodePage")],
@@ -121,7 +151,7 @@ export const router = createBrowserRouter(
           ],
         },
         {
-          element: <ForAdmins />,
+          element: <ForAdmins getReady={readyForAdmins} />,
           children: [{ element: <AdminLayout />, children: [{ errorElement: <PageCrashed />, children: adminPages }] }],
         },
       ],

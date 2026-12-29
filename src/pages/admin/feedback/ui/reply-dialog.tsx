@@ -43,7 +43,7 @@ export const ReplyDialog = ({ entry, onClose }: { entry: FeedbackEntry; onClose:
       onClose={onClose}
       actions={
         !entry.reply && (
-          <Button type="submit" form="feedback-reply" disabled={form.isSending}>
+          <Button type="submit" form="feedback-reply" isBusy={form.isSending}>
             {common("send")}
           </Button>
         )

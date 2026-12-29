@@ -1,27 +1,30 @@
 /* Every colour, text size, corner and shadow in Mira. Pages use these names and never their own values. */
 :root {
   --font: Figtree, system-ui, sans-serif;
-  --size-xs: 14px;
-  --size-sm: 15px;
-  --size-base: 16px;
-  --size-md: 17px;
-  --size-lg: 20px;
-  --size-xl: 23px;
-  --size-2xl: 28px;
-  --size-3xl: 38px;
-  --size-4xl: 44px;
-  --size-5xl: 56px;
-  --size-title: clamp(34px, 5vw, 46px);
-  --size-scene: clamp(34px, 4.4vw, 60px);
-  --size-hero: clamp(44px, 6.4vw, 74px);
+
+  /* On a very large window, or one zoomed far out, words, buttons and pages grow with it. */
+  --grow: 1;
+  --size-xs: calc(14px * var(--grow));
+  --size-sm: calc(15px * var(--grow));
+  --size-base: calc(16px * var(--grow));
+  --size-md: calc(17px * var(--grow));
+  --size-lg: calc(20px * var(--grow));
+  --size-xl: calc(23px * var(--grow));
+  --size-2xl: calc(28px * var(--grow));
+  --size-3xl: calc(38px * var(--grow));
+  --size-4xl: calc(44px * var(--grow));
+  --size-5xl: calc(56px * var(--grow));
+  --size-title: clamp(34px, 5vw, calc(46px * var(--grow)));
+  --size-scene: clamp(34px, 4.4vw, calc(60px * var(--grow)));
+  --size-hero: clamp(44px, 6.4vw, calc(74px * var(--grow)));
   --radius-sm: 12px;
   --radius-md: 14px;
   --radius-lg: 24px;
   --radius-xl: 36px;
   --radius-round: 99px;
-  --header-height: 74px;
-  --gutter: clamp(16px, 5vw, 56px);
-  --page: 1180px;
+  --header-height: calc(74px * var(--grow));
+  --gutter: clamp(16px, 5vw, calc(56px * var(--grow)));
+  --page: calc(1180px * var(--grow));
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-bounce: cubic-bezier(0.3, 1.4, 0.6, 1);
   --shadow-soft: 0 10px 24px #0b203a26;
@@ -202,6 +205,24 @@
   --chart-user: #5f97f5;
   --chart-guest: #d18a2a;
   --chart-off: #323b70;
+}
+
+@media (width >= 2000px) and (height >= 960px) {
+  :root {
+    --grow: 1.2;
+  }
+}
+
+@media (width >= 2500px) and (height >= 1200px) {
+  :root {
+    --grow: 1.45;
+  }
+}
+
+@media (width >= 3400px) and (height >= 1600px) {
+  :root {
+    --grow: 1.9;
+  }
 }
 
 /* The admin console: pale by day, glowing by night. */

@@ -33,7 +33,7 @@ const ChangePassword = ({ onClose }: { onClose: () => void }) => {
       title={t("title")}
       onClose={onClose}
       actions={
-        <Button type="submit" form="change-password" disabled={form.isSending}>
+        <Button type="submit" form="change-password" isBusy={form.isSending}>
           {common("save")}
         </Button>
       }

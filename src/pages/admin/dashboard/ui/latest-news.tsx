@@ -49,7 +49,7 @@ export const LatestNews = ({ numbers }: { numbers: DashboardNumbers }) => {
           <Section
             title={t("feedback")}
             actions={
-              <ButtonLink variant="plain" to={PATHS.adminFeedback}>
+              <ButtonLink viewTransition variant="plain" to={PATHS.adminFeedback}>
                 {t("all")}
               </ButtonLink>
             }

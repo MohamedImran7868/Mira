@@ -5,7 +5,7 @@
 .stars {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  max-width: 480px;
+  max-width: calc(480px * var(--grow));
 }
 
 .stars button {
@@ -43,7 +43,7 @@
 .answers {
   display: grid;
   gap: 22px;
-  max-width: 760px;
+  max-width: calc(760px * var(--grow));
   margin-top: 26px;
   padding: 22px 26px;
   border-radius: 26px;

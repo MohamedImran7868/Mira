@@ -19,7 +19,7 @@
 .words {
   position: relative;
   flex: 1;
-  max-width: 660px;
+  max-width: calc(660px * var(--grow));
   padding: clamp(16px, 4vw, 48px) clamp(20px, 6vw, 68px);
 }
 
@@ -29,7 +29,7 @@
 }
 
 .words p {
-  max-width: 440px;
+  max-width: calc(440px * var(--grow));
   margin: 18px 0 26px;
   font-size: var(--size-lg);
 }

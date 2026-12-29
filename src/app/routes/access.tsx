@@ -1,16 +1,16 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 import type { Area } from "@contract/api.ts";
 import { ConsentPage } from "@/pages/consent";
 import { NotFoundPage } from "@/pages/error";
 import { usePerson } from "@/shared/auth";
 import { PATHS } from "@/shared/config";
-import { Failure, Loading, Page } from "@/shared/ui";
+import { Failure, Opening, Page } from "@/shared/ui";
 
 /** Waits until it's known who is here, then hands over to `children`. */
 const Known = ({ children }: { children: (person: ReturnType<typeof usePerson>) => ReactNode }) => {
   const person = usePerson();
-  if (person.state === "checking") return <Loading />;
+  if (person.state === "checking") return <Opening />;
   if (person.state === "failed") {
     return (
       <Page width="narrow">
@@ -27,18 +27,24 @@ const ToSignIn = () => {
   return <Navigate to={PATHS.login} state={{ from: pathname }} replace />;
 };
 
-export const ForUsers = () => (
-  <Known>
-    {({ me }) => {
-      if (!me) return <ToSignIn />;
-      if (me.role === "admin") return <Navigate to={PATHS.admin} replace />;
-      return me.needsConsent ? <ConsentPage /> : <Outlet />;
-    }}
-  </Known>
-);
+type MenuProps = { /** Fetches the other pages of this menu ahead of time. */ getReady: () => void };
+
+export const ForUsers = ({ getReady }: MenuProps) => {
+  useEffect(getReady, [getReady]);
+  return (
+    <Known>
+      {({ me }) => {
+        if (!me) return <ToSignIn />;
+        if (me.role === "admin") return <Navigate to={PATHS.admin} replace />;
+        return me.needsConsent ? <ConsentPage /> : <Outlet />;
+      }}
+    </Known>
+  );
+};
 
 /** Signed-in people skip the sign-in pages, and go where they were heading. */
-export const ForGuests = () => {
+export const ForGuests = ({ getReady }: MenuProps) => {
+  useEffect(getReady, [getReady]);
   const from = (useLocation().state as { from?: string } | null)?.from;
   return (
     <Known>
@@ -63,15 +69,18 @@ export const ForAdminsWithoutCode = () => (
   </Known>
 );
 
-export const ForAdmins = () => (
-  <Known>
-    {({ me }) => {
-      if (!me) return <ToSignIn />;
-      if (me.role !== "admin") return <Navigate to={PATHS.today} replace />;
-      return me.code === "done" ? <Outlet /> : <Navigate to={PATHS.adminCode} replace />;
-    }}
-  </Known>
-);
+export const ForAdmins = ({ getReady }: MenuProps) => {
+  useEffect(getReady, [getReady]);
+  return (
+    <Known>
+      {({ me }) => {
+        if (!me) return <ToSignIn />;
+        if (me.role !== "admin") return <Navigate to={PATHS.today} replace />;
+        return me.code === "done" ? <Outlet /> : <Navigate to={PATHS.adminCode} replace />;
+      }}
+    </Known>
+  );
+};
 
 /** The server checks this again on every call. This only keeps the page from opening empty. */
 export const ForAdminsWith = ({ area }: { area: Area | "super" }) => {

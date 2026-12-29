@@ -135,7 +135,9 @@ export const GuestTalk = () => {
       <div className={styles.below}>
         {showsLeft && <Text as="span">{t("left", { count: left })}</Text>}
         {(showsLeft || isOut) && !hadCrisis ? (
-          <Link to={PATHS.register}>{common("createAccount")}</Link>
+          <Link viewTransition to={PATHS.register}>
+            {common("createAccount")}
+          </Link>
         ) : (
           <Text look="small">{t("robot")}</Text>
         )}

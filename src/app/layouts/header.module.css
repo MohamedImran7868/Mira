@@ -52,6 +52,13 @@
   background: var(--selected);
   color: var(--on-selected);
   font-weight: 700;
+  view-transition-name: here;
+}
+
+/* Night falls over the whole page at once, the menu too. */
+:global([data-turning]) .menu a[aria-current],
+:global([data-turning]) .tabs a[aria-current] {
+  view-transition-name: none;
 }
 
 .wide,
@@ -155,6 +162,13 @@
 
   .admin .menu {
     overflow-x: auto;
+  }
+}
+
+/* The footer has this one too. */
+@media (width <= 940px) {
+  .wide {
+    display: none;
   }
 }
 

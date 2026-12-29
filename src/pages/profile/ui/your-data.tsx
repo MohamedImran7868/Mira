@@ -88,7 +88,9 @@ export const YourData = () => {
         </Button>
       </PlainRow>
       <PlainRow title={t("legal")}>
-        <Link to={PATHS.legal}>{t("read")}</Link>
+        <Link viewTransition to={PATHS.legal}>
+          {t("read")}
+        </Link>
       </PlainRow>
       <PlainRow title={t("chats")}>
         <Button variant="danger" onClick={() => setAsking("chats")}>

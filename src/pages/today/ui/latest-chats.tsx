@@ -32,7 +32,7 @@ export const LatestChats = () => {
             <ul className={styles.chats}>
               {chats.slice(0, SHOWN).map((chat) => (
                 <li key={chat.id}>
-                  <Link to={chatPath(chat.id)}>
+                  <Link viewTransition to={chatPath(chat.id)}>
                     <span>{chat.name || t("dated", { day: formatDay(dayOf(chat.lastMessageAt), language) })}</span>
                     <span>{formatWhen(chat.lastMessageAt, language)}</span>
                   </Link>

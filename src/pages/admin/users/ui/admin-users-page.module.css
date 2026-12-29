@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(16, 1fr);
   gap: 7px;
-  max-width: 400px;
+  max-width: calc(400px * var(--grow));
 }
 
 .lights i {

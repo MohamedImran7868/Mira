@@ -146,6 +146,34 @@ mark {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* While Mira itself is still being fetched. */
+.splash {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.splash img {
+  width: 92px;
+  height: 92px;
+  margin-top: -62px;
+  animation: breath-in 2.8s 0.2s ease-in-out infinite;
+}
+
+@keyframes breath-in {
+  50% {
+    transform: scale(1.09);
+  }
+}
+
 /* Night spreads out from the button that was tapped. */
 @property --turned {
   syntax: "<length>";
@@ -157,13 +185,30 @@ mark {
   pointer-events: none;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
+/* Between pages: what stays the same stands still, the rest melts into the next page,
+   and the mark in the menu glides to its new place. */
+::view-transition-group(*) {
+  animation-duration: 0.36s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.3s;
+}
+
+::view-transition-old(here),
+::view-transition-new(here) {
+  height: 100%;
+}
+
+[data-turning]::view-transition-old(root),
+[data-turning]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-::view-transition-new(root) {
+[data-turning]::view-transition-new(root) {
   mask-image: radial-gradient(
     circle at var(--turn-x) var(--turn-y),
     #000 calc(var(--turned) - 420px),

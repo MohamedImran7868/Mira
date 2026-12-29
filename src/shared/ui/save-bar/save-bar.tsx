@@ -12,7 +12,7 @@ export const SaveBar = ({ isShown, isSaving, onUndo }: { isShown: boolean; isSav
       <Button variant="plain" onClick={onUndo}>
         {t("undo")}
       </Button>
-      <Button type="submit" disabled={isSaving}>
+      <Button type="submit" isBusy={isSaving}>
         {t("save")}
       </Button>
     </div>

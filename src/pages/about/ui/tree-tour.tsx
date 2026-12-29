@@ -185,7 +185,9 @@ export const TreeTour = () => {
         <Line>
           {stop === 4 ? (
             <>
-              <ButtonLink to={me ? PATHS.today : PATHS.guestChat}>{t(me ? "toToday" : "start")}</ButtonLink>
+              <ButtonLink viewTransition to={me ? PATHS.today : PATHS.guestChat}>
+                {t(me ? "toToday" : "start")}
+              </ButtonLink>
               <Button variant="plain" onClick={goOn}>
                 {t("startAgain")}
               </Button>

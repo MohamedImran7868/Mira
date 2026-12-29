@@ -7,7 +7,8 @@ import styles from "./field.module.css";
 type FrameProps = { label: ReactNode; hint?: ReactNode; error?: ErrorCode };
 type BoxProps = { id: string; className: string; "aria-describedby"?: string; "aria-invalid"?: true };
 
-const Frame = ({ label, hint, error, box }: FrameProps & { box: (props: BoxProps) => ReactNode }) => {
+/** A name, a box and what is wrong with it. For boxes that aren't an ordinary input. */
+export const FieldFrame = ({ label, hint, error, box }: FrameProps & { box: (props: BoxProps) => ReactNode }) => {
   const id = useId();
   const errorText = useErrorText();
   const about = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
@@ -28,7 +29,7 @@ const Frame = ({ label, hint, error, box }: FrameProps & { box: (props: BoxProps
 };
 
 export const TextField = ({ label, hint, error, className, ...rest }: FrameProps & ComponentProps<"input">) => (
-  <Frame
+  <FieldFrame
     label={label}
     hint={hint}
     error={error}
@@ -37,7 +38,7 @@ export const TextField = ({ label, hint, error, className, ...rest }: FrameProps
 );
 
 export const TextArea = ({ label, hint, error, className, ...rest }: FrameProps & ComponentProps<"textarea">) => (
-  <Frame
+  <FieldFrame
     label={label}
     hint={hint}
     error={error}
@@ -68,7 +69,7 @@ export const Select = <T extends string>({ options, onChoose, className, ...rest
 );
 
 export const SelectField = <T extends string>({ label, hint, error, ...rest }: FrameProps & SelectProps<T>) => (
-  <Frame label={label} hint={hint} error={error} box={(box) => <Select {...rest} {...box} />} />
+  <FieldFrame label={label} hint={hint} error={error} box={(box) => <Select {...rest} {...box} />} />
 );
 
 export const Checkbox = ({

@@ -23,8 +23,10 @@ export const GuestsPaused = () => {
       <Title>{t("title")}</Title>
       <Text look="lead">{t("text")}</Text>
       <Line>
-        <ButtonLink to={PATHS.register}>{common("createAccount")}</ButtonLink>
-        <ButtonLink to={PATHS.support} variant="quiet">
+        <ButtonLink viewTransition to={PATHS.register}>
+          {common("createAccount")}
+        </ButtonLink>
+        <ButtonLink viewTransition to={PATHS.support} variant="quiet">
           {t("support")}
         </ButtonLink>
       </Line>

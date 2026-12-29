@@ -79,7 +79,7 @@ const JoinForm = ({ token, invitedBy }: { token: string; invitedBy: string }) =>
           <Text look="muted">{t("next")}</Text>
           <Failure error={form.failure} />
           <div>
-            <Button type="submit" disabled={form.isSending}>
+            <Button type="submit" isBusy={form.isSending}>
               {t("create")}
             </Button>
           </div>

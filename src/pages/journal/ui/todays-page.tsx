@@ -101,7 +101,7 @@ export const TodaysPage = () => {
       <Failure error={save.error} />
       <div className={styles.finish}>
         <MoodPicker label={t("felt")} value={mood} onPick={(next) => setMood(next === mood ? null : next)} />
-        <Button type="submit" disabled={save.isPending}>
+        <Button type="submit" isBusy={save.isPending}>
           {t("keep")}
         </Button>
       </div>

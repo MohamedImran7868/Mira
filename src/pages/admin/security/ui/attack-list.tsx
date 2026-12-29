@@ -95,7 +95,7 @@ export const AttackList = () => {
       <Button
         variant="plain"
         aria-label={t("unblockThis", { address })}
-        disabled={unblock.isPending}
+        isBusy={unblock.isPending && unblock.variables.address === address}
         onClick={() => unblock.mutate({ address })}
       >
         {t("unblock")}

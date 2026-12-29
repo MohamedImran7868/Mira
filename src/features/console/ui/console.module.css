@@ -71,7 +71,7 @@
 .chart svg {
   display: block;
   width: 100%;
-  max-width: 430px;
+  max-width: calc(430px * var(--grow));
   margin: 0 auto;
   overflow: visible;
 }

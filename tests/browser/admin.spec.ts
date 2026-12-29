@@ -16,11 +16,26 @@ test("an admin signs in, connects a phone, and can't skip it", async ({ page }) 
 
   const secret = (await page.locator("code").textContent()) ?? "";
   await page.getByLabel("Code", { exact: true }).fill(phoneCode(secret));
-  await page.getByRole("button", { name: "Turn on" }).click();
   await expect(page.getByRole("heading", { name: "Keep these backup codes" })).toBeVisible();
   await page.getByRole("button", { name: "I've kept them" }).click();
   await expect(page).toHaveURL("/admin");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("a wrong code is cleared so the next one can be typed right away", async ({ page }) => {
+  const admin = await newAdmin();
+  await enterCode(admin);
+  await page.goto("/login");
+  await page.getByLabel("Email").fill(admin.email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  const code = page.getByLabel("Code", { exact: true });
+  await expect(code).toBeFocused();
+  await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
+  await code.pressSequentially("000000");
+  await expect(page.getByText("That code didn't work.")).toBeVisible();
+  await expect(code).toHaveValue("");
+  await expect(code).toBeFocused();
 });
 
 test("the dashboard never shows endless growth", async ({ page, openAs }) => {
@@ -122,7 +137,6 @@ test("an invited admin joins with the link and only opens what they were given",
   await join.getByRole("button", { name: "Create my admin account" }).click();
   const secret = (await join.locator("code").textContent()) ?? "";
   await join.getByLabel("Code", { exact: true }).fill(phoneCode(secret));
-  await join.getByRole("button", { name: "Turn on" }).click();
   await join.getByRole("button", { name: "I've kept them" }).click();
   await expect(join.getByRole("navigation", { name: "Main" }).first()).toContainText("Resources");
   await expect(join.getByRole("navigation", { name: "Main" }).first()).not.toContainText("Security");

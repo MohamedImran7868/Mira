@@ -19,6 +19,11 @@
   </head>
   <body>
     <noscript>
+      <style>
+        .splash {
+          display: none;
+        }
+      </style>
       <h1>Mira</h1>
       <p>
         Mira needs JavaScript. If you need help now, call 999, Befrienders KL (03-7627 2929) or Talian Kasih (15999).
@@ -28,7 +33,9 @@
         Talian Kasih (15999).
       </p>
     </noscript>
-    <div id="root"></div>
+    <div id="root">
+      <div class="splash"><img src="/logo.svg" alt="" /></div>
+    </div>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

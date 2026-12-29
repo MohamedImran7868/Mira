@@ -1,16 +1,20 @@
 import { type ComponentType, type ReactNode, type SyntheticEvent, useEffect, useRef, useState } from "react";
 import { cn } from "@/shared/lib";
-import { Hills, Title } from "@/shared/ui";
+import { Title } from "@/shared/ui";
 import { type Answer, type PipKind, usePipSays } from "../model/pip-says";
 import type { PipControls } from "../lib/pip";
+import { Backdrop } from "./backdrop";
 import styles from "./form-scene.module.css";
 import { Pip } from "./pip";
-import { Bench, Cottage, Letterbox, Sky, YoungTree } from "./scene-parts";
+import { Bench, Cottage, Letterbox, Phone, YoungTree } from "./scene-parts";
 
-const PICTURES = { cottage: Cottage, tree: YoungTree, letterbox: Letterbox, bench: Bench } satisfies Record<
-  string,
-  ComponentType
->;
+const PICTURES = {
+  cottage: Cottage,
+  tree: YoungTree,
+  letterbox: Letterbox,
+  bench: Bench,
+  phone: Phone,
+} satisfies Record<string, ComponentType<{ typed: number }>>;
 
 type Props = {
   picture: keyof typeof PICTURES;
@@ -29,10 +33,11 @@ const isBox = (target: EventTarget): target is HTMLInputElement =>
   target instanceof HTMLInputElement && target.matches(BOXES);
 const allBoxes = (form: Element) => [...form.querySelectorAll<HTMLInputElement>(BOXES)];
 
-/** The picture beside a sign-in form. It answers what the person types, together with Pip. */
+/** The picture and the hills around a sign-in form. It answers what the person types, together with Pip. */
 export const FormScene = ({ picture, kind, title, text, sentCount = 0, children }: Props) => {
   const pip = useRef<PipControls>(null);
   const [answered, setAnswered] = useState(0);
+  const [typed, setTyped] = useState(0);
   const says = usePipSays(kind);
   const Picture = PICTURES[picture];
 
@@ -42,6 +47,8 @@ export const FormScene = ({ picture, kind, title, text, sentCount = 0, children 
     const isGood = (box: HTMLInputElement) =>
       Boolean(box.value.trim()) && box.checkValidity() && !(box.minLength > 0 && box.value.length < box.minLength);
     setAnswered(boxes.filter(isGood).length);
+    // The length of a password stays between the person and their keyboard.
+    if (kind === "code") setTyped(event.target.value.length);
     const isPassword = event.target.type === "password";
     pip.current?.hide(isPassword && when !== "left");
     const line = says({
@@ -66,10 +73,9 @@ export const FormScene = ({ picture, kind, title, text, sentCount = 0, children 
   }, [sentCount]); // eslint-disable-line react-hooks/exhaustive-deps -- only when it is sent, not when the words change
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-hills>
+      <Backdrop />
       <div className={cn(styles.side, styles[picture])} data-answered={Math.min(answered, 3)}>
-        <Hills />
-        <Sky />
         <svg
           key={sentCount}
           className={cn(styles.picture, sentCount > 0 && styles.sent)}
@@ -77,7 +83,7 @@ export const FormScene = ({ picture, kind, title, text, sentCount = 0, children 
           preserveAspectRatio="xMaxYMax meet"
           aria-hidden="true"
         >
-          <Picture />
+          <Picture typed={typed} />
         </svg>
         <div className={styles.words}>
           <Title>{title}</Title>

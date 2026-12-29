@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { Outlet, ScrollRestoration } from "react-router";
+import { Outlet, ScrollRestoration, useNavigation } from "react-router";
 import { SignUpDialog } from "@/features/ask-to-sign-up";
 import { HelpDialog } from "@/features/get-help";
 import { useSiteState } from "@/shared/api";
 import { useSession } from "@/shared/auth";
 import { useLanguage } from "@/shared/i18n";
-import { Loading, Toaster } from "@/shared/ui";
+import { Opening, PageOnItsWay, Toaster } from "@/shared/ui";
 import { FestiveEffects } from "../festive/festive-effects";
 import styles from "./root-layout.module.css";
 import { useNavigationTexts } from "./navigation";
@@ -27,6 +27,7 @@ const Notice = () => {
 export const RootLayout = () => {
   const session = useSession();
   const t = useNavigationTexts();
+  const isMoving = useNavigation().state !== "idle";
   useEffect(() => {
     document.getElementById("root")?.setAttribute("data-ready", "");
   }, []);
@@ -35,8 +36,9 @@ export const RootLayout = () => {
       <a href="#page" className={styles.skip}>
         {t("skip")}
       </a>
+      {isMoving && <PageOnItsWay />}
       <Notice />
-      {session.state === "checking" ? <Loading /> : <Outlet />}
+      {session.state === "checking" ? <Opening /> : <Outlet />}
       <HelpDialog />
       <SignUpDialog />
       <Toaster />

@@ -3,8 +3,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 0 22px;
+  min-height: calc(48px * var(--grow));
+  padding: 0 calc(22px * var(--grow));
   border: 1.5px solid transparent;
   border-radius: var(--radius-md);
   font-size: var(--size-base);
@@ -36,7 +36,7 @@
 .danger {
   background: none;
   color: inherit;
-  min-height: 44px;
+  min-height: calc(44px * var(--grow));
   padding: 0 4px;
 }
 
@@ -52,4 +52,27 @@
 
 .wide {
   width: 100%;
+}
+
+.busy {
+  position: relative;
+}
+
+.busy:disabled {
+  opacity: 1;
+}
+
+.name {
+  display: inherit;
+  align-items: inherit;
+  gap: inherit;
+  opacity: 0;
+}
+
+.leaves {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: appear 0.25s backwards;
 }

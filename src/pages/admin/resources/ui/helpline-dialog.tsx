@@ -77,7 +77,7 @@ export const HelplineDialog = ({ helpline, onClose }: { helpline?: CheckedHelpli
       title={helpline ? t("edit", { name: helpline.name }) : t("add")}
       onClose={onClose}
       actions={
-        <Button type="submit" form="helpline" disabled={form.isSending}>
+        <Button type="submit" form="helpline" isBusy={form.isSending}>
           {common("save")}
         </Button>
       }

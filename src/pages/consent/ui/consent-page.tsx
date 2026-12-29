@@ -40,7 +40,7 @@ export const ConsentPage = () => {
           <ConsentFields errors={form.errors} asksAboutMoods />
           <Failure error={form.failure} />
           <Line>
-            <Button type="submit" disabled={form.isSending}>
+            <Button type="submit" isBusy={form.isSending}>
               {t("agree")}
             </Button>
             <Button variant="plain" onClick={() => void signOut()}>

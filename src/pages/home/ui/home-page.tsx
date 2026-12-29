@@ -87,14 +87,21 @@ export const HomePage = ({ header }: { header: ReactNode }) => {
         <Title tab={t("tab")}>{t("title")}</Title>
         <p>{t("text")}</p>
         <div className={styles.start}>
-          <ButtonLink to={PATHS.guestChat}>{t("start")}</ButtonLink>
-          <Link to={PATHS.register}>{common("createAccount")}</Link>
+          <ButtonLink viewTransition to={PATHS.guestChat}>
+            {t("start")}
+          </ButtonLink>
+          <Link viewTransition to={PATHS.register}>
+            {common("createAccount")}
+          </Link>
         </div>
         <p className={styles.note}>{t("noAccount")}</p>
       </main>
       <footer className={styles.footer}>
         <span>
-          {t("emergency")} <Link to={PATHS.legal}>{t("legal")}</Link>
+          {t("emergency")}{" "}
+          <Link viewTransition to={PATHS.legal}>
+            {t("legal")}
+          </Link>
         </span>
         <div>
           <button

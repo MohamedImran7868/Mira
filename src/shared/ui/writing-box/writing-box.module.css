@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   gap: 8px;
-  max-width: 760px;
+  max-width: calc(760px * var(--grow));
   padding: 18px;
   border-radius: var(--radius-lg);
   background: var(--field);

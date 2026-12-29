@@ -1,51 +1,114 @@
+/* Three steps on one line, each with its number. */
 .steps {
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  padding: 3px 0 26px 50px;
+  counter-increment: step;
+}
+
+.steps > li:last-child {
+  padding-bottom: 0;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
-  gap: 12px;
-  padding-left: 22px;
-  list-style: decimal;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--selected);
+  color: var(--on-selected);
+  font-size: var(--size-md);
+  font-weight: 700;
+}
+
+.steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 42px auto 8px 16px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.steps h2 {
+  margin-bottom: 4px;
+  font-size: var(--size-lg);
+  line-height: 1.4;
 }
 
 .scan {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 18px;
+  gap: 16px 22px;
   margin-top: 10px;
 }
 
+/* The corners a camera shows around something it is about to scan. */
 .picture {
-  width: 176px;
-  height: 176px;
-  border-radius: var(--radius-sm);
+  flex: none;
+  width: calc(212px * var(--grow));
+  height: calc(212px * var(--grow));
+  border-radius: var(--radius-lg);
   background: var(--plain-bg);
+}
+
+.dots {
+  fill: var(--plain-text);
   shape-rendering: crispEdges;
 }
 
-.picture path {
-  fill: var(--plain-text);
+.corner {
+  fill: none;
+  stroke: var(--user);
+  stroke-width: 1.2;
+  stroke-linecap: round;
 }
 
-.scan code {
-  flex: 1 1 160px;
+.key {
+  flex: 1 1 170px;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.key code {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 2px 10px;
+  margin: 4px 0 8px;
   font-family: inherit;
-  letter-spacing: 0.06em;
-  overflow-wrap: anywhere;
-}
-
-.six {
-  max-width: 260px;
-  font-size: var(--size-2xl);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.42em;
+  font-size: var(--size-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
 .codes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 8px 18px;
-  padding: 16px 20px;
-  border-radius: var(--radius-md);
+  gap: 8px;
+}
+
+.codes li {
+  padding: 11px 14px;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-sm);
   background: var(--surface);
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-align: center;
+  animation: arrive 0.4s var(--ease-out) backwards;
+}
+
+.enter {
+  margin-top: 10px;
 }

@@ -43,7 +43,11 @@ export const ReportedReplies = () => {
                     </Text>
                   </Line>
                   <p>{body.replaceAll("**", "")}</p>
-                  <Button variant="plain" disabled={review.isPending} onClick={() => review.mutate({ id })}>
+                  <Button
+                    variant="plain"
+                    isBusy={review.isPending && review.variables.id === id}
+                    onClick={() => review.mutate({ id })}
+                  >
                     {t("reviewed")}
                   </Button>
                 </article>

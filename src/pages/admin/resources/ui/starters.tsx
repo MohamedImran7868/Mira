@@ -79,7 +79,7 @@ const AddStarter = () => {
         </FieldPair>
         <Failure error={form.failure} />
         <div>
-          <Button type="submit" disabled={form.isSending}>
+          <Button type="submit" isBusy={form.isSending}>
             {common("add")}
           </Button>
         </div>

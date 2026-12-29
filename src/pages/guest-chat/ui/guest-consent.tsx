@@ -41,7 +41,11 @@ export const GuestConsent = () => {
             <Button type="submit">{t("start")}</Button>
           </div>
           <Text>
-            {t("notReady")} <Link to={PATHS.support}>{t("support")}</Link> {t("open")}
+            {t("notReady")}{" "}
+            <Link viewTransition to={PATHS.support}>
+              {t("support")}
+            </Link>{" "}
+            {t("open")}
           </Text>
         </Fields>
       </form>

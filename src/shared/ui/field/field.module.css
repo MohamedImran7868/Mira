@@ -34,7 +34,7 @@
 
 .box {
   width: 100%;
-  min-height: 52px;
+  min-height: calc(52px * var(--grow));
   padding: 12px 15px;
   border: 1.5px solid color-mix(in sRGB, var(--text-muted) 70%, transparent);
   border-radius: var(--radius-md);
@@ -48,7 +48,7 @@
 }
 
 .select {
-  min-height: 46px;
+  min-height: calc(46px * var(--grow));
   padding-block: 8px;
 }
 

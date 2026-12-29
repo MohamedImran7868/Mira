@@ -59,7 +59,7 @@ const Help = () => {
       title={t("title")}
       onClose={closeHelp}
       actions={
-        <ButtonLink to={PATHS.support} variant="quiet" onClick={closeHelp}>
+        <ButtonLink viewTransition to={PATHS.support} variant="quiet" onClick={closeHelp}>
           {t("more")}
         </ButtonLink>
       }

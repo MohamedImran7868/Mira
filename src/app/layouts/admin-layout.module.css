@@ -5,7 +5,7 @@
 }
 
 .page {
-  --page: 1240px;
+  --page: calc(1240px * var(--grow));
 
   display: flex;
   flex: 1;

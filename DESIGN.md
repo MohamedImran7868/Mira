@@ -8,13 +8,15 @@ Working example of every rule: https://claude.ai/artifact/PMYoUcEijNCQLM2eyHxMjX
 
 - **No plain column forms.** Never stack bare labels and outlined boxes in one narrow column on an empty page.
   - Sign-in, sign-up and reset: a scene on one side, the form on the other.
-    The scene must tell what the page is for and answer the form: a cottage lights up and opens, a tree grows, a letter is sent. Never leave an empty backdrop. Consent boxes don't trigger anything, so nobody is nudged to agree.
+    The scene must tell what the page is for and answer the form: a cottage lights up and opens, a tree grows, a letter is sent. Never leave an empty backdrop: the sky and the hills go from edge to edge, and the form lies on a sheet over them. Consent boxes don't trigger anything, so nobody is nudged to agree.
   - Feedback and first messages: one writing box on the hills, with things to tap.
   - Profile and My account: a header with the person's picture, then grouped panels side by side.
   - Settings: groups with a title and one line of help, then rows with the control on the right.
 - Use sliding switches, plus and minus buttons, and tappable choices before typing.
 - A save bar appears only when something has changed.
 - Use the width on a computer. On a phone, everything becomes one column with a menu at the bottom.
+- On a very large window, or one zoomed far out, words, buttons and pages grow with `--grow` in `tokens.css`. Multiply a new width or height by it.
+- Codes from a phone get six places to type in, never one plain box.
 - Every page must work from 50% to 400% browser zoom. In a window with little height, the menu moves up under the logo and Pip leaves the chat, so the words keep their room.
 
 ## Look
@@ -26,6 +28,8 @@ Working example of every rule: https://claude.ai/artifact/PMYoUcEijNCQLM2eyHxMjX
 
 ## Motion
 
+- Going from page to page melts one into the next, and the mark in the menu glides along. Give every `Link` that opens a page `viewTransition`. Links between chats go without it.
+- Whatever takes time says so: `isBusy` on the button that was pressed, grey rows where a list will be (`Loaded`), and Mira's logo breathing while the whole page is on its way (`Opening`).
 - Nothing pops in. Things arrive, leave and change gradually.
 - Day and night change slowly on every page, admin included, while everything else keeps moving.
 - Pip takes things out, uses them and puts them away.

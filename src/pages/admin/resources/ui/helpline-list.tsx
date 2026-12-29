@@ -63,7 +63,7 @@ export const HelplineList = () => {
         <Button
           variant="plain"
           aria-label={t("markThis", { name: line.name })}
-          disabled={mark.isPending}
+          isBusy={mark.isPending && mark.variables.id === line.id}
           onClick={() => mark.mutate({ id: line.id }, { onSuccess: () => toast(t("marked", { name: line.name })) })}
         >
           {t("mark")}

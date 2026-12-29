@@ -60,10 +60,17 @@ export const DownloadDialog = ({ days, onClose }: { days: 7 | 30 | 90; onClose: 
       onClose={onClose}
       actions={
         <>
-          <Button disabled={sheet.isPending} onClick={() => sheet.mutate({ days, kind: "daily" })}>
+          <Button
+            isBusy={sheet.isPending && sheet.variables.kind === "daily"}
+            onClick={() => sheet.mutate({ days, kind: "daily" })}
+          >
             {t("daily")}
           </Button>
-          <Button variant="quiet" disabled={sheet.isPending} onClick={() => sheet.mutate({ days, kind: "feedback" })}>
+          <Button
+            variant="quiet"
+            isBusy={sheet.isPending && sheet.variables.kind === "feedback"}
+            onClick={() => sheet.mutate({ days, kind: "feedback" })}
+          >
             {t("feedback")}
           </Button>
         </>

@@ -15,7 +15,7 @@
   display: grid;
   justify-items: start;
   gap: 18px;
-  max-width: 640px;
+  max-width: calc(640px * var(--grow));
   margin: 0 auto;
   padding: 80px var(--gutter);
 }

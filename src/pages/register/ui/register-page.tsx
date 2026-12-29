@@ -77,7 +77,9 @@ export const RegisterPage = () => {
           <Text look="lead">{t("sentText", { email: sentTo })}</Text>
           <Text look="muted">{t("notThere")}</Text>
           <Line>
-            <ButtonLink to={PATHS.login}>{common("signIn")}</ButtonLink>
+            <ButtonLink viewTransition to={PATHS.login}>
+              {common("signIn")}
+            </ButtonLink>
           </Line>
         </Fields>
       </FormScene>
@@ -112,12 +114,14 @@ export const RegisterPage = () => {
           <RobotCheck key={form.attempts} />
           <Failure error={form.failure} />
           <Line isSpread>
-            <Button type="submit" disabled={form.isSending}>
+            <Button type="submit" isBusy={form.isSending}>
               {common("createAccount")}
             </Button>
             <Line>
               <Text as="span">{t("haveOne")}</Text>
-              <Link to={PATHS.login}>{common("signIn")}</Link>
+              <Link viewTransition to={PATHS.login}>
+                {common("signIn")}
+              </Link>
             </Line>
           </Line>
         </Fields>

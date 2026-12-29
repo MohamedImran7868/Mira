@@ -22,3 +22,8 @@
 .footer button {
   font-size: var(--size-sm);
 }
+
+/* On a page whose hills reach the bottom, the grey words would sink into the grass. */
+:global(#root:has([data-hills])) .footer {
+  color: var(--text);
+}

@@ -18,11 +18,11 @@
 }
 
 .narrow {
-  max-width: 620px;
+  max-width: calc(620px * var(--grow));
 }
 
 .medium {
-  max-width: 860px;
+  max-width: calc(860px * var(--grow));
 }
 
 .full {

@@ -54,11 +54,11 @@ export const PersonBand = ({ about }: { about: string }) => {
                 event.target.value = "";
               }}
             />
-            <Button variant="plain" disabled={isSaving} onClick={() => chooser.current?.click()}>
+            <Button variant="plain" isBusy={isSaving} onClick={() => chooser.current?.click()}>
               {t("change")}
             </Button>
             {picture && (
-              <Button variant="plain" disabled={remove.isPending} onClick={() => remove.mutate({})}>
+              <Button variant="plain" isBusy={remove.isPending} onClick={() => remove.mutate({})}>
                 {t("remove")}
               </Button>
             )}

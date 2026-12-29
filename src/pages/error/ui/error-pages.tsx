@@ -37,8 +37,10 @@ export const NotFoundPage = () => {
         <Title>{t("lost")}</Title>
         <Text look="lead">{t("lostWhy")}</Text>
         <Line>
-          <ButtonLink to={PATHS.home}>{t("home")}</ButtonLink>
-          <ButtonLink to={PATHS.support} variant="quiet">
+          <ButtonLink viewTransition to={PATHS.home}>
+            {t("home")}
+          </ButtonLink>
+          <ButtonLink viewTransition to={PATHS.support} variant="quiet">
             {t("support")}
           </ButtonLink>
         </Line>

@@ -1,5 +1,5 @@
 .lead {
-  max-width: 440px;
+  max-width: calc(440px * var(--grow));
   margin-top: 14px;
   font-size: var(--size-lg);
 }

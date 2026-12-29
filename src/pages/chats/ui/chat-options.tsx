@@ -45,7 +45,7 @@ const Rename = ({ chat, name, onClose }: { chat: Chat; name: string; onClose: ()
       title={t("renameTitle")}
       onClose={onClose}
       actions={
-        <Button type="submit" form="rename-chat" disabled={form.isSending}>
+        <Button type="submit" form="rename-chat" isBusy={form.isSending}>
           {common("save")}
         </Button>
       }

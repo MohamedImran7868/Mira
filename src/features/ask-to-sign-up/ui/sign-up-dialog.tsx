@@ -45,10 +45,10 @@ export const SignUpDialog = () => {
       closeLabel={t("notNow")}
       actions={
         <>
-          <ButtonLink to={PATHS.register} onClick={close}>
+          <ButtonLink viewTransition to={PATHS.register} onClick={close}>
             {common("createAccount")}
           </ButtonLink>
-          <ButtonLink to={PATHS.login} variant="quiet" onClick={close}>
+          <ButtonLink viewTransition to={PATHS.login} variant="quiet" onClick={close}>
             {common("signIn")}
           </ButtonLink>
         </>

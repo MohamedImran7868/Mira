@@ -110,7 +110,7 @@
 }
 
 .gauge {
-  max-width: 250px;
+  max-width: calc(250px * var(--grow));
 }
 
 .gauge path {

@@ -45,10 +45,10 @@ const EnterCode = ({ onDone }: { onDone: () => Promise<void> }) => {
     <form onSubmit={form.onSubmit} noValidate>
       <Fields>
         <Text look="lead">{t("how")}</Text>
-        <CodeField error={form.errors.code} />
+        <CodeField error={form.errors.code} isBusy={form.isSending} hasFocus />
         <Failure error={form.failure} />
         <div>
-          <Button type="submit" disabled={form.isSending}>
+          <Button type="submit" isBusy={form.isSending}>
             {t("goOn")}
           </Button>
         </div>
@@ -80,7 +80,7 @@ const EnterBackupCode = ({ onDone }: { onDone: () => Promise<void> }) => {
         />
         <Failure error={form.failure} />
         <div>
-          <Button type="submit" disabled={form.isSending}>
+          <Button type="submit" isBusy={form.isSending}>
             {t("goOn")}
           </Button>
         </div>
@@ -100,7 +100,7 @@ export const AdminCodePage = () => {
   const [isSettingUp] = useState(code === "set_up");
   const isSetUp = isSettingUp || code === "set_up";
   return (
-    <FormScene picture="cottage" kind="code" title={t(isSetUp ? "setUp" : "title")} text={t("text")}>
+    <FormScene picture="phone" kind="code" title={t(isSetUp ? "setUp" : "title")} text={t("text")}>
       {isSetUp ? (
         <PhoneSetup onDone={() => void refresh()} />
       ) : usesBackup ? (
@@ -108,7 +108,7 @@ export const AdminCodePage = () => {
       ) : (
         <EnterCode onDone={refresh} />
       )}
-      <Line>
+      <Line isSpread>
         {!isSetUp && (
           <Button variant="plain" onClick={() => setUsesBackup(!usesBackup)}>
             {t(usesBackup ? "useApp" : "useBackup")}

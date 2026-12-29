@@ -10,44 +10,6 @@ export const Flower = ({ x, isPink }: { x: number; isPink?: boolean }) => (
   </g>
 );
 
-const CLOUDS = [
-  { x: 340, y: 150, size: 1, seconds: 46 },
-  { x: 424, y: 204, size: 0.5, seconds: 60 },
-  { x: 262, y: 214, size: 0.42, seconds: 52 },
-];
-const STARS = [
-  [40, 170],
-  [110, 226],
-  [190, 186],
-  [262, 206],
-  [330, 150],
-  [392, 190],
-  [452, 132],
-  [470, 206],
-  [300, 172],
-  [78, 204],
-];
-
-export const Sky = () => (
-  <svg className={styles.sky} viewBox="0 0 500 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g className={styles.clouds}>
-      {CLOUDS.map(({ x, y, size, seconds }) => (
-        <g key={x} className={styles.cloud} style={{ animationDuration: `${seconds}s` }}>
-          <path
-            transform={`translate(${x} ${y}) scale(${size})`}
-            d="M14 34a13 13 0 0 1 1-26 19 19 0 0 1 35-3 15 15 0 0 1 24 12 9 9 0 0 1-2 17z"
-          />
-        </g>
-      ))}
-    </g>
-    <g className={styles.stars}>
-      {STARS.map(([x, y], index) => (
-        <circle key={index} cx={x} cy={y} r={1.4 + (index % 3) * 0.5} style={{ animationDelay: `${-index * 0.7}s` }} />
-      ))}
-    </g>
-  </svg>
-);
-
 const WINDOWS = [
   { x: 92, y: 218 },
   { x: 206, y: 218 },
@@ -226,5 +188,48 @@ export const Bench = () => (
     ))}
     <Flower x={52} />
     <Flower x={226} isPink />
+  </>
+);
+
+/** A phone with a lock. A light comes on for each number, and the lock closes when all six are there. */
+export const Phone = ({ typed }: { typed: number }) => (
+  <>
+    <path className={styles.waves} d="M88 108a58 58 0 0 0 0 78M66 90a86 86 0 0 0 0 114" />
+    <g transform="rotate(4 178 296)">
+      <rect x="112" y="44" width="132" height="254" rx="24" fill="var(--set-roof-dark)" />
+      <rect x="121" y="53" width="114" height="236" rx="16" fill="var(--set-wall)" />
+      <rect x="160" y="60" width="36" height="7" rx="3.5" fill="var(--set-roof-dark)" />
+      <g className={styles.shield}>
+        <path
+          fill="var(--set-leaf-2)"
+          d="M178 92c16 13 32 16 44 16 2 52-14 82-44 98-30-16-46-46-44-98 12 0 28-3 44-16z"
+        />
+        <path fill="var(--set-leaf-1)" d="M178 92c16 13 32 16 44 16 2 52-14 82-44 98z" opacity="0.45" />
+        <path
+          className={styles.shackle}
+          fill="none"
+          stroke="var(--set-trim)"
+          strokeWidth="7"
+          d="M165 150v-11a13 13 0 0 1 26 0v11"
+        />
+        <rect x="156" y="148" width="44" height="34" rx="8" fill="var(--set-trim)" />
+        <path fill="var(--set-roof-dark)" d="M178 157a5 5 0 0 1 3 9v7h-6v-7a5 5 0 0 1 3-9z" />
+      </g>
+      {Array.from({ length: 6 }, (_, index) => (
+        <rect
+          key={index}
+          className={cn(styles.digit, index < typed && styles.isTyped)}
+          x={132 + index * 15.6}
+          y="230"
+          width="12"
+          height="18"
+          rx="4"
+        />
+      ))}
+      <rect x="150" y="264" width="56" height="8" rx="4" fill="var(--set-tin)" opacity="0.6" />
+    </g>
+    <Flower x={96} isPink />
+    <Flower x={264} />
+    <Flower x={280} isPink />
   </>
 );

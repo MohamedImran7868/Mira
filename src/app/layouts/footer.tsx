@@ -32,8 +32,12 @@ export const Footer = () => {
   const { state } = usePerson();
   return (
     <footer className={styles.footer}>
-      <Link to={PATHS.about}>{t("aboutMira")}</Link>
-      <Link to={PATHS.legal}>{t("legal")}</Link>
+      <Link viewTransition to={PATHS.about}>
+        {t("aboutMira")}
+      </Link>
+      <Link viewTransition to={PATHS.legal}>
+        {t("legal")}
+      </Link>
       <span>{common("notACounsellor")}</span>
       {state === "guest" && <GuestChoices />}
     </footer>

@@ -24,7 +24,7 @@ export const ConfirmDialog = ({ title, children, action, isBusy, error, onConfir
       onClose={onClose}
       closeLabel={t("cancel")}
       actions={
-        <Button onClick={onConfirm} disabled={isBusy}>
+        <Button onClick={onConfirm} isBusy={isBusy}>
           {action}
         </Button>
       }

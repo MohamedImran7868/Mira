@@ -108,7 +108,7 @@ const EditCard = ({ card, onClose, onSaved }: { card: SupportCard; onClose: () =
           />
           <Failure error={form.failure} />
           <div>
-            <Button type="submit" disabled={form.isSending}>
+            <Button type="submit" isBusy={form.isSending}>
               {common("save")}
             </Button>
           </div>
@@ -198,7 +198,9 @@ export const SupportCardPart = () => {
             <h2>{t("title")}</h2>
             <p>{t("guest")}</p>
           </div>
-          <ButtonLink to={PATHS.register}>{common("createAccount")}</ButtonLink>
+          <ButtonLink viewTransition to={PATHS.register}>
+            {common("createAccount")}
+          </ButtonLink>
         </Line>
       )}
     </section>

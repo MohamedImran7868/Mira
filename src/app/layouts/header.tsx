@@ -88,9 +88,13 @@ const AccountMenu = ({ me }: { me: Me }) => {
       </button>
       {isOpen && (
         <div id={id} className={styles.dropdown} onClick={() => setIsOpen(false)}>
-          <Link to={PATHS.profile}>{t("profile")}</Link>
-          <Link to={PATHS.saved}>{t("saved")}</Link>
-          <Link to={PATHS.feedback}>
+          <Link viewTransition to={PATHS.profile}>
+            {t("profile")}
+          </Link>
+          <Link viewTransition to={PATHS.saved}>
+            {t("saved")}
+          </Link>
+          <Link viewTransition to={PATHS.feedback}>
             {t("feedback")}
             {me.newAnswers > 0 && <em>{t("answers", { count: me.newAnswers })}</em>}
           </Link>
@@ -116,23 +120,29 @@ export const Header = ({ isOverScene }: { isOverScene?: boolean }) => {
   const isAdmin = me?.role === "admin";
   return (
     <header className={cn(styles.header, isAdmin && styles.admin)} data-hang>
-      <Link to={homeOf(me)} className={styles.brand} aria-label={SITE_NAME}>
+      <Link viewTransition to={homeOf(me)} className={styles.brand} aria-label={SITE_NAME}>
         <Logo />
         <span translate="no">{SITE_NAME}</span>
       </Link>
       {isOverScene ? <span className={styles.menu} /> : <Menu />}
       {!me && (
-        <Link to={PATHS.about} className={styles.wide}>
+        <Link viewTransition to={PATHS.about} className={styles.wide}>
           {t("about")}
         </Link>
       )}
-      {state === "guest" && <Link to={PATHS.login}>{common("signIn")}</Link>}
+      {state === "guest" && (
+        <Link viewTransition to={PATHS.login}>
+          {common("signIn")}
+        </Link>
+      )}
       {isAdmin ? (
         <>
           <LookButton />
-          <Link to={PATHS.adminAccount} className={styles.picture} aria-label={t("account")}>
-            <Avatar name={me.name} picture={pictureOf(me)} />
-          </Link>
+          {me.code === "done" && (
+            <Link viewTransition to={PATHS.adminAccount} className={styles.picture} aria-label={t("account")}>
+              <Avatar name={me.name} picture={pictureOf(me)} />
+            </Link>
+          )}
         </>
       ) : (
         <>

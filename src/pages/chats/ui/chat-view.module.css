@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 14px;
   width: 100%;
-  max-width: 900px;
+  max-width: calc(900px * var(--grow));
   min-height: calc(100vh - var(--header-height));
   margin: 0 auto;
   padding: 8px clamp(16px, 4vw, 56px) 20px;

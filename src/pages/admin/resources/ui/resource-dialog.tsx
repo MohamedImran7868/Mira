@@ -107,7 +107,7 @@ export const ResourceDialog = ({ item, onClose }: { item?: LibraryItem; onClose:
       title={t(item ? "edit" : "add")}
       onClose={onClose}
       actions={
-        <Button type="submit" form="resource" disabled={save.isPending}>
+        <Button type="submit" form="resource" isBusy={save.isPending}>
           {common("save")}
         </Button>
       }
