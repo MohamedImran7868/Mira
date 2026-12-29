@@ -19,7 +19,7 @@ export type Body = {
   height: number;
   rise: number;
 };
-export type MoveName = "wave" | "breathe" | "hop" | "read" | "sleep" | "look" | "walk";
+export type MoveName = "wave" | "breathe" | "hop" | "read" | "sleep" | "look" | "walk" | "happy" | "dance";
 type Scene = {
   springs: Springs;
   body: Body;
@@ -139,4 +139,30 @@ const walk: Move = (_t, { springs: s, body }) => {
   return body.walked >= 1;
 };
 
-export const MOVES: Record<MoveName, Move> = { wave, breathe, hop, read, sleep, look, walk };
+/** Someone strokes Pip's leaves. */
+const happy: Move = (t, { springs: s }) => {
+  s.lid.target = 1;
+  s.smile.target = 0.35;
+  s.tilt.target = Math.sin(t * 4.2) * 4;
+  s.stretch.target = 0.97 + Math.sin(t * 8.4) * 0.015;
+  s.rightHandX.target = 50;
+  s.leftHandX.target = 18;
+  s.rightHandY.target = s.leftHandY.target = 51;
+  return t > 2.6;
+};
+
+const dance: Move = (t, { springs: s }) => {
+  const beat = Math.sin(t * 6.6);
+  const amount = clamp(t * 3) * clamp((3.4 - t) * 3);
+  s.smile.target = 1;
+  s.tilt.target = beat * 9 * amount;
+  s.face.target = beat * 2.5 * amount;
+  s.stretch.target = 1 + Math.abs(beat) * 0.06 * amount;
+  s.rightHandX.target = 62;
+  s.leftHandX.target = 6;
+  s.rightHandY.target = 46 - beat * 17 * amount;
+  s.leftHandY.target = 46 + beat * 17 * amount;
+  return t > 3.4;
+};
+
+export const MOVES: Record<MoveName, Move> = { wave, breathe, hop, read, sleep, look, walk, happy, dance };

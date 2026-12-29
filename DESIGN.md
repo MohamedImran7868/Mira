@@ -33,7 +33,8 @@ Working example of every rule: https://claude.ai/artifact/PMYoUcEijNCQLM2eyHxMjX
 - Nothing pops in. Things arrive, leave and change gradually.
 - Day and night change slowly on every page, admin included, while everything else keeps moving.
 - A page never shows two suns or moons. Where one is drawn, that same one sets and the other rises in its place. Where none is drawn, as in admin, none appears during the change either.
-- Pip takes things out, uses them and puts them away.
+- Pip takes things out, uses them and puts them away. Pip is small, looks at whoever is near, can be picked up, and falls back by its own weight.
+- What Pip says appears word by word and stays as long as it takes to read. Pip never speaks first in a chat.
 - Anything people can touch moves the way their hand moves, stays with it, then settles by its own weight.
 - Every effect has an off switch, and stops for devices set to less motion.
 - Chats stay calm: nothing hangs or flashes there, and Pip is still after a crisis reply.

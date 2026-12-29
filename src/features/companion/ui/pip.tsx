@@ -13,6 +13,11 @@ const useTexts = defineTexts("pip", {
     seeYou: "Nice to see you.",
     goodPart: "Shh, good part.",
     here: "I'm here.",
+    takeTime: "Hi! Take your time.",
+    pickUp: "You can pick me up, you know.",
+    whee: "Whee!",
+    again: "Again?",
+    nice: "Mmm, that's nice.",
     breatheIn: "Breathe in...",
     breatheOut: "and out.",
   },
@@ -22,12 +27,29 @@ const useTexts = defineTexts("pip", {
     seeYou: "Gembira jumpa anda.",
     goodPart: "Syy, bahagian menarik.",
     here: "Saya di sini.",
+    takeTime: "Hai! Ambil masa anda.",
+    pickUp: "Anda boleh angkat saya, tau.",
+    whee: "Yeay!",
+    again: "Sekali lagi?",
+    nice: "Mmm, seronoknya.",
     breatheIn: "Tarik nafas...",
     breatheOut: "dan hembus.",
   },
 });
 
-const WORDS: (keyof PipWords)[] = ["hello", "seeYou", "goodPart", "here", "breatheIn", "breatheOut"];
+const WORDS: (keyof PipWords)[] = [
+  "hello",
+  "seeYou",
+  "goodPart",
+  "here",
+  "takeTime",
+  "pickUp",
+  "whee",
+  "again",
+  "nice",
+  "breatheIn",
+  "breatheOut",
+];
 
 type Props = { place: PipPlace; ref?: Ref<PipControls>; isQuiet?: boolean };
 

@@ -78,6 +78,17 @@ test("the breathing circle and Pip work with motion on", async ({ browser }) => 
   await page.goto("http://localhost:5173/login");
   await page.getByLabel("Email").fill("aina@example.com");
   await page.waitForTimeout(2_000);
+  const pip = page.getByRole("button", { name: "Pip" });
+  const place = await pip.boundingBox();
+  if (!place) throw new Error("Pip isn't here");
+  const [x, y] = [place.x + place.width / 2, place.y + place.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y - 30, { steps: 8 });
+  await expect(page.getByText("Whee!")).toBeVisible();
+  await expect(async () => expect((await pip.boundingBox())?.x).toBeGreaterThan(place.x + 40)).toPass();
+  await page.mouse.up();
+  await expect(page.getByText("Again?")).toBeVisible();
   expect(problems).toEqual([]);
   await context.close();
 });

@@ -1,23 +1,45 @@
 import { clamp, ease, prefersStill } from "@/shared/lib";
+import { createBubble } from "./bubble";
 import { createDrawing } from "./drawing";
 import { type Body, type MoveName, MOVES } from "./moves";
 import { bookPlace, createSprings, moveSprings, stepTowards } from "./springs";
 
 /** Where Pip lives: on a writing box, along a free edge, in a scene beside a form, or in the breathing circle. */
 export type PipPlace = "writing" | "free" | "scene" | "breathing";
-export type PipWords = Record<"hello" | "seeYou" | "goodPart" | "here" | "breatheIn" | "breatheOut", string>;
+export type PipWords = Record<
+  | "hello"
+  | "seeYou"
+  | "goodPart"
+  | "here"
+  | "takeTime"
+  | "pickUp"
+  | "whee"
+  | "again"
+  | "nice"
+  | "breatheIn"
+  | "breatheOut",
+  string
+>;
 
-const HALF_WIDTH = 34;
+/** The drawing is 68 wide. Everything inside it is measured in that. */
+const DRAWN_WIDTH = 68;
 const WALK_SPEED = 46;
 const GRAVITY = 560;
 const STEP = 1 / 120;
+/** Pip can be lifted this high. */
+const REACH = 46;
+
+/** Pip says hello once on each kind of place, not each time someone comes back. */
+const greeted = new Set<PipPlace>();
 
 const TRICKS: [MoveName, keyof PipWords | ""][] = [
   ["wave", "hello"],
   ["breathe", ""],
   ["hop", "seeYou"],
   ["read", "goodPart"],
+  ["dance", ""],
   ["wave", "here"],
+  ["hop", "pickUp"],
 ];
 
 const spanOf = (place: PipPlace, width: number): [number, number] => {
@@ -34,6 +56,7 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
   const perch = button.parentElement ?? button;
   const draw = createDrawing(button);
   const springs = createSprings();
+  const talk = createBubble({ bubble, perch, isAbove: place === "scene" || place === "breathing" });
   const isStill = prefersStill();
   const [left, right] = spanOf(place, perch.clientWidth);
   const x = left + (right - left) * 0.7;
@@ -53,18 +76,31 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
   let isHiding = false;
   let isQuiet = false;
   let breath: (() => number) | null = null;
-  let said = "";
   // What Pip asks beside a form stays up, but each answer is readable for a moment first.
   let asked = "";
   let askNext = "";
   let holdUntil = 0;
   let isTrick = false;
-  const pointer = { x: 0, y: 0, at: -9 };
+  const pointer = { x: 0, y: 0, distance: 999, at: -9 };
+  /** Set while a hand is on Pip. */
+  let held: {
+    id: number;
+    fromX: number;
+    fromY: number;
+    grip: number;
+    x: number;
+    lift: number;
+    isLifted: boolean;
+  } | null = null;
+  let wasLifted = false;
+  let highest = 0;
+  let stroked = 0;
+  let strokedAt = -9;
+  const halfWidth = () => button.offsetWidth / 2;
+  const size = () => button.offsetWidth / DRAWN_WIDTH;
 
   const say = (text: string) => {
-    if (said === text) return;
-    said = text;
-    if (text) bubble.textContent = text;
+    talk.say(text, springs.bubble.value < 0.1);
     springs.bubble.target = text ? 1 : 0;
   };
 
@@ -84,7 +120,7 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
     body.from = body.x;
     body.to = to;
     body.walked = 0;
-    body.walkTime = Math.max(1.4, Math.abs(to - body.x) / WALK_SPEED);
+    body.walkTime = Math.max(1.4, Math.abs(to - body.x) / (WALK_SPEED * size()));
     start("walk");
   };
   const IDLES = [stroll, () => start("look"), () => start("read"), stroll, () => start("sleep"), () => start("look")];
@@ -111,11 +147,19 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
       s.eyeX.target = pointer.x * 2;
       s.eyeY.target = pointer.y * 1.8;
       s.face.target = pointer.x * 1.6;
+      // Someone is close, so Pip leans over to see.
+      if (pointer.distance < 130) {
+        s.tilt.target = pointer.x * 5;
+        s.smile.target = 0.3;
+        s.leaf.speed += Math.sin(now * 9) * 0.5;
+      }
     }
   };
 
   const carryOn = (seconds: number) => {
     if (!move) {
+      // Nothing new while Pip is held, or before the last words are read.
+      if (held || !talk.isRead(performance.now() / 1000)) rest = Math.max(rest, 1);
       rest -= seconds;
       if (rest < 0 && !isStill) beIdle();
       return;
@@ -126,8 +170,7 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
       rest = 2.5 + Math.random() * 3;
       body.page = -1;
       body.wantsBook = false;
-      say("");
-    } else if (moveTime > 3 && move !== "breathe") say("");
+    }
   };
 
   const keepAsking = (now: number) => {
@@ -136,8 +179,35 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
       asked = askNext;
       askNext = "";
     }
-    if (!move) isTrick = false;
+    if (!move && talk.isRead(now)) isTrick = false;
     if (!isTrick) say(asked);
+  };
+
+  /** Words stay up for as long as they take to read. */
+  const finishTalking = (now: number) => {
+    if (move !== "breathe" && !(place === "scene" && asked) && talk.isRead(now)) say("");
+  };
+
+  /** Hanging from a hand: Pip follows it, swings behind and holds the arms up. */
+  const hang = (seconds: number) => {
+    if (!held?.isLifted) {
+      if (held) springs.stretch.target = 0.86;
+      return;
+    }
+    const s = springs;
+    const before = body.x;
+    const follow = 1 - Math.exp(-seconds * 22);
+    body.x += (held.x - body.x) * follow;
+    body.height += (held.lift - body.height) * follow;
+    highest = Math.max(highest, body.height);
+    const speed = (body.x - before) / seconds;
+    s.tilt.target = clamp(-speed / 14, -26, 26);
+    s.leaf.speed -= speed * 0.02;
+    s.stretch.target = 1.07;
+    s.smile.target = 1;
+    s.rightHandY.target = s.leftHandY.target = 30;
+    s.rightHandX.target = 62;
+    s.leftHandX.target = 6;
   };
 
   /** The book comes out from behind before it opens, and closes before it goes back. */
@@ -171,11 +241,12 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
   };
 
   const travel = (seconds: number) => {
+    if (held?.isLifted) return;
     if (body.walked < 1) {
       const before = ease(body.walked);
       body.walked = Math.min(1, body.walked + seconds / body.walkTime);
       const x = body.from + (body.to - body.from) * ease(body.walked);
-      body.stride += (Math.abs(body.to - body.from) * (ease(body.walked) - before)) / 4.6;
+      body.stride += (Math.abs(body.to - body.from) * (ease(body.walked) - before)) / (4.6 * size());
       springs.leaf.speed -= (x - body.x) * 1.2;
       body.x = x;
     }
@@ -188,6 +259,8 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
       body.inAir = false;
       springs.stretch.speed = -3.2;
       springs.leaf.speed -= 160;
+      if (highest > 24 && !isQuiet) say(words().again);
+      highest = 0;
     }
   };
 
@@ -217,6 +290,10 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
     relax(now);
     carryOn(seconds);
     keepAsking(now);
+    finishTalking(now);
+    // The mouth moves while the words come out.
+    if (talk.isTalking(now)) springs.smile.target = 0.55 + 0.45 * Math.sin(now * 19);
+    hang(seconds);
     if (isHiding) coverEyes();
     handleBook(seconds);
     travel(seconds);
@@ -225,20 +302,10 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
     moveSprings(springs, seconds);
   };
 
-  const placeBubble = () => {
-    const width = bubble.offsetWidth;
-    const room = perch.clientWidth;
-    const besideHead = body.x - width - 40;
-    const x = place === "writing" ? besideHead : clamp(body.x - width * 0.72, 0, Math.max(0, room - width));
-    const shown = springs.bubble.value;
-    bubble.style.transform = `translate(${x.toFixed(1)}px, ${((1 - shown) * 7).toFixed(1)}px) scale(${(0.9 + 0.1 * shown).toFixed(3)})`;
-    bubble.style.opacity = clamp(shown).toFixed(2);
-  };
-
   const show = () => {
     draw(springs, body, performance.now() / 1000);
-    button.style.transform = `translateX(${(body.x - HALF_WIDTH).toFixed(2)}px)`;
-    placeBubble();
+    button.style.transform = `translateX(${(body.x - halfWidth()).toFixed(2)}px)`;
+    talk.place(body.x, body.height * size(), springs.bubble.value, button.offsetWidth);
   };
 
   let backToRest: ReturnType<typeof setTimeout> | undefined;
@@ -280,21 +347,110 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
   });
   resized.observe(perch);
 
-  const watchPointer = ({ clientX, clientY }: PointerEvent) => {
+  const lookAt = (clientX: number, clientY: number, isPointer: boolean) => {
     const box = button.getBoundingClientRect();
-    const dx = clientX - box.left - HALF_WIDTH;
-    const dy = clientY - box.top - 40;
+    const dx = clientX - box.left - box.width / 2;
+    const dy = clientY - box.top - box.height / 2;
     const distance = Math.hypot(dx, dy) || 1;
     const amount = Math.min(1, distance / 60) / distance;
-    Object.assign(pointer, { x: dx * amount, y: dy * amount, at: performance.now() / 1000 });
+    Object.assign(pointer, {
+      x: dx * amount,
+      y: dy * amount,
+      distance: isPointer ? distance : 999,
+      at: performance.now() / 1000,
+    });
+  };
+  const watchPointer = ({ clientX, clientY }: PointerEvent) => {
+    if (!isQuiet) lookAt(clientX, clientY, true);
   };
 
+  /** Someone writes: Pip puts the book away, wakes up, and follows the words. */
+  const watchWriting = ({ target }: Event) => {
+    const isBox = target instanceof HTMLTextAreaElement || target instanceof HTMLInputElement;
+    if (!isBox || isQuiet || breath || !perch.closest("main")?.contains(target)) return;
+    if (move === "read" || move === "sleep") start("");
+    rest = Math.max(rest, 4);
+    const box = target.getBoundingClientRect();
+    lookAt(box.left + Math.min(box.width, 20 + target.value.length * 8), box.top + box.height / 2, false);
+  };
+
+  const pickUp = (event: PointerEvent) => {
+    wasLifted = false;
+    if (event.button || isQuiet || breath) return;
+    const grip = event.clientX - perch.getBoundingClientRect().left - body.x;
+    held = {
+      id: event.pointerId,
+      fromX: event.clientX,
+      fromY: event.clientY,
+      grip,
+      x: body.x,
+      lift: 0,
+      isLifted: false,
+    };
+    button.setPointerCapture(event.pointerId);
+  };
+  const stroke = ({ movementX, pointerType }: PointerEvent) => {
+    const now = performance.now() / 1000;
+    if (pointerType !== "mouse" || isQuiet || breath || move === "happy") return;
+    stroked = Math.max(0, stroked - (now - strokedAt) * 70) + Math.abs(movementX);
+    strokedAt = now;
+    if (stroked < button.offsetWidth * 3) return;
+    stroked = 0;
+    isTrick = true;
+    body.from = body.to = body.x;
+    body.walked = 1;
+    start("happy", words().nice);
+  };
+  const carry = (event: PointerEvent) => {
+    if (held?.id !== event.pointerId) {
+      stroke(event);
+      return;
+    }
+    const [dx, dy] = [event.clientX - held.fromX, event.clientY - held.fromY];
+    if (!held.isLifted && Math.hypot(dx, dy) < 7) return;
+    if (!held.isLifted) {
+      held.isLifted = true;
+      isTrick = true;
+      body.walked = 1;
+      body.inAir = false;
+      start("", words().whee);
+    }
+    held.x = clamp(
+      event.clientX - perch.getBoundingClientRect().left - held.grip,
+      halfWidth(),
+      perch.clientWidth - halfWidth(),
+    );
+    held.lift = clamp(6 - dy / size(), 0, REACH);
+  };
+  const letGo = (event: PointerEvent) => {
+    if (held?.id !== event.pointerId) return;
+    wasLifted = held.isLifted;
+    held = null;
+    if (!wasLifted) return;
+    body.from = body.to = body.x;
+    body.inAir = true;
+    body.rise = 0;
+    rest = 3;
+  };
+
+  let greeting: ReturnType<typeof setTimeout> | undefined;
   if (isStill) {
     for (let i = 0; i < 60; i++) advance(1 / 60);
     show();
   } else {
     addEventListener("pointermove", watchPointer, { passive: true });
+    addEventListener("input", watchWriting);
+    button.addEventListener("pointerdown", pickUp);
+    button.addEventListener("pointermove", carry);
+    button.addEventListener("pointerup", letGo);
+    button.addEventListener("pointercancel", letGo);
     frame = requestAnimationFrame(loop);
+    if (place === "writing" && !greeted.has(place)) {
+      greeting = setTimeout(() => {
+        greeted.add(place);
+        if (!move || move === "look") start("wave", words().takeTime);
+      }, 1_100);
+    }
   }
 
   return {
@@ -333,14 +489,22 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
     beQuiet(shouldBeQuiet: boolean) {
       if (isQuiet === shouldBeQuiet) return;
       isQuiet = shouldBeQuiet;
+      held = null;
+      pointer.at = -9;
       move = "";
       body.wantsBook = false;
       say("");
     },
     /** What a tap does. */
     poke() {
-      if (breath || isQuiet) return;
+      // Letting go of Pip ends in a click too.
+      if (wasLifted) {
+        wasLifted = false;
+        return;
+      }
+      if (breath || isQuiet || body.inAir) return;
       body.from = body.to = body.x;
+      body.walked = 1;
       isTrick = true;
       const [name, key] = TRICKS[tricks++ % TRICKS.length] ?? ["wave", "hello"];
       start(name, key && words()[key]);
@@ -348,8 +512,14 @@ export const createPip = ({ button, bubble, place, words }: Setup) => {
     stop() {
       cancelAnimationFrame(frame);
       clearTimeout(backToRest);
+      clearTimeout(greeting);
       resized.disconnect();
       removeEventListener("pointermove", watchPointer);
+      removeEventListener("input", watchWriting);
+      button.removeEventListener("pointerdown", pickUp);
+      button.removeEventListener("pointermove", carry);
+      button.removeEventListener("pointerup", letGo);
+      button.removeEventListener("pointercancel", letGo);
     },
   };
 };
