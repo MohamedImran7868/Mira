@@ -19,9 +19,12 @@ alter table public.admin
   add constraint admin_user_once unique ("userID");
 
 alter table public.chatsession add column last_message_at timestamptz not null default now();
+-- Without the triggers, so every chat keeps the time it was really last changed.
+alter table public.chatsession disable trigger user;
 update public.chatsession c
 set last_message_at = coalesce(
   (select max(m.message_timestamp) from public.message m where m.chatid = c.chatid), c.created_at);
+alter table public.chatsession enable trigger user;
 
 alter table public.message
   add column emotion text,
