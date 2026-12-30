@@ -1,9 +1,30 @@
+// @ts-types="npm:@types/nodemailer@8.0.2"
+import { createTransport } from "nodemailer";
 import type { InBoth, Language } from "./contract/api.ts";
 import { siteUrl } from "./serve.ts";
 
-/** Set both once an email service is chosen. Until then nothing is sent, and the pages say so. */
-const sender = () => ({ key: Deno.env.get("RESEND_API_KEY"), from: Deno.env.get("EMAIL_FROM") });
-export const emailWorks = (): boolean => Boolean(sender().key && sender().from);
+/** Mira's own mailbox. Until both are set nothing is sent, and the pages say so. */
+const mailbox = () => ({ address: Deno.env.get("EMAIL_ADDRESS"), password: Deno.env.get("EMAIL_PASSWORD") });
+export const emailWorks = (): boolean => Boolean(mailbox().address && mailbox().password);
+
+/** Gmail, unless EMAIL_SERVER names another one. Supabase lets functions use port 465, but not 25 or 587. */
+const connectToMail = () => {
+  const [host, port = "465"] = (Deno.env.get("EMAIL_SERVER") || "smtp.gmail.com").split(":");
+  const { address, password } = mailbox();
+  return createTransport({
+    host,
+    port: Number(port),
+    secure: port === "465",
+    // Google shows the password in groups of four, and people copy the spaces too.
+    auth: { user: address, pass: password?.replaceAll(" ", "") },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
+};
+
+/** Signs in to the mailbox without sending anything. */
+export const canSignInToMail = (): Promise<boolean> => connectToMail().verify();
 
 const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escapeHtml = (text: string): string => text.replace(/[&<>"']/g, (character) => ESCAPES[character]);
@@ -29,20 +50,26 @@ const layout = ({ lines, button }: Email, first: Language): string => {
   }</div></body></html>`;
 };
 
+/** The same words without the design. Mail with both is less likely to land in spam. */
+const plainText = ({ lines, button }: Email, first: Language): string =>
+  [first, first === "en" ? "ms" as const : "en" as const]
+    .map((language) => [lines[language], button && siteUrl() + button.path].filter(Boolean).join("\n\n"))
+    .join("\n\n---\n\n");
+
 export const sendEmail = async (to: string, email: Email, language: Language): Promise<boolean> => {
-  const { key, from } = sender();
-  if (!key || !from) return false;
+  if (!emailWorks()) return false;
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to, subject: email.subject[language], html: layout(email, language) }),
-      signal: AbortSignal.timeout(10_000),
+    await connectToMail().sendMail({
+      from: { name: "Mira", address: mailbox().address ?? "" },
+      to,
+      subject: email.subject[language],
+      html: layout(email, language),
+      text: plainText(email, language),
     });
-    if (!response.ok) console.error("The email service refused:", response.status);
-    return response.ok;
-  } catch {
-    console.error("The email service couldn't be reached");
+    return true;
+  } catch (error) {
+    // The code only, such as EAUTH for a wrong password. The message can hold the person's address.
+    console.error("The email wasn't sent:", (error as { code?: string }).code ?? "unknown");
     return false;
   }
 };

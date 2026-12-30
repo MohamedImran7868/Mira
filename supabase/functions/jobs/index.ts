@@ -2,7 +2,7 @@ import type { FestivalKind, HealthPart, HealthStatus } from "../_shared/contract
 import { MODEL } from "../_shared/ai.ts";
 import { MiraError, oneOf } from "../_shared/check.ts";
 import { connect, type Database, env, rows, today } from "../_shared/database.ts";
-import { emailWorks, reminderEmail, sendEmail, unusedAccountEmail } from "../_shared/emails.ts";
+import { canSignInToMail, emailWorks, reminderEmail, sendEmail, unusedAccountEmail } from "../_shared/emails.ts";
 import { done, readRequest, serve, siteUrl } from "../_shared/serve.ts";
 import { readFestiveDays } from "./calendar.ts";
 
@@ -31,6 +31,16 @@ const answers = async (url: string, headers: Record<string, string> = {}): Promi
   return response.ok;
 };
 
+/** Google may lock a mailbox that is signed in to every five minutes, so this one is checked every half hour. */
+const checkEmail = async (db: Database) => {
+  if (!emailWorks()) return [{ part: "email" as const, status: "not_set_up" as const, took_ms: null }];
+  const recent = await rows(
+    db.from("health_checks").select("id").eq("part", "email").neq("status", "not_set_up")
+      .gt("checked_at", new Date(Date.now() - 28 * 60_000).toISOString()).limit(1),
+  );
+  return recent.length ? [] : [await check("email", canSignInToMail)];
+};
+
 const checkHealth = async (db: Database): Promise<void> => {
   const cloudflare = "https://api.cloudflare.com/client/v4/accounts";
   const checks = await Promise.all([
@@ -44,14 +54,8 @@ const checkHealth = async (db: Database): Promise<void> => {
           `${cloudflare}/${env("CLOUDFLARE_ACCOUNT_ID")}/ai/models/schema?model=${encodeURIComponent(MODEL)}`,
         { Authorization: `Bearer ${env("CLOUDFLARE_API_TOKEN")}` },
       )),
-    emailWorks()
-      ? check(
-        "email",
-        () => answers("https://api.resend.com/domains", { Authorization: `Bearer ${env("RESEND_API_KEY")}` }),
-      )
-      : { part: "email" as const, status: "not_set_up" as const, took_ms: null },
   ]);
-  await rows(db.from("health_checks").insert(checks));
+  await rows(db.from("health_checks").insert([...checks, ...await checkEmail(db)]));
 };
 
 // ---------- emails ----------

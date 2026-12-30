@@ -1,6 +1,6 @@
 {
   "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": false, "lib": ["deno.window", "dom.iterable"] },
-  "imports": { "@supabase/supabase-js": "npm:@supabase/supabase-js@2.121.0" },
+  "imports": { "@supabase/supabase-js": "npm:@supabase/supabase-js@2.121.0", "nodemailer": "npm:nodemailer@11.4.1" },
   "fmt": { "lineWidth": 120 },
   "lint": { "rules": { "exclude": ["no-import-prefix"] } }
 }

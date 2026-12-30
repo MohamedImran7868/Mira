@@ -44,7 +44,7 @@ A name, an email, a password and your consent are needed for an account. Without
 - **Supabase** stores accounts and chats. Our database is in Singapore, and some technical logs are kept in the European Union.
 - **Cloudflare** runs the AI that writes the replies, and the robot check. Cloudflare says it doesn't use this content to train AI models.
 - **Vercel** delivers the website to your browser.
-- **[Email service]** sends emails such as password resets.
+- **Google** (Gmail) sends our emails, such as password resets. It handles your email address and what the email says, never your chats.
 - **The authorities,** only when the law requires it.
 
 These services work for us and may handle data outside Malaysia. By agreeing to this notice, you agree to that transfer.

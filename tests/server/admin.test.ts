@@ -12,7 +12,7 @@ describe("the team", () => {
     const name = `Siti${randomUUID().slice(0, 8)}`;
     const email = `${name}@example.com`;
     const { link, emailed } = await call(imran, "admin-team", "invite", { email, areas: ["feedback"] });
-    expect(emailed).toBe(false);
+    expect(emailed).toBe(true);
     expect(await refusalOf(call(imran, "admin-team", "invite", { email, areas: [] }))).toBe("invite_pending");
 
     const token = new URL(link).searchParams.get("token") ?? "";
@@ -40,6 +40,24 @@ describe("the team", () => {
       "joined",
       "invited",
     ]);
+  });
+
+  it("emails the invitation in both languages, and says so when an email can't be sent", async () => {
+    const email = `raj${randomUUID()}@example.com`;
+    const { link } = await call(imran, "admin-team", "invite", { email, areas: [] });
+    const sent: string[] = await (await fetch("http://127.0.0.1:54331/sent-emails")).json();
+    const letter = sent.find((each) => each.toLowerCase().includes(`to: ${email.toLowerCase()}`)) ?? "";
+    const words = letter.replaceAll("=\r\n", "").replaceAll("=3D", "=");
+    expect(words).toContain("From: Mira <mira@example.com>");
+    expect(words).toContain("Set up my account");
+    expect(words).toContain("Sediakan akaun saya");
+    // Once as plain words and twice as a button.
+    expect(words.split(link)).toHaveLength(5);
+
+    const nobody = `nobody@${randomUUID()}.example.com`;
+    const unsent = await call(imran, "admin-team", "invite", { email: nobody, areas: [] });
+    expect(unsent.emailed).toBe(false);
+    expect(unsent.link).toContain("/admin/join?token=");
   });
 
   it("stops an old link once a new one is made or the invitation is cancelled", async () => {
