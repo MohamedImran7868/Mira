@@ -44,7 +44,7 @@ Nama, e-mel, kata laluan dan persetujuan anda diperlukan untuk membuka akaun. Ta
 - **Supabase** menyimpan akaun dan sembang. Pangkalan data kami berada di Singapura, dan sebahagian log teknikal disimpan di Kesatuan Eropah.
 - **Cloudflare** menjalankan AI yang menulis jawapan dan pemeriksaan robot. Cloudflare menyatakan bahawa ia tidak menggunakan kandungan ini untuk melatih model AI.
 - **Vercel** menghantar laman web ke pelayar anda.
-- **[Perkhidmatan e-mel]** menghantar e-mel seperti penetapan semula kata laluan.
+- **Google** (Gmail) menghantar e-mel kami, seperti penetapan semula kata laluan. Ia mengendalikan alamat e-mel anda dan isi e-mel itu, tetapi tidak sekali-kali sembang anda.
 - **Pihak berkuasa,** hanya apabila dikehendaki oleh undang-undang.
 
 Perkhidmatan ini bekerja untuk kami dan mungkin mengendalikan data di luar Malaysia. Dengan bersetuju dengan notis ini, anda bersetuju dengan pemindahan itu.

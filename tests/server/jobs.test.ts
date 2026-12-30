@@ -29,8 +29,15 @@ describe("the jobs", () => {
     const { parts, problems } = await call(admin, "admin-health", "get", {});
     expect(Object.fromEntries(parts.map(({ part, now }) => [part, now]))).toEqual(
       // Nothing serves the website itself in these tests.
-      { website: "down", sign_in: "working", database: "working", ai: "working", email: "not_set_up" },
+      { website: "down", sign_in: "working", database: "working", ai: "working", email: "working" },
     );
+    // The mailbox is left alone for half an hour, so Google doesn't lock it.
+    await run("health");
+    const { count } = await database
+      .from("health_checks")
+      .select("*", { count: "exact", head: true })
+      .eq("part", "email");
+    expect(count).toBe(1);
     expect(problems).toMatchObject([{ part: "website", status: "down" }]);
   });
 

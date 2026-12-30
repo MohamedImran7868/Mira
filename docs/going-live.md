@@ -13,7 +13,7 @@ The old site keeps working until step 4, and each step before that can be undone
    | `ALLOWED_ORIGINS`                               | Other addresses that may use the server, separated by commas, such as a preview site | For a preview |
    | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | The AI                                                                               | Already set   |
    | `JOBS_SECRET`                                   | A long random text of your own                                                       | Yes           |
-   | `RESEND_API_KEY`, `EMAIL_FROM`                  | The email service and the sender's address                                           | For emails    |
+   | `EMAIL_ADDRESS`, `EMAIL_PASSWORD`               | Mira's Gmail address and its app password. See [Emails](emails.md)                   | For emails    |
    | `TURNSTILE_SECRET_KEY`                          | The robot check                                                                      | Recommended   |
 
    Then add the same `JOBS_SECRET` to the database vault as `jobs_secret`, and the address of the `jobs` function as `jobs_url`. Until then, reminders and clean-up don't run.

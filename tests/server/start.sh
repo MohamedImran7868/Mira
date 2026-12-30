@@ -9,4 +9,5 @@ export SUPABASE_ANON_KEY=$(value PUBLISHABLE_KEY)
 export SUPABASE_SERVICE_ROLE_KEY=$(value SECRET_KEY)
 export SITE_URL=${SITE_URL:-http://localhost:5173}
 export CLOUDFLARE_ACCOUNT_ID=test CLOUDFLARE_API_TOKEN=test JOBS_SECRET=test-jobs-secret
+export EMAIL_ADDRESS=mira@example.com EMAIL_PASSWORD="test pass"
 exec npx deno run --quiet --config supabase/functions/deno.json -A tests/server/local-server.ts

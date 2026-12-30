@@ -9,7 +9,7 @@ This is a working draft and not legal advice. The time limits come from Malaysia
 1. **Stop it.**
    - An admin's account: remove them under Admins.
    - Many attempts from one address: block it on the Security page. For many addresses, press Protect the site.
-   - A leaked key: make a new one in Supabase, Cloudflare or Resend, put it in the function secrets, then switch the old one off.
+   - A leaked key: make a new one in Supabase, Cloudflare or the Google account of the mailbox, put it in the function secrets, then switch the old one off.
    - If you can't tell yet: pause Mira in Settings. Get help now keeps working.
 2. **Keep the evidence.** Save the Security page, the activity log and the Supabase logs. Free logs disappear after a day.
 3. **Write down** when it began, when you noticed, which data, and about how many people.
