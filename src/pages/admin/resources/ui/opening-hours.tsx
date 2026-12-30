@@ -13,7 +13,7 @@ const HOURS = {
   ms: ["12 mlm", "6 pg", "12 tgh", "6 ptg", "12 mlm"],
 };
 
-/** When each helpline is open, on one day, with a line for this moment. */
+/** When each helpline is open, on one day, with a line for this moment. Its word sits on the side with more room. */
 export const OpeningHours = ({ helplines }: { helplines: CheckedHelpline[] }) => {
   const t = useTexts();
   const language = useLanguage();
@@ -48,7 +48,7 @@ export const OpeningHours = ({ helplines }: { helplines: CheckedHelpline[] }) =>
           <span key={index}>{hour}</span>
         ))}
       </div>
-      <div className={cn(styles.now, now > 0.85 && styles.late)} style={{ "--now": now }} aria-hidden="true">
+      <div className={cn(styles.now, now > 0.5 && styles.late)} style={{ "--now": now }} aria-hidden="true">
         <b>{t("now")}</b>
       </div>
     </div>
