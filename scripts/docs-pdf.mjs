@@ -26,7 +26,8 @@ const linkTo = (href) => {
   if (/^(https?:|mailto:|#)/.test(href)) return href;
   const { pathname, hash } = new URL(href, docs);
   const path = decodeURIComponent(pathname.slice(root.pathname.length));
-  if (/^docs\/[\w-]+\.md$/.test(path) && path !== "docs/README.md") return `${REPOSITORY}docs/pdf/${path.slice(5, -3)}.pdf`;
+  if (/^docs\/[\w-]+\.md$/.test(path) && path !== "docs/README.md")
+    return `${REPOSITORY}docs/pdf/${path.slice(5, -3)}.pdf`;
   return REPOSITORY + path + hash;
 };
 
