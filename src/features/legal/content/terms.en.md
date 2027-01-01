@@ -1,5 +1,5 @@
 # Terms of use
-Draft, 28 December 2026.
+Draft, 1 January 2027.
 
 ## What Mira is
 Mira is a chatbot you can talk to about how you feel. It is not a doctor, counsellor or emergency service. It can be wrong, so please don't use it to diagnose yourself or to start or stop a treatment.
@@ -27,4 +27,4 @@ Your words stay yours. You let us store them and send them to the AI service, on
 We run Mira with care but can't promise that it's always available or always right. Nothing here takes away a right that the law gives you.
 
 ## Law
-The laws of Malaysia apply. Questions go to imranwork7868@gmail.com.
+The laws of Malaysia apply. Questions go to supportmira5@gmail.com.

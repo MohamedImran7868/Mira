@@ -7,14 +7,14 @@ The old site keeps working until step 4, and each step before that can be undone
 1. **Add the tables.** Done on 29 December 2026. Apply the three migrations that start with `20261229`. They add to what is there, so the old site doesn't notice. To undo them, run `supabase/rollback/revamp.sql`.
 2. **Set the secrets** in Supabase, under Edge Functions, Secrets:
 
-   | Name                                            | What it is                                                                           | Needed        |
-   | ----------------------------------------------- | ------------------------------------------------------------------------------------ | ------------- |
-   | `SITE_URL`                                      | The address people visit, without a slash at the end                                 | Yes           |
-   | `ALLOWED_ORIGINS`                               | Other addresses that may use the server, separated by commas, such as a preview site | For a preview |
-   | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | The AI                                                                               | Already set   |
-   | `JOBS_SECRET`                                   | A long random text of your own                                                       | Yes           |
-   | `EMAIL_ADDRESS`, `EMAIL_PASSWORD`               | Mira's Gmail address and its app password. See [Emails](emails.md)                   | For emails    |
-   | `TURNSTILE_SECRET_KEY`                          | The robot check                                                                      | Recommended   |
+   | Name                                            | What it is                                                                         | Needed      |
+   | ----------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
+   | `SITE_URL`                                      | The address people visit, without a slash at the end                               | Yes         |
+   | `ALLOWED_ORIGINS`                               | `http://localhost:5173`, so that branches can be tested on your computer. Set once | For testing |
+   | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | The AI                                                                             | Already set |
+   | `JOBS_SECRET`                                   | A long random text of your own                                                     | Yes         |
+   | `EMAIL_ADDRESS`, `EMAIL_PASSWORD`               | Mira's Gmail address and its app password. See [Emails](emails.md)                 | For emails  |
+   | `TURNSTILE_SECRET_KEY`                          | The robot check                                                                    | Recommended |
 
    Then add the same `JOBS_SECRET` to the database vault as `jobs_secret`, and the address of the `jobs` function as `jobs_url`. Until then, reminders and clean-up don't run.
 
@@ -34,7 +34,7 @@ Every admin then connects a code app at their next sign-in. Super admins should 
 ## Every time after that
 
 1. Open a pull request and wait for the checks.
-2. Try it on the preview site that Vercel links to.
+2. Try the branch on your computer: run `npm run dev` and open http://localhost:5173. It uses the live server and database, so use a test account. Changes to functions or migrations only show there once they are live.
 3. If it has a new migration, apply it before merging. Write migrations so that the site of today keeps working with them.
 4. Deploy the functions that changed, then merge.
 
