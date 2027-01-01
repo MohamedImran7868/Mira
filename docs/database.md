@@ -195,7 +195,7 @@ Work that must be counted exactly or finish as a whole runs inside the database.
 | `change_super_admin`, `remove_admin`                                             | One at a time, so that one super admin always stays                                        |
 | `delete_auth_user`                                                               | Delete a sign-in with everything below it                                                  |
 | `save_mood`                                                                      | A mood a person chose always wins. A guess only moves the day towards the heaviest feeling |
-| `delete_all_chats`, `search_chats`                                               | For one person. Deleting all chats also deletes their moods                                |
+| `delete_all_chats`, `search_chats`                                               | For one person. Deleting all chats keeps moods, journal and saved replies                  |
 | `count_message`, `count_total`, `count_open`                                     | Add to the totals                                                                          |
 | `dashboard_numbers`, `weekly_numbers`, `mood_totals`, `crisis_replies_this_week` | Numbers for admins. The last two are empty below 10                                        |
 | `log_attack`                                                                     | The same attempt from the same place within an hour is one line with a count               |

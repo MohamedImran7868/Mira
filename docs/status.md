@@ -43,11 +43,11 @@ Where Mira stands on 1 January 2027. Update this page when something on it is do
 
 Found while writing this documentation, by comparing the code with what Mira tells people. They need a decision or a fix.
 
-| What                                                                                                                                              | Where                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| **Delete all chats also deletes every mood**, also those the person chose. The question before it says that moods stay                            | `delete_all_chats` in the database, `your-data.tsx` in the site |
-| The download leaves out a few small things: the picture, the emotion the AI named for each reply, the topics of feedback and daily message counts | `everything.ts`                                                 |
-| Users are asked to agree to a changed privacy notice by the site only. The server doesn't check it before it answers a chat. For guests it does   | `access.tsx`, `talk`                                            |
+| What                                                                                                                                              | Where                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| A person can change a mood but not delete it, except by deleting the account. The privacy notice says moods stay "until you delete them"          | `moods`, `privacy.en.md`, `privacy.ms.md` |
+| The download leaves out a few small things: the picture, the emotion the AI named for each reply, the topics of feedback and daily message counts | `everything.ts`                           |
+| Users are asked to agree to a changed privacy notice by the site only. The server doesn't check it before it answers a chat. For guests it does   | `access.tsx`, `talk`                      |
 
 ## Known limits
 
