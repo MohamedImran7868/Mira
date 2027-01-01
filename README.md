@@ -34,10 +34,10 @@ supabase/
   functions/             The server. Each folder is one function
   functions/_shared/contract/   Types, limits and error codes that the site and the server share
 tests/                   unit, server and browser
-docs/                    Putting it live, and what to do if data leaks
+docs/                    Requirements, design, guides, putting it live, and more
 ```
 
-Read [DESIGN.md](DESIGN.md) before changing how something looks.
+Read [DESIGN.md](DESIGN.md) before changing how something looks. Everything else, from the requirements to the guides for users and admins, is in the [documentation](docs/README.md).
 
 ## Run it on your computer
 
