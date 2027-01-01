@@ -1,5 +1,5 @@
 # Terma penggunaan
-Draf, 28 Disember 2026.
+Draf, 1 Januari 2027.
 
 ## Apa itu Mira
 Mira ialah chatbot untuk anda berbual tentang perasaan anda. Mira bukan doktor, kaunselor atau perkhidmatan kecemasan. Mira boleh tersilap, jadi jangan gunakannya untuk mendiagnosis diri atau untuk memulakan atau menghentikan rawatan.
@@ -27,4 +27,4 @@ Kata-kata anda kekal milik anda. Anda membenarkan kami menyimpannya dan menghant
 Kami mengendalikan Mira dengan teliti tetapi tidak dapat menjanjikan bahawa ia sentiasa tersedia atau sentiasa betul. Tiada apa-apa di sini yang menghapuskan hak yang diberikan oleh undang-undang kepada anda.
 
 ## Undang-undang
-Undang-undang Malaysia terpakai. Soalan boleh dihantar kepada imranwork7868@gmail.com.
+Undang-undang Malaysia terpakai. Soalan boleh dihantar kepada supportmira5@gmail.com.

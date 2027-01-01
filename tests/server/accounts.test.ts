@@ -39,6 +39,14 @@ describe("signing up", () => {
     expect(await refusalOf(call({ token: other.accessToken }, "me", "get", {}))).toBe("sign_in_needed");
   });
 
+  it("asks people to agree again when the privacy notice or terms change", async () => {
+    const person = await newUser();
+    await database.from("consents").update({ version: "2026-12-28" }).eq("user_id", person.id);
+    expect((await call(person, "me", "get", {})).needsConsent).toBe(true);
+    await call(person, "me", "agree", { language: "en", guessMood: false });
+    expect((await call(person, "me", "get", {})).needsConsent).toBe(false);
+  });
+
   it("says why it can't", async () => {
     const taken = (await newUser()).email;
     const asked = (change: object) =>

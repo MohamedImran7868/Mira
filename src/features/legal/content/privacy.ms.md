@@ -1,5 +1,5 @@
 # Notis privasi
-Draf, 28 Disember 2026. Notis ini ditulis mengikut Akta Perlindungan Data Peribadi 2010 (Akta 709) Malaysia.
+Draf, 1 Januari 2027. Notis ini ditulis mengikut Akta Perlindungan Data Peribadi 2010 (Akta 709) Malaysia.
 
 ## Ringkasnya
 - Sembang anda milik anda. Pentadbir tidak boleh membukanya, dan kami tidak menjual data anda atau memaparkan iklan.
@@ -8,7 +8,7 @@ Draf, 28 Disember 2026. Notis ini ditulis mengikut Akta Perlindungan Data Periba
 - Apa yang anda ceritakan kepada Mira mungkin berkaitan kesihatan anda. Undang-undang memanggilnya data peribadi sensitif, jadi kami meminta persetujuan anda yang jelas terlebih dahulu.
 
 ## Siapa yang bertanggungjawab
-Mira menentukan cara data anda digunakan. Tulis kepada imranwork7868@gmail.com untuk sebarang soalan, permintaan atau aduan.
+Mira menentukan cara data anda digunakan. Tulis kepada supportmira5@gmail.com untuk sebarang soalan, permintaan atau aduan.
 
 ## Data yang kami kumpul
 - **Akaun anda:** nama, e-mel, kata laluan dan gambar jika anda menambahnya. Kata laluan disimpan dalam bentuk tersulit yang tidak dapat kami baca.
@@ -74,7 +74,7 @@ Data disulitkan semasa dihantar. Setiap orang hanya boleh membuka sembang sendir
 - Memadam sembang atau akaun anda.
 - Meminta kami menghantar data anda kepada perkhidmatan lain, jika boleh dilakukan dari segi teknikal.
 
-Tulis kepada imranwork7868@gmail.com. Kami menjawab permintaan untuk melihat atau membetulkan data dalam masa 21 hari, tanpa bayaran. Jika anda tidak berpuas hati dengan jawapan kami, anda boleh membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi di pdp.gov.my.
+Tulis kepada supportmira5@gmail.com. Kami menjawab permintaan untuk melihat atau membetulkan data dalam masa 21 hari, tanpa bayaran. Jika anda tidak berpuas hati dengan jawapan kami, anda boleh membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi di pdp.gov.my.
 
 ## Pelayar anda
 Mira menyimpan log masuk dan pilihan anda, seperti bahasa dan paparan, dalam pelayar supaya anda tidak perlu memilihnya semula. Jika anda mempunyai akaun, pilihan anda turut disimpan bersamanya supaya boleh digunakan pada peranti lain. Tiada penjejak iklan.

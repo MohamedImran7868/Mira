@@ -15,7 +15,7 @@ const useTexts = defineTexts("reset-password", {
     send: "Send the link",
     again: "Send it again",
     back: "Back to sign in",
-    sent: "If that email has an account, a link is on its way. It works for one hour.",
+    sent: "If that email has an account, a link is on its way. It works for 50 minutes. Look in your spam folder too.",
   },
   ms: {
     title: "Tetapkan semula kata laluan",
@@ -25,7 +25,7 @@ const useTexts = defineTexts("reset-password", {
     send: "Hantar pautan",
     again: "Hantar sekali lagi",
     back: "Kembali ke log masuk",
-    sent: "Jika e-mel itu mempunyai akaun, pautan sedang dihantar. Ia berfungsi selama sejam.",
+    sent: "Jika e-mel itu mempunyai akaun, pautan sedang dihantar. Ia berfungsi selama 50 minit. Lihat folder spam juga.",
   },
 });
 

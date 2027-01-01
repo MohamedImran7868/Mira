@@ -1,5 +1,5 @@
 # Privacy notice
-Draft, 28 December 2026. This notice is written for Malaysia's Personal Data Protection Act 2010 (Act 709).
+Draft, 1 January 2027. This notice is written for Malaysia's Personal Data Protection Act 2010 (Act 709).
 
 ## In short
 - Your chats are yours. Admins can't open them, and we don't sell your data or show ads.
@@ -8,7 +8,7 @@ Draft, 28 December 2026. This notice is written for Malaysia's Personal Data Pro
 - What you tell Mira may be about your health. The law calls this sensitive personal data, so we ask for your clear consent first.
 
 ## Who is responsible
-Mira decides how your data is used. Write to imranwork7868@gmail.com with any question, request or complaint.
+Mira decides how your data is used. Write to supportmira5@gmail.com with any question, request or complaint.
 
 ## What we collect
 - **Your account:** name, email, password and, if you add one, a picture. The password is stored in a scrambled form that we can't read.
@@ -74,7 +74,7 @@ Data is encrypted while it travels. Each person can open only their own chats, a
 - Delete your chats or your account.
 - Ask us to send your data to another service, where that is technically possible.
 
-Write to imranwork7868@gmail.com. We answer requests to see or correct data within 21 days, and we don't charge for them. If you're not happy with our answer, you can complain to the Personal Data Protection Commissioner at pdp.gov.my.
+Write to supportmira5@gmail.com. We answer requests to see or correct data within 21 days, and we don't charge for them. If you're not happy with our answer, you can complain to the Personal Data Protection Commissioner at pdp.gov.my.
 
 ## Your browser
 Mira keeps your sign-in and your choices, such as language and look, in your browser so you don't have to choose them again. If you have an account, your choices are saved with it too, so they follow you to other devices. There are no advertising trackers.

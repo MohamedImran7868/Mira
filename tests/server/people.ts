@@ -9,6 +9,7 @@ import type {
   TalkEvent,
   TalkInput,
 } from "../../supabase/functions/_shared/contract/api";
+import { LEGAL_VERSION } from "../../supabase/functions/_shared/contract/limits";
 
 export const SERVER = "http://127.0.0.1:54330";
 const status = execFileSync("npx", ["supabase", "status", "-o", "env"], {
@@ -101,7 +102,7 @@ export const newUser = async (name = "aina"): Promise<Person> => {
     p_name: name,
     p_email: email,
     p_language: "en",
-    p_version: "2026-12-28",
+    p_version: LEGAL_VERSION,
     p_guess_mood: false,
     p_preferences: {},
   });

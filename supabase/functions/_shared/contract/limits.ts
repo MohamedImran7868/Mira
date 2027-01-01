@@ -24,7 +24,7 @@ export const LIMITS = {
 } as const;
 
 /** The version of the privacy notice and terms that people agree to. Change it when the text changes. */
-export const LEGAL_VERSION = "2026-12-28";
+export const LEGAL_VERSION = "2027-01-01";
 
 export const isStrongPassword = (password: string): boolean =>
   password.length >= LIMITS.password.min && password.length <= LIMITS.password.max;

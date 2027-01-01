@@ -1,6 +1,6 @@
 # Emails
 
-Mira sends emails from its own free Gmail account, in two ways:
+Mira sends emails from its own free Gmail account, `supportmira5@gmail.com`, in two ways. The privacy notice and terms give the same address for questions, so check its inbox often.
 
 - **Supabase** sends the sign-up and password emails.
 - **Mira's functions** send admin invitations, reminders and the warning before an unused account is deleted.
