@@ -102,6 +102,27 @@ describe("one person's own things", () => {
     expect(await refusalOf(call(other, "journal", "remove", { id: page.id }))).toBe("not_found");
   });
 
+  it("deletes every chat and nothing else, in one go", async () => {
+    const person = await newUser();
+    const other = await newUser("other");
+    const day = "2026-12-28";
+    await call(person, "moods", "save", { day, mood: 4 });
+    await call(person, "journal", "save", { body: "Slept well", mood: 1 });
+    const { done } = await talk(person, { message: "Hello" });
+    await talk(person, { message: "Hello again" });
+    await call(person, "keepsakes", "save", { messageId: done?.messageId ?? "" });
+    await talk(other, { message: "Hello" });
+    expect(await call(person, "chats", "list", {})).toHaveLength(2);
+
+    await call(person, "chats", "removeAll", {});
+
+    expect(await call(person, "chats", "list", {})).toEqual([]);
+    expect(await call(person, "moods", "list", { from: day, to: day })).toEqual([{ day, mood: 4, source: "tap" }]);
+    expect((await call(person, "journal", "list", { page: 1 })).items).toHaveLength(1);
+    expect(await call(person, "keepsakes", "saved", {})).toHaveLength(1);
+    expect(await call(other, "chats", "list", {})).toHaveLength(1);
+  });
+
   it("accepts a real picture only", async () => {
     const person = await newUser();
     const webp = Buffer.concat([Buffer.from("RIFF\0\0\0\0WEBPVP8 "), Buffer.alloc(40)]).toString("base64");
