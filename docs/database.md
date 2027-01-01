@@ -12,6 +12,7 @@ Postgres 15 on Supabase, in Singapore. Every change to it is a file in [`supabas
 
 ```mermaid
 erDiagram
+  accTitle: How the tables are linked
   auth_users ||--o| user : "is"
   user ||--o| students : "user account"
   user ||--o| admin : "admin account"
@@ -40,6 +41,92 @@ These tables stand alone, without a link to any person: `reply_reports`, `helpli
 ## Tables
 
 ### People
+
+```mermaid
+erDiagram
+  accTitle: Accounts and admins
+  auth_users ||--o| user : "is"
+  user ||--o| students : "user account"
+  user ||--o| admin : "admin account"
+  user ||--o{ backup_codes : "admin keeps"
+  auth_users |o--o{ invitations : "invites or joins"
+  user {
+    uuid userID PK, FK
+    varchar user_email
+    user_role role
+    timestamptz created_at
+    timestamptz updated_at
+    varchar user_image
+    text user_name
+    profile_set isProfile_set
+    timestamptz unused_warned_at
+  }
+  students {
+    uuid studentid PK
+    account_status status
+    uuid userID FK
+    timestamptz created_at
+    timestamptz updated_at
+    text id
+  }
+  admin {
+    uuid adminid PK
+    uuid userID FK
+    timestamptz created_at
+    timestamptz updated_at
+    text admin_contact
+    super_admin super_admin
+    text[] areas
+  }
+  invitations {
+    uuid id PK
+    varchar email
+    varchar status
+    uuid invited_by FK
+    timestamptz sent_at
+    timestamptz accepted_at
+    timestamptz expires_at
+    uuid user_id FK
+    text invited_by_name
+    text[] areas
+    text token_hash
+  }
+  backup_codes {
+    uuid user_id PK, FK
+    text code_hash PK
+    timestamptz used_at
+  }
+```
+
+```mermaid
+erDiagram
+  accTitle: Choices and consent
+  user ||--o| preferences : "chooses"
+  user ||--o{ consents : "gives"
+  preferences {
+    uuid user_id PK, FK
+    text look
+    text language
+    boolean pip
+    boolean effects
+    boolean scene_moving
+    text reply_style
+    text reply_length
+    boolean guess_mood
+    boolean count_me
+    text quick_exit
+    timestamptz updated_at
+  }
+  consents {
+    bigint id PK
+    uuid user_id FK
+    text kind
+    text version
+    text language
+    boolean agreed
+    timestamptz created_at
+  }
+```
 
 **`user`**: one row for each account
 
@@ -108,6 +195,47 @@ These tables stand alone, without a link to any person: `reply_reports`, `helpli
 
 ### Chats
 
+```mermaid
+erDiagram
+  accTitle: Chats, messages and daily use
+  students ||--o{ chatsession : "has"
+  chatsession ||--o{ message : "holds"
+  auth_users ||--o{ chat_usage : "counted a day"
+  chatsession {
+    uuid chatid PK
+    timestamptz start_date
+    timestamptz end_date
+    interval chatduration
+    uuid studentid FK
+    timestamptz created_at
+    timestamptz updated_at
+    text chat_name
+    timestamptz last_message_at
+  }
+  message {
+    uuid messageid PK
+    sender_type sender
+    text message_content
+    timestamptz message_timestamp
+    uuid chatid FK
+    timestamptz created_at
+    text emotion
+    uuid client_id
+    smallint helpful
+    boolean reported
+  }
+  chat_usage {
+    uuid user_id PK, FK
+    date day PK
+    integer messages
+  }
+  guest_usage {
+    text connection PK
+    date day PK
+    integer messages
+  }
+```
+
 **`chatsession`**: one row for each chat of a user
 
 | Column                                   | Type               | Meaning                                  |
@@ -138,6 +266,62 @@ These tables stand alone, without a link to any person: `reply_reports`, `helpli
 
 ### Things people keep
 
+```mermaid
+erDiagram
+  accTitle: Moods, journal and saved replies
+  user ||--o{ moods : "one a day"
+  user ||--o{ journal_pages : "writes"
+  user ||--o{ saved_replies : "keeps"
+  moods {
+    uuid user_id PK, FK
+    date day PK
+    smallint mood
+    text source
+    timestamptz updated_at
+  }
+  journal_pages {
+    uuid id PK
+    uuid user_id FK
+    date day
+    smallint mood
+    text body
+    timestamptz created_at
+  }
+  saved_replies {
+    uuid id PK
+    uuid user_id FK
+    uuid message_id FK
+    text body
+    text chat_name
+    timestamptz created_at
+  }
+```
+
+```mermaid
+erDiagram
+  accTitle: Support card and reminders
+  user ||--o| support_cards : "makes"
+  user ||--o| reminders : "sets"
+  support_cards {
+    uuid user_id PK, FK
+    text[] helps
+    text[] avoid
+    text who
+    text phone
+    text note
+    timestamptz updated_at
+  }
+  reminders {
+    uuid user_id PK, FK
+    boolean is_on
+    time at
+    smallint[] days
+    text purpose
+    date last_sent_on
+    timestamptz updated_at
+  }
+```
+
 | Table           | One row for        | Columns                                                                                                       |
 | --------------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
 | `moods`         | a person and a day | `mood` 1 to 5 (good, okay, low, worried, upset), `source` (`tap` or `guess`)                                  |
@@ -147,6 +331,120 @@ These tables stand alone, without a link to any person: `reply_reports`, `helpli
 | `reminders`     | a person           | `is_on`, `at`, `days` (1 is Monday), `purpose` (`mood`, `journal`, `breathe`), `last_sent_on`                 |
 
 ### What admins look after
+
+```mermaid
+erDiagram
+  accTitle: Feedback, reports and activity
+  students ||--o{ feedback : "sends"
+  auth_users |o--o{ activities : "did"
+  feedback {
+    uuid feedback_id PK
+    text feedback_by
+    feedback_type feedback_category
+    text feedback_message
+    timestamptz timestamp
+    uuid user_Id FK
+    timestamptz created_at
+    varchar feedback_title
+    smallint feedback_rating
+    text[] topics
+    text status
+    boolean strong_words
+    text reply
+    text replied_by
+    timestamptz replied_at
+    timestamptz reply_seen_at
+  }
+  reply_reports {
+    uuid id PK
+    text reason
+    text body
+    timestamptz created_at
+    timestamptz reviewed_at
+    text reviewed_by
+  }
+  activities {
+    integer id PK
+    uuid user_id FK
+    text action_type
+    text entity_type
+    text entity_id
+    text entity_name
+    text message
+    timestamptz created_at
+    text actor_name
+  }
+```
+
+```mermaid
+erDiagram
+  accTitle: Support page
+  library_items ||--o{ library_opens : "opened a day"
+  library_items {
+    uuid id PK
+    text kind
+    text[] topics
+    text contact
+    text title_en
+    text body_en
+    boolean live_en
+    text title_ms
+    text body_ms
+    boolean live_ms
+    text added_by
+    timestamptz created_at
+    timestamptz updated_at
+    timestamptz deleted_at
+    text deleted_by
+  }
+  library_opens {
+    uuid item_id PK, FK
+    date day PK
+    integer opens
+  }
+  helplines {
+    uuid id PK
+    text name
+    text about_en
+    text about_ms
+    text number
+    text whatsapp
+    smallint opens_minute
+    smallint closes_minute
+    smallint position
+    date checked_on
+    text checked_by
+  }
+```
+
+```mermaid
+erDiagram
+  accTitle: Settings, chat starters and festivals
+  settings {
+    boolean only_row PK
+    boolean guests_on
+    integer guest_daily
+    integer user_daily
+    integer guest_pool
+    boolean paused
+    boolean festive_on
+    text notice_en
+    text notice_ms
+    timestamptz protected_until
+    timestamptz updated_at
+  }
+  chat_starters {
+    uuid id PK
+    text text_en
+    text text_ms
+    timestamptz created_at
+  }
+  festive_days {
+    text kind PK
+    date day PK
+    timestamptz checked_at
+  }
+```
 
 | Table           | What it holds                                                                                                                                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -161,6 +459,68 @@ These tables stand alone, without a link to any person: `reply_reports`, `helpli
 | `activities`    | What admins did: `actor_name`, `action_type`, `entity_type`, `entity_name`, `created_at`                                                                                                                                                   |
 
 ### Counts, health and security
+
+```mermaid
+erDiagram
+  accTitle: Counts
+  daily_totals {
+    date day PK
+    integer chats
+    integer guest_chats
+    integer helpful
+    integer unhelpful
+    integer crisis_replies
+  }
+  hourly_messages {
+    date day PK
+    smallint hour PK
+    integer users
+    integer guests
+  }
+  rate_hits {
+    text key PK
+    timestamptz window_start PK
+    integer hits
+  }
+  reply_times {
+    bigint id PK
+    integer took_ms
+    timestamptz created_at
+  }
+```
+
+```mermaid
+erDiagram
+  accTitle: Health, security and copies
+  health_checks {
+    bigint id PK
+    text part
+    text status
+    integer took_ms
+    timestamptz checked_at
+  }
+  security_events {
+    bigint id PK
+    text kind
+    text outcome
+    text account_email
+    text address
+    text place
+    integer hits
+    timestamptz created_at
+    timestamptz last_at
+  }
+  blocked_addresses {
+    text address PK
+    text blocked_by
+    timestamptz blocked_until
+  }
+  content_copies {
+    bigint id PK
+    jsonb content
+    timestamptz created_at
+  }
+```
 
 | Table               | What it holds                                                                                                 |
 | ------------------- | ------------------------------------------------------------------------------------------------------------- |

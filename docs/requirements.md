@@ -37,40 +37,7 @@ An admin account can't chat, and a user account can't open admin pages. Someone 
 
 ## Use cases
 
-```mermaid
-flowchart LR
-  guest([Guest])
-  user([User])
-  admin([Admin])
-  super([Super admin])
-  clock([Clock])
-
-  subgraph Mira
-    help(Get help now)
-    support(Use the Support page)
-    gchat(Chat as a guest)
-    register(Create an account)
-    chat(Chat and keep chats)
-    mood(Note a mood)
-    journal(Write in the journal)
-    keep(Keep replies and a support card)
-    data(Download or delete my data)
-    feedback(Send feedback)
-    numbers(See numbers without names)
-    care(Look after users, feedback and resources)
-    health(See if everything works)
-    team(Manage admins)
-    settings(Change settings)
-    security(React to attacks)
-    jobs(Check health, remind and clean up)
-  end
-
-  guest --- help & support & gchat & register
-  user --- help & support & chat & mood & journal & keep & data & feedback
-  admin --- numbers & care & health
-  super --- team & settings & security
-  clock --- jobs
-```
+![Mira's use cases](diagrams/use-cases.svg)
 
 A super admin can also do everything an admin can.
 

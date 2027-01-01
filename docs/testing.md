@@ -8,6 +8,7 @@ Most of Mira's risk is in who may see what, in counting, and in what happens whe
 
 ```mermaid
 flowchart TB
+  accTitle: Test suites
   static[Types, style and structure<br>every file] --> unit[Unit<br>126 tests in 8 files]
   unit --> server[Server<br>62 tests in 5 files<br>real functions and database]
   server --> browser[Browser<br>86 tests in 6 files<br>the whole system in Chrome]

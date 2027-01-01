@@ -4,46 +4,7 @@ How Mira is put together and why. For details of one part, see [Database](databa
 
 ## The whole system
 
-```mermaid
-flowchart TB
-  person([Guest, user or admin])
-
-  subgraph browser [Browser]
-    site[Mira's site<br>React and TypeScript]
-  end
-
-  vercel[Vercel<br>delivers the site]
-
-  subgraph supabase [Supabase, Singapore]
-    auth[Auth<br>sign-in and codes]
-    functions[Edge Functions<br>Mira's server]
-    db[(Postgres 15)]
-    storage[Storage<br>profile pictures]
-    cron[pg_cron<br>scheduled jobs]
-  end
-
-  ai[Cloudflare Workers AI<br>Gemma 4]
-  robot[Cloudflare Turnstile<br>optional]
-  gmail[Gmail]
-  leaked[Have I Been Pwned]
-  calendar[Google holiday calendar]
-
-  person --> site
-  vercel --> site
-  site -->|stay signed in, phone code| auth
-  site -->|everything else| functions
-  site -->|show pictures| storage
-  functions --> auth
-  functions --> db
-  functions --> storage
-  functions --> ai
-  functions --> robot
-  functions --> gmail
-  functions --> leaked
-  functions --> calendar
-  auth -->|sign-up and password emails| gmail
-  cron -->|with a secret| functions
-```
+![Mira's system architecture](diagrams/architecture.svg)
 
 Mira has three parts of its own: a **site** that runs in the browser, a **server** made of 18 small functions, and a **database**. There is no server to rent or keep up to date. Each part runs on a free plan.
 
@@ -76,6 +37,7 @@ The site follows [Feature-Sliced Design](https://feature-sliced.design). Code si
 
 ```mermaid
 flowchart TB
+  accTitle: Layers of the site
   app[app<br>start, routes, layouts, access, festive effects] --> pages
   pages[pages<br>one folder for each page, most code lives here] --> features
   features[features<br>parts that several pages use] --> shared
@@ -155,6 +117,7 @@ Each folder in `supabase/functions` is one function, and each function has a few
 
 ```mermaid
 flowchart TD
+  accTitle: What the server checks on every request
   request[Request] --> known{Known action?}
   known -->|no| refuse[Refuse with a code]
   known -->|yes| who[Find out who is asking<br>role read from the database]
@@ -197,6 +160,7 @@ Shared parts are in `supabase/functions/_shared`:
 
 ```mermaid
 sequenceDiagram
+  accTitle: A message from a user
   actor P as Person
   participant S as Site
   participant T as talk
@@ -229,6 +193,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
+  accTitle: When someone may be in danger
   message[A message arrives] --> list{Words that<br>suggest danger?}
   list -->|yes| skip[Skip blocks, limits and pause]
   skip --> reply[999 and helplines, in the language of the message]
@@ -247,14 +212,71 @@ No person is told. Mira says so in the privacy notice.
 
 ### A guest chat
 
+```mermaid
+sequenceDiagram
+  accTitle: A message from a guest
+  actor P as Guest
+  participant S as Site
+  participant T as talk
+  participant R as Turnstile
+  participant D as Database
+  participant A as AI
+
+  P->>S: Agrees to the notice and writes a message
+  S->>T: Message, latest lines with their seals, robot check
+  T->>T: Look for words that suggest danger
+  T->>D: Blocked? Too many requests? Are guests allowed now?
+  opt No earlier reply with a true seal, and the robot check is set up
+    T->>R: Is this a person?
+    R-->>T: Yes
+  end
+  T->>D: Take one from the guest's day and the shared pool
+  T->>A: Instructions, latest lines and the message
+  A-->>T: First line: the emotion. Then the reply, piece by piece
+  T-->>S: Each piece of text
+  T->>D: Add to the totals, without any text
+  T-->>S: Done, messages left and a seal for the reply
+  S-->>P: The chat stays in this tab only
+```
+
 The server keeps nothing a guest writes, so the site sends the latest lines along with each message. Each reply carries a **seal**, a code made from the reply and a server secret. The seal shows that a reply really came from Mira. It does two jobs: a guest who has already talked doesn't need a second robot check, and a guest chat can be brought into a new account without anyone putting words in Mira's mouth.
 
 Guests are counted by a scrambled code made from their address and the date. It is deleted the next day.
+
+### Creating an account
+
+```mermaid
+sequenceDiagram
+  accTitle: Creating an account
+  actor P as Person
+  participant S as Site
+  participant F as account
+  participant H as Have I Been Pwned
+  participant U as Supabase Auth
+  participant D as Database
+  participant G as Gmail
+
+  P->>S: Name, email, password and consent
+  S->>F: register
+  F->>F: Consent given? Name allowed? Robot check if it is set up
+  F->>H: First 5 characters of the scrambled password
+  H-->>F: Leaked passwords that start the same
+  F->>U: Sign up
+  U->>G: Email with a link
+  G-->>P: The email
+  F->>D: create_profile: account, choices and consent in one step
+  F-->>S: Done
+  P->>U: Opens the link
+  U-->>P: Email confirmed, back to the sign-in page
+```
+
+If the profile can't be made, the new sign-in is deleted again, so the email isn't taken by an account that doesn't work.
 
 ### Signing in
 
 ```mermaid
 sequenceDiagram
+  accTitle: Signing in
   actor P as Person
   participant S as Site
   participant F as account
@@ -280,7 +302,34 @@ Sign-in goes through Mira's own function, so that guessing can be slowed and see
 ### Inviting an admin
 
 ```mermaid
+sequenceDiagram
+  accTitle: Inviting an admin
+  actor A as Super admin
+  participant S as Site
+  participant T as admin-team
+  participant D as Database
+  participant G as Gmail
+  actor N as New admin
+  participant F as account
+
+  A->>S: Email and areas
+  S->>T: invite
+  T->>D: Has an account? Already invited?
+  T->>D: Save the invitation with a scrambled copy of the link
+  T->>G: Email with the link
+  T-->>S: The link, and whether the email was sent
+  G-->>N: The email
+  N->>S: Opens the link, gives a name and a password
+  S->>F: acceptInvitation
+  F->>D: Is the link still good?
+  F->>D: Make the sign-in and the admin account
+  F-->>S: A session
+  S->>N: Connect your phone
+```
+
+```mermaid
 stateDiagram-v2
+  accTitle: States of an invitation
   [*] --> Waiting: a super admin makes the invitation
   Waiting --> Waiting: new link, the old one stops working
   Waiting --> Accepted: the person joins
@@ -294,6 +343,28 @@ stateDiagram-v2
 Only a scrambled copy of the link is stored. The link itself is shown once to the super admin, so inviting works even when email doesn't.
 
 ### Scheduled jobs
+
+```mermaid
+sequenceDiagram
+  accTitle: A scheduled job, with reminders as the example
+  participant C as pg_cron
+  participant D as Database
+  participant J as jobs
+  participant G as Gmail
+  actor P as Person
+
+  C->>D: run_job, every 15 minutes
+  D->>D: Read the address and the secret from the vault
+  D->>J: reminders, with the secret
+  J->>J: Is the secret right?
+  J->>D: due_reminders, which also marks them as sent
+  D-->>J: Email, purpose and language
+  loop Each person
+    J->>G: Reminder email
+    G-->>P: The email
+  end
+  J-->>D: Done
+```
 
 Postgres runs the schedule and calls the `jobs` function with a secret from its vault. The times are in [Database](database.md#scheduled-jobs). Without the secret the jobs do nothing.
 

@@ -16,6 +16,8 @@ Everything about how Mira works, why it works that way, and how to run it. It de
 
 ## All documents
 
+Each one is also a PDF, with the diagrams drawn, in [`pdf`](pdf).
+
 | Document                                | What is in it                                                                         |
 | --------------------------------------- | ------------------------------------------------------------------------------------- |
 | [Overview](overview.md)                 | The problem, goals, scope, people involved, constraints and glossary                  |
@@ -39,4 +41,5 @@ Everything about how Mira works, why it works that way, and how to run it. It de
 - The code is the truth. If a document and the code disagree, fix the document in the same pull request as the code.
 - Each fact has one home. Other documents link to it. Limits are in [Requirements](requirements.md#business-rules), table details in [Database](database.md), actions in [Server API](api.md).
 - Requirement numbers never change and are never used again. Mark a requirement that is dropped as withdrawn.
-- Diagrams are written in [Mermaid](https://mermaid.js.org), which GitHub draws. Change the text, not a picture.
+- Most diagrams are written in [Mermaid](https://mermaid.js.org), which GitHub draws. Change the text, not a picture. The line `accTitle` is the caption in the PDF. The two in [`diagrams`](diagrams) are SVG files.
+- Run `npm run docs` after changing a document, so its PDF says the same.
