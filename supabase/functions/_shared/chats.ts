@@ -13,12 +13,13 @@ export const toChat = (row: Row): Chat => ({
   lastMessageAt: row.last_message_at,
 });
 
-type Owner = Pick<Caller, "studentId">;
+type Owner = Pick<Caller, "accountId">;
 
 /** Another person's chat looks the same as one that never existed. */
 export const requireOwnChat = async (db: Database, caller: Owner, chatId: string): Promise<Chat> => {
   const row = await maybe(
-    db.from("chatsession").select(CHAT_COLUMNS).eq("chatid", chatId).eq("studentid", caller.studentId).maybeSingle(),
+    db.from("chatsession").select(CHAT_COLUMNS).eq("chatid", chatId).eq("user_account_id", caller.accountId)
+      .maybeSingle(),
   );
   if (!row) throw new MiraError("not_found");
   return toChat(row);
@@ -29,9 +30,9 @@ export type OwnMessage = { id: string; body: string; sender: "human" | "bot"; he
 export const requireOwnMessage = async (db: Database, caller: Owner, messageId: string): Promise<OwnMessage> => {
   const row = await maybe(
     db.from("message").select(
-      `messageid, message_content, sender, helpful, chatsession!inner(${CHAT_COLUMNS}, studentid)`,
+      `messageid, message_content, sender, helpful, chatsession!inner(${CHAT_COLUMNS}, user_account_id)`,
     )
-      .eq("messageid", messageId).eq("chatsession.studentid", caller.studentId).maybeSingle(),
+      .eq("messageid", messageId).eq("chatsession.user_account_id", caller.accountId).maybeSingle(),
   );
   if (!row) throw new MiraError("not_found");
   const chat = [row.chatsession].flat()[0] as Row;

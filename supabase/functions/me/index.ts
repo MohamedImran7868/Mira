@@ -69,9 +69,9 @@ serveActions("me", "signed-in", (action) => {
       maybe(db.from("admin").select("admin_contact").eq("userID", caller.id).maybeSingle()),
       codeState(db, caller),
       hasAgreed(db, caller),
-      caller.studentId
+      caller.accountId
         ? rows(
-          db.from("feedback").select("feedback_id").eq("user_Id", caller.studentId)
+          db.from("feedback").select("feedback_id").eq("user_Id", caller.accountId)
             .not("reply", "is", null).is("reply_seen_at", null),
         )
         : [],

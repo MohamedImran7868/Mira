@@ -141,7 +141,7 @@ describe("one person's own things", () => {
     await call(person, "me", "deleteAccount", {});
     for (const [table, column] of [
       ["user", "userID"],
-      ["students", "userID"],
+      ["user_accounts", "userID"],
       ["journal_pages", "user_id"],
       ["consents", "user_id"],
     ]) {

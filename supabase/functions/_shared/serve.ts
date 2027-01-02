@@ -9,8 +9,8 @@ export type Caller = {
   email: string;
   name: string;
   role: "user" | "admin";
-  /** The database still calls a user account a student. People never see the word. */
-  studentId: string | null;
+  /** The row in user_accounts that chats and feedback belong to. Admins have none. */
+  accountId: string | null;
   isSuperAdmin: boolean;
   areas: Area[];
   /** True once the code from the phone was entered in this sign-in. */
@@ -22,7 +22,7 @@ export type Caller = {
 /** Who may call a function. An area is one part of the admin pages. */
 export type Access = "anyone" | "signed-in" | "user" | "admin" | "super-admin" | Area;
 type CallerFor<A extends Access> = A extends "anyone" ? Caller | null
-  : A extends "user" ? Caller & { studentId: string }
+  : A extends "user" ? Caller & { accountId: string }
   : Caller;
 
 export type Context<A extends Access> = {
@@ -92,19 +92,21 @@ const findCaller = async (req: Request, db: Database): Promise<Caller | null> =>
   // The role comes from the database, because people can change what their own sign-in says.
   const profile = await maybe(
     db.from("user")
-      .select("userID, user_email, user_name, role, students(studentid), admin!admin_userID_fkey1(super_admin, areas)")
+      .select(
+        "userID, user_email, user_name, role, user_accounts(user_account_id), admin!admin_userID_fkey1(super_admin, areas)",
+      )
       .eq("userID", data.user.id)
       .maybeSingle(),
   );
   if (!profile) return null;
-  const student = [profile.students].flat()[0];
+  const account = [profile.user_accounts].flat()[0];
   const admin = [profile.admin].flat()[0];
   return {
     id: profile.userID,
     email: profile.user_email,
     name: profile.user_name ?? "",
     role: profile.role === "admin" ? "admin" : "user",
-    studentId: student?.studentid ?? null,
+    accountId: account?.user_account_id ?? null,
     isSuperAdmin: profile.role === "admin" && admin?.super_admin === "yes",
     areas: admin?.areas ?? [],
     provedByCode: provedByCode(token),
@@ -116,7 +118,7 @@ const isAdminOnly = (access: Access): boolean => !["anyone", "signed-in", "user"
 
 const mayEnter = (caller: Caller, access: Access): boolean => {
   if (access === "signed-in") return true;
-  if (access === "user") return caller.role === "user" && caller.studentId !== null;
+  if (access === "user") return caller.role === "user" && caller.accountId !== null;
   if (caller.role !== "admin") return false;
   if (access === "admin" || caller.isSuperAdmin) return true;
   return access !== "super-admin" && caller.areas.some((area) => area === access);

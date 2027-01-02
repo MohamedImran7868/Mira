@@ -16,20 +16,20 @@ export const collectEverything = async (db: Database, caller: Caller): Promise<R
     maybe(db.from("support_cards").select("helps, avoid, who, phone, note").eq("user_id", caller.id).maybeSingle()),
     maybe(db.from("reminders").select("is_on, at, days, purpose").eq("user_id", caller.id).maybeSingle()),
     mine("consents", "kind, version, language, agreed, created_at", "created_at"),
-    caller.studentId
+    caller.accountId
       ? rows(
         db.from("chatsession").select(
           "chat_name, created_at, message(sender, message_content, message_timestamp, helpful)",
         )
-          .eq("studentid", caller.studentId).order("created_at")
+          .eq("user_account_id", caller.accountId).order("created_at")
           .order("message_timestamp", { referencedTable: "message" }),
       )
       : [],
-    caller.studentId
+    caller.accountId
       ? rows(
         db.from("feedback").select("feedback_rating, feedback_message, created_at, reply").eq(
           "user_Id",
-          caller.studentId,
+          caller.accountId,
         )
           .order("created_at"),
       )

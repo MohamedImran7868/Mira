@@ -10,7 +10,7 @@ const REPLY_LENGTH = 20_000;
 serveActions("chats", "user", (action) => {
   action("list", {}, async ({ db, caller }) => {
     const chats = await rows(
-      db.from("chatsession").select(CHAT_COLUMNS).eq("studentid", caller.studentId)
+      db.from("chatsession").select(CHAT_COLUMNS).eq("user_account_id", caller.accountId)
         .order("last_message_at", { ascending: false }).limit(500),
     );
     return chats.map(toChat);
@@ -108,7 +108,7 @@ serveActions("chats", "user", (action) => {
     }
     const chat = await rows(
       db.from("chatsession").insert({
-        studentid: caller.studentId,
+        user_account_id: caller.accountId,
         chat_name: isCrisis(first.text) ? "" : nameFrom(first.text),
       }).select("chatid").single(),
     );

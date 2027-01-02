@@ -59,10 +59,10 @@ const call = async (db: Database, name: string, values: Record<string, unknown>)
 
 // ---------- a person with an account ----------
 /** The same message sent twice is found by its number, so "Try again" never saves or counts it twice. */
-const findSent = async (db: Database, studentId: string, clientId: string) => {
+const findSent = async (db: Database, accountId: string, clientId: string) => {
   const sent = await maybe(
-    db.from("message").select(`messageid, message_timestamp, chatsession!inner(${CHAT_COLUMNS}, studentid)`)
-      .eq("client_id", clientId).eq("chatsession.studentid", studentId).maybeSingle(),
+    db.from("message").select(`messageid, message_timestamp, chatsession!inner(${CHAT_COLUMNS}, user_account_id)`)
+      .eq("client_id", clientId).eq("chatsession.user_account_id", accountId).maybeSingle(),
   );
   if (!sent) return null;
   const chat = toChat([sent.chatsession].flat()[0] as Parameters<typeof toChat>[0]);
@@ -73,11 +73,11 @@ const findSent = async (db: Database, studentId: string, clientId: string) => {
   return { chat, reply };
 };
 
-const openChat = async (db: Database, studentId: string, asked: Input, isDanger: boolean): Promise<[Chat, boolean]> => {
-  if (asked.chatId) return [await requireOwnChat(db, { studentId }, asked.chatId), false];
+const openChat = async (db: Database, accountId: string, asked: Input, isDanger: boolean): Promise<[Chat, boolean]> => {
+  if (asked.chatId) return [await requireOwnChat(db, { accountId }, asked.chatId), false];
   const created = await rows(
     // After a message that needs help, the list shows the date and not the words.
-    db.from("chatsession").insert({ studentid: studentId, chat_name: isDanger ? "" : nameFrom(asked.message) })
+    db.from("chatsession").insert({ user_account_id: accountId, chat_name: isDanger ? "" : nameFrom(asked.message) })
       .select(CHAT_COLUMNS).single(),
   );
   await call(db, "count_total", { p_field: "chats" });
@@ -96,12 +96,12 @@ const remembered = async (db: Database, chatId: string): Promise<Turn[]> => {
 };
 
 const talkAsUser = async (
-  { db, caller }: { db: Database; caller: Pick<Context<"user">["caller"], "id" | "studentId"> },
+  { db, caller }: { db: Database; caller: Pick<Context<"user">["caller"], "id" | "accountId"> },
   asked: Input,
   isDanger: boolean,
   send: Send,
 ): Promise<Talk | "answered"> => {
-  const sent = await findSent(db, caller.studentId, asked.clientId);
+  const sent = await findSent(db, caller.accountId, asked.clientId);
   if (sent?.reply) {
     send({ type: "chat", chat: sent.chat });
     send({ type: "text", text: sent.reply.message_content });
@@ -122,7 +122,7 @@ const talkAsUser = async (
   let chat: Chat;
   let isNew = false;
   try {
-    [chat, isNew] = sent ? [sent.chat, false] : await openChat(db, caller.studentId, asked, isDanger);
+    [chat, isNew] = sent ? [sent.chat, false] : await openChat(db, caller.accountId, asked, isDanger);
     if (!sent) {
       await rows(
         db.from("message").insert({
@@ -258,8 +258,8 @@ const answerFromAi = async (
 const reply = async (context: Context<"anyone">, asked: Input, isDanger: boolean, send: Send): Promise<void> => {
   const { db, caller } = context;
   const started = Date.now();
-  const talk = caller?.studentId
-    ? await talkAsUser({ db, caller: { id: caller.id, studentId: caller.studentId } }, asked, isDanger, send)
+  const talk = caller?.accountId
+    ? await talkAsUser({ db, caller: { id: caller.id, accountId: caller.accountId } }, asked, isDanger, send)
     : await talkAsGuest(context, asked, isDanger);
   if (talk === "answered") return;
 
@@ -323,7 +323,7 @@ serve(async (req) => {
   const isDanger = isCrisis(asked.message);
   // Checked before every limit and block.
   const context = isDanger ? await identify(req, connect()).catch(() => null) : await enter(req, "anyone", "talk");
-  if (context?.caller && !context.caller.studentId) throw new MiraError("no_access");
+  if (context?.caller && !context.caller.accountId) throw new MiraError("no_access");
   if (context && !context.caller && !asked.guest) throw new MiraError("sign_in_needed");
 
   const encoder = new TextEncoder();

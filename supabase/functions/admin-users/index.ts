@@ -7,7 +7,7 @@ serveActions("admin-users", "users", (action) => {
   action("list", { page: pageNumber, search: optionalText(100) }, ({ db, input }) => {
     const words = searchable(input.search);
     let query = db.from("user").select("userID, user_name, user_email, created_at", { count: "exact" })
-      .eq("role", "student").order("created_at", { ascending: false });
+      .eq("role", "user").order("created_at", { ascending: false });
     if (words) query = query.or(`user_name.ilike.%${words}%,user_email.ilike.%${words}%`);
     return readPage(query, input.page, (row) => ({
       id: row.userID,
@@ -20,7 +20,7 @@ serveActions("admin-users", "users", (action) => {
   // Deleting the sign-in deletes everything that belongs to the person with it.
   action("remove", { id }, async ({ db, caller, input }) => {
     const person = await maybe(
-      db.from("user").select("user_name, user_image").eq("userID", input.id).eq("role", "student").maybeSingle(),
+      db.from("user").select("user_name, user_image").eq("userID", input.id).eq("role", "user").maybeSingle(),
     );
     if (!person) throw new MiraError("not_found");
     if (person.user_image !== "Default_pfp.jpg") {

@@ -35,5 +35,12 @@ alter table public.feedback drop column topics, drop column status, drop column 
 alter table public.activities drop column actor_name;
 alter table public.invitations drop column invited_by_name, drop column areas, drop column token_hash;
 drop index if exists public.message_chat, public.message_day, public.feedback_writer, public.feedback_day,
-  public.resources_admin, public.students_user, public.user_joined, public.invitations_inviter,
+  public.resources_admin, public.user_accounts_user, public.user_joined, public.invitations_inviter,
   public.invitations_user, public.activities_user;
+
+-- The names that 20270102070000_students_become_users.sql changed.
+alter type public.user_role rename value 'user' to 'student';
+alter table public.user_accounts rename column user_account_id to studentid;
+alter table public.user_accounts rename to students;
+alter table public.chatsession rename column user_account_id to studentid;
+-- Then put is_student(), get_student_id() and update_daily_statistics() back from 20250401000000_baseline.sql.
