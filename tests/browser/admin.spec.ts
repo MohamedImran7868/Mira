@@ -67,10 +67,14 @@ test("a search for users survives going to page 2, and deleting asks first", asy
 test("feedback can be filtered from page 2, and answered", async ({ page, openAs }) => {
   const word = `word${mark()}`;
   const person = await newUser("Hafiz");
-  const { data: owner } = await database.from("students").select("studentid").eq("userID", person.id).single();
+  const { data: owner } = await database
+    .from("user_accounts")
+    .select("user_account_id")
+    .eq("userID", person.id)
+    .single();
   const { error } = await database.from("feedback").insert(
     Array.from({ length: 11 }, (_, index) => ({
-      user_Id: owner?.studentid,
+      user_Id: owner?.user_account_id,
       feedback_category: "general",
       feedback_message: `${word} ${index}`,
       feedback_rating: 3,
