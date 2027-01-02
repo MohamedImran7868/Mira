@@ -38,7 +38,7 @@ drop index if exists public.message_chat, public.message_day, public.feedback_wr
   public.resources_admin, public.user_accounts_user, public.user_joined, public.invitations_inviter,
   public.invitations_user, public.activities_user;
 
--- The names that 20270102070000_students_become_users.sql changed.
+-- The names that 20270102080818_students_become_users.sql changed.
 alter type public.user_role rename value 'user' to 'student';
 alter table public.user_accounts rename column user_account_id to studentid;
 alter table public.user_accounts rename to students;
