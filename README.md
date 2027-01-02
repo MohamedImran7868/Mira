@@ -34,7 +34,7 @@ supabase/
   functions/             The server. Each folder is one function
   functions/_shared/contract/   Types, limits and error codes that the site and the server share
 tests/                   unit, server and browser
-docs/                    Requirements, design, guides, putting it live, and more
+docs/                    Requirements, system design, testing and operations, and the user manual
 ```
 
 Read [DESIGN.md](DESIGN.md) before changing how something looks. Everything else, from the requirements to the guides for users and admins, is in the [documentation](docs/README.md).
@@ -76,4 +76,4 @@ GitHub runs all of these on every pull request, and looks for unsafe packages ev
 - **The privacy notice or the terms:** edit the files in `src/features/legal/content`, run `npm run legal` for the PDFs, and change `LEGAL_VERSION` so that people are asked to agree again.
 - **The database:** add a file with `npx supabase migration new <name>`. Never edit an old one.
 
-To put a new version online, follow [docs/going-live.md](docs/going-live.md).
+To put a new version online, follow [Releasing Mira](docs/testing-and-operations.md#releasing-mira).
