@@ -17,7 +17,8 @@ const NOT_THE_DAY = /\b(eve|holiday|observed|second day|day 2|joint|in lieu)\b/i
 export const findFestivals = (calendar: string, from: string): { kind: FestivalKind; day: string }[] => {
   const first = new Map<string, { kind: FestivalKind; day: string }>();
   for (const event of calendar.split("BEGIN:VEVENT").slice(1)) {
-    const name = event.match(/^SUMMARY:(.*)$/m)?.[1].trim() ?? "";
+    // Google marks Deepavali itself as a "(regional holiday)", because Sarawak doesn't have the day off.
+    const name = event.match(/^SUMMARY:(.*)$/m)?.[1].replace("(regional holiday)", "").trim() ?? "";
     const date = event.match(/^DTSTART(?:;VALUE=DATE)?:(\d{4})(\d{2})(\d{2})/m);
     const kind = NAMES.find(([pattern]) => pattern.test(name))?.[1];
     if (!date || !kind || NOT_THE_DAY.test(name)) continue;
