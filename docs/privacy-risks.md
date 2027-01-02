@@ -1,4 +1,4 @@
-# Privacy risks
+# Privacy Risk Assessment
 
 A draft assessment of what could go wrong for the people who use Mira, and what is in place. Look at it again when Mira collects something new or changes a service. It needs a check by someone who knows Malaysian data protection law.
 
@@ -17,4 +17,4 @@ Mira holds what people write about their feelings and health. The law calls that
 | Data is kept too long                     | Unused accounts go after two years, attack logs after 30 days, guest counts after a day |                                                                                             |
 | Data leaves Malaysia                      | The notice names each service, and people agree before the first message                | A check that each service's contract is good enough                                         |
 
-If something does go wrong, follow [data-leak.md](data-leak.md).
+If something does go wrong, follow [Data Breach Response Plan](data-leak.md).

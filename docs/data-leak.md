@@ -1,4 +1,4 @@
-# If data may have leaked
+# Data Breach Response Plan
 
 Follow this when a key, an account or people's data may be in the wrong hands. Keep a list of what you did and when.
 

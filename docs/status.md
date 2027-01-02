@@ -1,4 +1,4 @@
-# Status and history
+# Project Status and History
 
 Where Mira stands on 1 January 2027. Update this page when something on it is done.
 
@@ -25,19 +25,19 @@ Where Mira stands on 1 January 2027. Update this page when something on it is do
 | Admins and chats | Admins could read them           | Admins can't open them                                      |
 | Access to data   | Partly straight from the browser | Through server functions                                    |
 | Admin sign-in    | Password                         | Password and a code from the phone                          |
-| Code             | JavaScript                       | TypeScript, with 274 automatic tests                        |
+| Code             | JavaScript                       | TypeScript, with 275 automatic tests                        |
 
 ## Still open
 
-| What                                                                                     | Why it matters                                                     |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Last step of [Going live](going-live.md): remove the first version's functions and rules | Less to look after, and one way in to the data                     |
-| Update Postgres in Supabase, after a full copy                                           | Security updates are waiting                                       |
-| A fluent speaker checks the Malay texts, mainly the words that suggest danger            | A missed message matters most there                                |
-| A legal check of the privacy notice, terms and [privacy risks](privacy-risks.md)         | They are drafts                                                    |
-| Keys for the robot check (Cloudflare Turnstile)                                          | Without them, only the limits slow robots down                     |
-| Resources for the Support page                                                           | The ones from the first version were lost, and the page needs some |
-| See the daily job and the festival calendar work on the live site                        | They run for the first time on 2 January 2027                      |
+| What                                                                                        | Why it matters                                                     |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Last step of [Release Guide](going-live.md): remove the first version's functions and rules | Less to look after, and one way in to the data                     |
+| Update Postgres in Supabase, after a full copy                                              | Security updates are waiting                                       |
+| A fluent speaker checks the Malay texts, mainly the words that suggest danger               | A missed message matters most there                                |
+| A legal check of the privacy notice, terms and [Privacy Risk Assessment](privacy-risks.md)  | They are drafts                                                    |
+| Keys for the robot check (Cloudflare Turnstile)                                             | Without them, only the limits slow robots down                     |
+| Resources for the Support page                                                              | The ones from the first version were lost, and the page needs some |
+| See the daily job and the festival calendar work on the live site                           | They run for the first time on 2 January 2027                      |
 
 ## Known differences
 
@@ -51,7 +51,7 @@ Found while writing this documentation, by comparing the code with what Mira tel
 
 ## Known limits
 
-- Until the last step of [Going live](going-live.md) is done, the first version's functions and database rules are still in place beside the new ones. The new site doesn't use them. Only after that step is the server the one way in to every table, for admins too.
+- Until the last step of [Release Guide](going-live.md) is done, the first version's functions and database rules are still in place beside the new ones. The new site doesn't use them. Only after that step is the server the one way in to every table, for admins too.
 - About 600 AI replies a day for everyone together. Only the guests' share is enforced, so users could use up the rest.
 - Emails may land in spam until Mira has its own domain.
 - Nobody is told when a part of Mira goes down. Someone has to look at the Health page.

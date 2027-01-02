@@ -1,4 +1,4 @@
-# Emails
+# Email Setup Guide
 
 Mira sends emails from its own free Gmail account, `supportmira5@gmail.com`, in two ways. The privacy notice and terms give the same address for questions, so check its inbox often.
 

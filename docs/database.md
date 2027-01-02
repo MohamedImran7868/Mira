@@ -1,4 +1,4 @@
-# Database
+# Database Design
 
 Postgres 15 on Supabase, in Singapore. Every change to it is a file in [`supabase/migrations`](../supabase/migrations), in order. This page explains the structure. The files are the exact truth.
 
@@ -6,7 +6,7 @@ Postgres 15 on Supabase, in Singapore. Every change to it is a file in [`supabas
 
 - A user account has the role `student`, and its chats belong to a row in `students`. The word is left from the first version. People never see it.
 - Some old columns have capitals, such as `"userID"` and `"user_Id"`, and need quotes in SQL. New ones don't.
-- `resources` and `statistics_history` belong to the first version. Nothing uses them now, and the last step of [Going live](going-live.md) removes them.
+- `resources` and `statistics_history` belong to the first version. Nothing uses them now, and the last step of [Release Guide](going-live.md) removes them.
 
 ## Relationships
 
@@ -539,7 +539,7 @@ Profile pictures are in the storage bucket `profile-picture`. Anyone who knows t
 
 ## Who can reach the tables
 
-Every table has row level security turned on. The tables added for version 2 have no rules for browsers at all, so only the server functions can reach them. The tables of the first version keep their old rules until the last step of [Going live](going-live.md) removes them.
+Every table has row level security turned on. The tables added for version 2 have no rules for browsers at all, so only the server functions can reach them. The tables of the first version keep their old rules until the last step of [Release Guide](going-live.md) removes them.
 
 ## Database functions
 
@@ -574,7 +574,7 @@ Work that must be counted exactly or finish as a whole runs inside the database.
 | `mira-weekly`    | 12:30am on Monday | Copies admin content                                                               |
 | `mira-monthly`   | 1am on the 2nd    | Deletes accounts that were warned 30 days ago, then warns other unused accounts    |
 
-The schedule itself is written in UTC. Two older jobs, `update-daily-stats` and an hourly one for invitations, belong to the first version and go with the last step of [Going live](going-live.md).
+The schedule itself is written in UTC. Two older jobs, `update-daily-stats` and an hourly one for invitations, belong to the first version and go with the last step of [Release Guide](going-live.md).
 
 ## How long data is kept
 

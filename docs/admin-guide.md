@@ -1,4 +1,4 @@
-# Admin guide
+# Admin Guide
 
 For admins and super admins. What you can open depends on the areas a super admin gave you. You never see anyone's chats, moods, journal or support card.
 
@@ -52,7 +52,7 @@ A change reaches Get help now, Support and the crisis reply at once, so a wrong 
 
 ## Health (area: Health)
 
-Shows whether the website, sign-in, database, AI and email work now and over the last 24 hours. If something stays down, tell the maintainer. [Operations](operations.md#when-something-goes-wrong) has the likely reasons.
+Shows whether the website, sign-in, database, AI and email work now and over the last 24 hours. If something stays down, tell the maintainer. [Operations Guide](operations.md#when-something-goes-wrong) has the likely reasons.
 
 ## Super admins only
 
@@ -71,7 +71,7 @@ Lists attempts to attack Mira in the last 30 days: what, when, from which connec
 - **Block** stops a connection for 7 days. Others on the same Wi-Fi are blocked too. Help for people in danger still works from there.
 - **Under attack?** turns on protected mode for an hour. Guest chat and new accounts pause, and people with an account can keep chatting.
 
-If data may have leaked, follow [If data may have leaked](data-leak.md) at once.
+If data may have leaked, follow [Data Breach Response Plan](data-leak.md) at once.
 
 ### Settings
 

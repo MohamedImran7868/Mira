@@ -1,6 +1,6 @@
-# Security and privacy
+# Security and Privacy
 
-What Mira protects, from whom, and how. Two other documents belong to this one: [Privacy risks](privacy-risks.md) and [If data may have leaked](data-leak.md).
+What Mira protects, from whom, and how. Two other documents belong to this one: [Privacy Risk Assessment](privacy-risks.md) and [Data Breach Response Plan](data-leak.md).
 
 ## What needs protecting
 
@@ -68,7 +68,7 @@ The attack log is for seeing, not for stopping. Nothing depends on Mira noticing
 | Jobs secret, for the schedule                                       | The database vault as well         |
 | Supabase publishable key                                            | The site. It is meant to be public |
 
-Never put a secret in the code, a document, a pull request or a chat. If one gets out, make a new one and switch the old one off. See [If data may have leaked](data-leak.md).
+Never put a secret in the code, a document, a pull request or a chat. If one gets out, make a new one and switch the old one off. See [Data Breach Response Plan](data-leak.md).
 
 ## Privacy by design
 
@@ -90,7 +90,7 @@ Never put a secret in the code, a document, a pull request or a chat. If one get
 | Kept no longer than needed       | Clean-up every day                                                                                  |
 | Correct data                     | People change their own name and picture, and write to the address in the notice for the rest       |
 | Access to one's own data         | Download in Profile, and by email within 21 days                                                    |
-| Report of a leak                 | [If data may have leaked](data-leak.md): 72 hours for the Commissioner, then 7 days for people      |
+| Report of a leak                 | [Data Breach Response Plan](data-leak.md): 72 hours for the Commissioner, then 7 days for people    |
 
 This is a reading by the makers of Mira, not legal advice. The notice, the terms and this list still need a check by someone who knows the law.
 

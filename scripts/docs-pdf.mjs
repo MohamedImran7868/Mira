@@ -3,6 +3,7 @@
 import { chromium } from "@playwright/test";
 import { Marked } from "marked";
 import { mkdir, readdir, readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 const docs = new URL("docs/", root);
@@ -21,17 +22,21 @@ const anchor = (html) =>
     .replace(/[^\p{L}\p{N}\s_-]/gu, "")
     .replace(/\s/g, "-");
 
+/** A document is called after its title, such as "Mira Database Design.pdf". */
+const fileOf = (title) => `Mira ${title}.pdf`;
+const titleOf = (markdown) => markdown.match(/^# (.+)$/m)[1];
+
 /** All links go to GitHub, so they work wherever the PDF is opened: to the other PDFs and to the code. */
-const linkTo = (href) => {
+const linkTo = (href, titles) => {
   if (/^(https?:|mailto:|#)/.test(href)) return href;
   const { pathname, hash } = new URL(href, docs);
   const path = decodeURIComponent(pathname.slice(root.pathname.length));
   if (/^docs\/[\w-]+\.md$/.test(path) && path !== "docs/README.md")
-    return `${REPOSITORY}docs/pdf/${path.slice(5, -3)}.pdf`;
+    return `${REPOSITORY}docs/pdf/${encodeURIComponent(fileOf(titles.get(path.slice(5, -3))))}`;
   return REPOSITORY + path + hash;
 };
 
-const toHtml = async (markdown) => {
+const toHtml = async (markdown, titles) => {
   const headings = [];
   const pictures = new Map();
   for (const [, path] of markdown.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
@@ -49,7 +54,7 @@ const toHtml = async (markdown) => {
       return `<h${depth} id="${id}">${html}</h${depth}>`;
     },
     link({ href, tokens }) {
-      return `<a href="${linkTo(href)}">${this.parser.parseInline(tokens)}</a>`;
+      return `<a href="${linkTo(href, titles)}">${this.parser.parseInline(tokens)}</a>`;
     },
     // A picture stands alone in its paragraph, and a figure can't be inside one.
     paragraph({ tokens }) {
@@ -127,15 +132,17 @@ const edge = (left, right) =>
 
 const wanted = process.argv.slice(2);
 const files = (await readdir(docs)).filter((file) => file.endsWith(".md") && file !== "README.md");
-const names = files.map((file) => file.slice(0, -3)).filter((name) => !wanted.length || wanted.includes(name));
+const all = files.map((file) => file.slice(0, -3));
+const titles = new Map(await Promise.all(all.map(async (name) => [name, titleOf(await read(`docs/${name}.md`))])));
+const names = all.filter((name) => !wanted.length || wanted.includes(name));
 const font = await read("src/app/styles/figtree.woff2", "base64");
 const logo = await read("public/logo.svg");
 await mkdir(new URL("pdf/", docs), { recursive: true });
 const browser = await chromium.launch();
 for (const name of names) {
   const markdown = await read(`docs/${name}.md`);
-  const title = markdown.match(/^# (.+)$/m)[1];
-  const { body, headings } = await toHtml(markdown.replace(/^# .+$/m, ""));
+  const title = titles.get(name);
+  const { body, headings } = await toHtml(markdown.replace(/^# .+$/m, ""), titles);
   const contents = headings.map(
     ({ id, html, depth }) => `<a href="#${id}"${depth === 3 ? ' class="inner"' : ""}>${html}</a>`,
   );
@@ -151,7 +158,7 @@ for (const name of names) {
     await window.mermaid.run({ querySelector: ".diagram" });
   }, DIAGRAMS);
   await page.pdf({
-    path: new URL(`pdf/${name}.pdf`, docs).pathname,
+    path: fileURLToPath(new URL(`pdf/${encodeURIComponent(fileOf(title))}`, docs)),
     format: "A4",
     margin: { top: "20mm", bottom: "18mm", left: "18mm", right: "18mm" },
     displayHeaderFooter: true,

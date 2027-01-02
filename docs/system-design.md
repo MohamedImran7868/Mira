@@ -1,6 +1,6 @@
-# System design
+# System Design
 
-How Mira is put together and why. For details of one part, see [Database](database.md), [Server API](api.md) and [Security and privacy](security.md).
+How Mira is put together and why. For details of one part, see [Database Design](database.md), [Server API Reference](api.md) and [Security and Privacy](security.md).
 
 ## The whole system
 
@@ -27,7 +27,7 @@ Three rules hold it together:
 | Database    | Postgres 15 with pg_cron, pg_net and Vault    | Limits and jobs run inside the database, in one step                                         |
 | AI          | `gemma-4-26b-a4b-it` on Cloudflare Workers AI | Free each day, speaks English and Malay, and Cloudflare says it doesn't train on the content |
 | Email       | Nodemailer and Gmail                          | Free, without a domain                                                                       |
-| Tests       | Vitest, Playwright, axe                       | See [Testing](testing.md)                                                                    |
+| Tests       | Vitest, Playwright, axe                       | See [Test Plan and Results](testing.md)                                                      |
 
 ## The site
 
@@ -366,7 +366,7 @@ sequenceDiagram
   J-->>D: Done
 ```
 
-Postgres runs the schedule and calls the `jobs` function with a secret from its vault. The times are in [Database](database.md#scheduled-jobs). Without the secret the jobs do nothing.
+Postgres runs the schedule and calls the `jobs` function with a secret from its vault. The times are in [Database Design](database.md#scheduled-jobs). Without the secret the jobs do nothing.
 
 ## Design decisions
 
@@ -380,5 +380,5 @@ Postgres runs the schedule and calls the `jobs` function with a secret from its 
 | Guests aren't saved, not even as hidden accounts       | The most private choice, and nothing to clean up                                                                                       | The site has to carry the chat                                 |
 | Errors are codes                                       | The same failure reads well in both languages, and nothing technical reaches people                                                    | A new failure needs a code and two sentences                   |
 | Soft limits by free allowance, set in Settings         | Super admins can react without a release                                                                                               | The estimate of 600 replies a day has to be kept right by hand |
-| `student` stays in the database                        | Renaming would have broken the old site while both ran side by side                                                                    | A word to explain, once, in [Database](database.md)            |
+| `student` stays in the database                        | Renaming would have broken the old site while both ran side by side                                                                    | A word to explain, once, in [Database Design](database.md)     |
 | Gmail instead of an email service                      | Free, and works without a domain                                                                                                       | About 500 emails a day, and some land in spam                  |

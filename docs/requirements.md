@@ -1,4 +1,4 @@
-# Requirements
+# Software Requirements Specification
 
 What Mira must do, how well, and how each point is checked. This is Mira's software requirements specification.
 
@@ -12,7 +12,7 @@ What Mira must do, how well, and how each point is checked. This is Mira's softw
 - Malaysia's Personal Data Protection Act (PDPA)
 - What the services Mira runs on allow for free
 
-The requirements were written down after the rebuild, from those decisions and the finished code. They describe version 2.0 as it is. Anything wanted but not built is under [Status and history](status.md).
+The requirements were written down after the rebuild, from those decisions and the finished code. They describe version 2.0 as it is. Anything wanted but not built is under [Project Status and History](status.md).
 
 **How to read a requirement**
 
@@ -22,7 +22,7 @@ Each has a number that never changes. The priority says how much Mira depends on
 - **Should:** important, but Mira would still be useful without it.
 - **Could:** makes Mira nicer.
 
-The last column says how it is checked. `server/talk`, `browser/chat` and `unit/crisis` are test files under [tests](../tests). "By hand" means that no automatic test covers it. See [Testing](testing.md).
+The last column says how it is checked. `server/talk`, `browser/chat` and `unit/crisis` are test files under [tests](../tests). "By hand" means that no automatic test covers it. See [Test Plan and Results](testing.md).
 
 ## Who uses Mira
 
@@ -249,7 +249,7 @@ A super admin can also do everything an admin can.
 | Number | Requirement                                                                                                 | Priority | Checked by            |
 | ------ | ----------------------------------------------------------------------------------------------------------- | -------- | --------------------- |
 | JOB-1  | Mira checks its own health every five minutes, and its mailbox every half hour                              | Should   | `server/jobs`         |
-| JOB-2  | Mira deletes old data every day, by the rules in [Database](database.md#how-long-data-is-kept)              | Must     | `server/jobs` in part |
+| JOB-2  | Mira deletes old data every day, by the rules in [Database Design](database.md#how-long-data-is-kept)       | Must     | `server/jobs` in part |
 | JOB-3  | Mira corrects the dates of festivals from a public calendar every day                                       | Could    | `server/jobs` in part |
 | JOB-4  | An account unused for two years is deleted 30 days after a warning by email, and never without that warning | Must     | `server/jobs` in part |
 | JOB-5  | Mira keeps a weekly copy of resources, helplines, chat starters and settings for 90 days                    | Should   | `server/jobs` in part |
@@ -258,29 +258,29 @@ A super admin can also do everything an admin can.
 
 ## Non-functional requirements
 
-| Number | Kind            | Requirement                                                                                                                                                                    | Checked by                                |
-| ------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
-| NFR-1  | Security        | The site reaches data only through server functions that check who is asking. Tables are closed to browsers, the older ones after the last step of [Going live](going-live.md) | `server/access`, the database rules       |
-| NFR-2  | Security        | Every input is checked for type, length and unknown fields before it is used                                                                                                   | `server/access`                           |
-| NFR-3  | Security        | One person or connection can send at most 180 requests a minute                                                                                                                | `server/access`                           |
-| NFR-4  | Security        | The site allows scripts only from itself and Cloudflare's robot check, and can't be shown inside another site                                                                  | `browser/every-page`                      |
-| NFR-5  | Security        | No dependency with a known high or critical fault                                                                                                                              | `npm audit`, each pull request and weekly |
-| NFR-6  | Privacy         | What people type is never written to a log. Logs hold names of errors and codes only                                                                                           | Code review                               |
-| NFR-7  | Privacy         | The AI service gets the messages of the chat and the reply style, never a name or an email from the account                                                                    | Code review                               |
-| NFR-8  | Privacy         | Consent is recorded with its kind, version, language and time. Mood guesses have their own consent                                                                             | `server/accounts`                         |
-| NFR-9  | Accessibility   | Every page passes the automatic WCAG 2.2 A and AA checks, on a computer by day in English and on a phone at night in Bahasa Melayu                                             | `browser/every-page`                      |
-| NFR-10 | Accessibility   | No page scrolls sideways or hides its menu from 50% to 400% browser zoom                                                                                                       | `browser/zoom`                            |
-| NFR-11 | Accessibility   | Motion stops when the device asks for less motion                                                                                                                              | By hand                                   |
-| NFR-12 | Responsiveness  | Every page works from 360 pixels wide                                                                                                                                          | `browser/every-page`                      |
-| NFR-13 | Performance     | Each page is its own download. Likely next pages are fetched while the browser is idle                                                                                         | Code review                               |
-| NFR-14 | Performance     | Nothing waits for ever: 20 seconds for a request and 45 seconds of silence in a reply, then a clear message                                                                    | `unit/talk` in part                       |
-| NFR-15 | Reliability     | Get help now and the crisis reply work without the database, with built-in helplines                                                                                           | By hand                                   |
-| NFR-16 | Reliability     | A reply is finished and saved even if the person closes the page                                                                                                               | By hand                                   |
-| NFR-17 | Correctness     | Days, limits and reminders follow Malaysian time                                                                                                                               | `unit/time`                               |
-| NFR-18 | Maintainability | The site and the server share one set of types, limits and error codes. A text missing in one language stops the build                                                         | Type check                                |
-| NFR-19 | Maintainability | Code style, structure, types and all tests pass before a change is merged                                                                                                      | GitHub Actions                            |
-| NFR-20 | Cost            | Mira runs on the free plans of Vercel, Supabase, Cloudflare and Gmail                                                                                                          | Operations                                |
-| NFR-21 | Compliance      | Mira follows the PDPA: notice in both languages, consent, access, correction, deletion and steps after a leak                                                                  | Needs a legal check                       |
+| Number | Kind            | Requirement                                                                                                                                                                       | Checked by                                |
+| ------ | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| NFR-1  | Security        | The site reaches data only through server functions that check who is asking. Tables are closed to browsers, the older ones after the last step of [Release Guide](going-live.md) | `server/access`, the database rules       |
+| NFR-2  | Security        | Every input is checked for type, length and unknown fields before it is used                                                                                                      | `server/access`                           |
+| NFR-3  | Security        | One person or connection can send at most 180 requests a minute                                                                                                                   | `server/access`                           |
+| NFR-4  | Security        | The site allows scripts only from itself and Cloudflare's robot check, and can't be shown inside another site                                                                     | `browser/every-page`                      |
+| NFR-5  | Security        | No dependency with a known high or critical fault                                                                                                                                 | `npm audit`, each pull request and weekly |
+| NFR-6  | Privacy         | What people type is never written to a log. Logs hold names of errors and codes only                                                                                              | Code review                               |
+| NFR-7  | Privacy         | The AI service gets the messages of the chat and the reply style, never a name or an email from the account                                                                       | Code review                               |
+| NFR-8  | Privacy         | Consent is recorded with its kind, version, language and time. Mood guesses have their own consent                                                                                | `server/accounts`                         |
+| NFR-9  | Accessibility   | Every page passes the automatic WCAG 2.2 A and AA checks, on a computer by day in English and on a phone at night in Bahasa Melayu                                                | `browser/every-page`                      |
+| NFR-10 | Accessibility   | No page scrolls sideways or hides its menu from 50% to 400% browser zoom                                                                                                          | `browser/zoom`                            |
+| NFR-11 | Accessibility   | Motion stops when the device asks for less motion                                                                                                                                 | By hand                                   |
+| NFR-12 | Responsiveness  | Every page works from 360 pixels wide                                                                                                                                             | `browser/every-page`                      |
+| NFR-13 | Performance     | Each page is its own download. Likely next pages are fetched while the browser is idle                                                                                            | Code review                               |
+| NFR-14 | Performance     | Nothing waits for ever: 20 seconds for a request and 45 seconds of silence in a reply, then a clear message                                                                       | `unit/talk` in part                       |
+| NFR-15 | Reliability     | Get help now and the crisis reply work without the database, with built-in helplines                                                                                              | By hand                                   |
+| NFR-16 | Reliability     | A reply is finished and saved even if the person closes the page                                                                                                                  | By hand                                   |
+| NFR-17 | Correctness     | Days, limits and reminders follow Malaysian time                                                                                                                                  | `unit/time`                               |
+| NFR-18 | Maintainability | The site and the server share one set of types, limits and error codes. A text missing in one language stops the build                                                            | Type check                                |
+| NFR-19 | Maintainability | Code style, structure, types and all tests pass before a change is merged                                                                                                         | GitHub Actions                            |
+| NFR-20 | Cost            | Mira runs on the free plans of Vercel, Supabase, Cloudflare and Gmail                                                                                                             | Operations                                |
+| NFR-21 | Compliance      | Mira follows the PDPA: notice in both languages, consent, access, correction, deletion and steps after a leak                                                                     | Needs a legal check                       |
 
 Mira has never been load tested, so there is no promise of how many people can use it at once. The daily AI allowance is reached first.
 

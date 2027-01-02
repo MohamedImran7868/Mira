@@ -1,4 +1,4 @@
-# Server API
+# Server API Reference
 
 The server functions that the site calls. The exact types are in [`api.ts`](../supabase/functions/_shared/contract/api.ts). If this page and that file differ, the file is right.
 

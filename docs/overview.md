@@ -1,4 +1,4 @@
-# Overview
+# Project Overview
 
 ## What Mira is
 
@@ -34,7 +34,7 @@ Mira began as a final-year project for university students. It is now open to an
 | A chat that takes emotion into account | G1 and G4. One AI model now names the emotion and writes the reply in the same call |
 | Privacy and security                   | G3. Admins can no longer open chats                                                 |
 | Feedback from users                    | G6. Feedback can now be answered, and single replies reported                       |
-| A working architecture end to end      | G7. See [System design](system-design.md)                                           |
+| A working architecture end to end      | G7. See [System Design](system-design.md)                                           |
 
 ## Scope
 

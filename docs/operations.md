@@ -1,6 +1,6 @@
-# Operations
+# Operations Guide
 
-How Mira runs from day to day. The steps of a release are in [Going live](going-live.md).
+How Mira runs from day to day. The steps of a release are in [Release Guide](going-live.md).
 
 ## Environments
 
@@ -37,7 +37,7 @@ Set in Supabase, under Edge Functions, Secrets.
 | `ALLOWED_ORIGINS`                               | More addresses that may call, separated by commas                                   |
 | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | The AI                                                                              |
 | `JOBS_SECRET`                                   | The same text as `jobs_secret` in the database vault                                |
-| `EMAIL_ADDRESS`, `EMAIL_PASSWORD`               | The mailbox. See [Emails](emails.md)                                                |
+| `EMAIL_ADDRESS`, `EMAIL_PASSWORD`               | The mailbox. See [Email Setup Guide](emails.md)                                     |
 | `EMAIL_SERVER`                                  | Optional. Another mail server than Gmail                                            |
 | `TURNSTILE_SECRET_KEY`                          | Optional. Turns the robot check on. Set the site's key first, or nobody can sign in |
 | `AI_URL`                                        | Only for tests                                                                      |
@@ -64,7 +64,7 @@ A part is "slow" when its check takes more than 2.5 seconds. Nobody is told by e
 | Every week         | Look at Health, Security and reported replies. Read the inbox                                  |
 | Every month        | Check for updates of the database in Supabase, and for updates of packages                     |
 | Every three months | Call the helplines and mark them as checked. Make a copy of the database and try to restore it |
-| Every year         | Read the [privacy risks](privacy-risks.md) and the privacy notice again                        |
+| Every year         | Read the [Privacy Risk Assessment](privacy-risks.md) and the privacy notice again              |
 
 People can ask to see or correct their data by email. The privacy notice promises an answer within 21 days.
 
@@ -85,11 +85,11 @@ A full copy holds private chats. Keep it on one computer, encrypted if you can, 
 | The same, for guests only                        | Guests used their share                                          | Raise the share in Settings                                                                                   |
 | Every page says that something went wrong        | The database is paused or down                                   | Open Supabase. Free projects can pause after a week without use. Press Restore                                |
 | Everything fails on a new address                | The address isn't in `SITE_URL` or `ALLOWED_ORIGINS`             | Add it. Change the Content Security Policy in `vercel.json` too if the Supabase address changed               |
-| No emails arrive                                 | The app password stopped, or Gmail's or Supabase's limit         | See [Emails](emails.md). Links for admins can be copied by hand                                               |
+| No emails arrive                                 | The app password stopped, or Gmail's or Supabase's limit         | See [Email Setup Guide](emails.md). Links for admins can be copied by hand                                    |
 | Health says "Not checked"                        | The jobs don't run                                               | Compare `JOBS_SECRET` with `jobs_secret` in the vault, and check `jobs_url`                                   |
 | A new release is broken                          |                                                                  | In Vercel, open Deployments, choose the last good one and press Promote                                       |
 | A burst of attempts on the Security page         | An attack                                                        | Block the address, or turn on protected mode                                                                  |
-| Data may be in the wrong hands                   |                                                                  | Follow [If data may have leaked](data-leak.md) at once                                                        |
+| Data may be in the wrong hands                   |                                                                  | Follow [Data Breach Response Plan](data-leak.md) at once                                                      |
 | An admin lost their phone and their backup codes |                                                                  | Another super admin removes them and invites them again                                                       |
 | The only super admin is locked out               |                                                                  | In Supabase, under Authentication, Users, remove the phone code of that account. Never delete the account     |
 

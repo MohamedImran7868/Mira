@@ -1,4 +1,4 @@
-# Testing
+# Test Plan and Results
 
 How Mira is checked, what the checks cover and what they don't.
 
@@ -10,14 +10,14 @@ Most of Mira's risk is in who may see what, in counting, and in what happens whe
 flowchart TB
   accTitle: Test suites
   static[Types, style and structure<br>every file] --> unit[Unit<br>126 tests in 8 files]
-  unit --> server[Server<br>62 tests in 5 files<br>real functions and database]
+  unit --> server[Server<br>63 tests in 5 files<br>real functions and database]
   server --> browser[Browser<br>86 tests in 6 files<br>the whole system in Chrome]
   browser --> hand[By hand<br>the live services]
 ```
 
 ## Results
 
-These are from the [check of the main branch](https://github.com/MohamedImran7868/Mira/actions/runs/53079749692) on 1 January 2027, commit `86c4d14`.
+These are from the [check of the main branch](https://github.com/MohamedImran7868/Mira/actions/runs/53092577613) on 1 January 2027, commit `93a8f20`.
 
 | Check                                       | Result            |
 | ------------------------------------------- | ----------------- |
@@ -25,7 +25,7 @@ These are from the [check of the main branch](https://github.com/MohamedImran786
 | Server function style and types             | Passed            |
 | Unsafe packages (`npm audit`)               | None found        |
 | Unit tests                                  | 126 of 126 passed |
-| Server tests                                | 62 of 62 passed   |
+| Server tests                                | 63 of 63 passed   |
 | Browser tests                               | 86 of 86 passed   |
 
 ## Suites
@@ -53,7 +53,7 @@ The real functions against a local Supabase.
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `access.test.ts`   | 18 actions tried as a guest, a user, an admin without the phone code, an admin and a super admin. Unknown actions and fields, and too many requests                                       |
 | `talk.test.ts`     | Saving, sending twice, failures that give the message back, daily limits, crisis replies past limits and a pause, mood guesses, other people's chats, and guests whose words aren't saved |
-| `accounts.test.ts` | Sign-up, passwords, consent, password guessing, the download, pictures, deleting everything, phone codes and backup codes                                                                 |
+| `accounts.test.ts` | Sign-up, passwords, consent, password guessing, the download, pictures, deleting all chats, deleting everything, phone codes and backup codes                                             |
 | `admin.test.ts`    | Invitations, areas, the last super admin, resources, helplines, feedback, settings, blocking and protected mode                                                                           |
 | `jobs.test.ts`     | The secret, every job, the health page and reading festivals                                                                                                                              |
 
@@ -118,4 +118,4 @@ The tests use a small local server that answers like the AI. Words in the messag
 - **Accessibility with real people.** Automatic checks find only part of the faults. Nobody has tried Mira with a screen reader in a planned test.
 - **Use by real people.** The rebuild hasn't had a planned test with users.
 
-Which requirement is checked where is in [Requirements](requirements.md#functional-requirements).
+Which requirement is checked where is in [Software Requirements Specification](requirements.md#functional-requirements).

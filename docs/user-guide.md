@@ -1,4 +1,4 @@
-# User guide
+# User Guide
 
 For guests and people with an account. This guide uses the English names of the buttons. To change the language, use the switch at the bottom of most pages. With an account, choose it in your profile.
 
